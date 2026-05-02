@@ -18,8 +18,8 @@ const ContactSection = () => {
               Get In Touch
             </span>
             <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mt-2 mb-6">
-              Visit Our Store in{" "}
-              <span className="text-primary">Delhi</span>
+              Visit our atelier in{" "}
+              <span className="text-primary">Uttam Nagar</span>
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
               Come explore our complete collection at our store. See and feel 
@@ -35,8 +35,7 @@ const ContactSection = () => {
                 <div>
                   <h4 className="font-semibold text-foreground mb-1">Store Address</h4>
                   <p className="text-muted-foreground">
-                    Delhi, India<br />
-                    (Contact us for exact location)
+                    Uttam Nagar,<br />West Delhi, India
                   </p>
                 </div>
               </div>
@@ -47,8 +46,8 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold text-foreground mb-1">Phone</h4>
-                  <a href="tel:+919999999999" className="text-muted-foreground hover:text-primary transition-colors">
-                    +91 99999 99999
+                  <a href="tel:+919013282866" className="text-muted-foreground hover:text-primary transition-colors">
+                    +91 90132 82866
                   </a>
                 </div>
               </div>
@@ -68,7 +67,7 @@ const ContactSection = () => {
             </div>
 
             <Button size="lg" className="gap-2" asChild>
-              <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/919013282866" target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="w-5 h-5" />
                 Chat on WhatsApp
               </a>
@@ -103,7 +102,7 @@ const ContactSection = () => {
                 className="w-full gap-2"
                 asChild
               >
-                <a href="https://wa.me/919999999999?text=Hi!%20I'm%20interested%20in%20your%20handloom%20products." target="_blank" rel="noopener noreferrer">
+                <a href="https://wa.me/919013282866?text=Hi!%20I'm%20interested%20in%20your%20handloom%20products." target="_blank" rel="noopener noreferrer">
                   Send Inquiry
                 </a>
               </Button>

@@ -1,4 +1,5 @@
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import logo from "@/assets/logo-ishwar.jpeg";
 
 const Footer = () => {
   return (
@@ -8,13 +9,15 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="space-y-4">
-            <div>
-              <span className="font-serif text-3xl font-bold tracking-tight">Ishwar</span>
-              <span className="block text-xs tracking-[0.3em] uppercase text-accent">Handloom</span>
+            <div className="flex items-center gap-3">
+              <img src={logo} alt="Ishwar Handloom seal" className="w-14 h-14 rounded-full object-cover ring-1 ring-primary-foreground/20" width={56} height={56} />
+              <div>
+                <div className="font-serif text-2xl font-semibold tracking-tight leading-tight">Ishwar Handloom</div>
+                <div className="text-[10px] tracking-[0.3em] uppercase text-accent mt-1">Est. 1980</div>
+              </div>
             </div>
             <p className="text-primary-foreground/80 leading-relaxed">
-              Bringing authentic Indian handloom textiles to your home since generations. 
-              Each piece tells a story of tradition and craftsmanship.
+              Bringing authentic Indian handloom textiles to your home from our family atelier in Uttam Nagar, West Delhi — since 1980.
             </p>
           </div>
 
@@ -59,14 +62,13 @@ const Footer = () => {
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
                 <span className="text-primary-foreground/80">
-                  Delhi, India<br />
-                  (Visit us for the best collection)
+                  Uttam Nagar,<br />West Delhi, India
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-accent flex-shrink-0" />
-                <a href="tel:+919999999999" className="text-primary-foreground/80 hover:text-accent transition-colors">
-                  +91 99999 99999
+                <a href="tel:+919013282866" className="text-primary-foreground/80 hover:text-accent transition-colors">
+                  +91 90132 82866
                 </a>
               </li>
               <li className="flex items-center gap-3">

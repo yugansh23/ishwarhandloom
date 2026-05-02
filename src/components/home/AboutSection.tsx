@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import quiltsImg from "@/assets/category-quilts.jpg";
 
 const highlights = [
-  "25+ Years of family legacy in handloom textiles",
+  "Family-run since 1980 from Uttam Nagar, West Delhi",
   "Direct from weavers - no middlemen",
   "Traditional techniques passed through generations",
   "Eco-friendly and sustainable practices",
@@ -32,10 +32,10 @@ const AboutSection = () => {
               />
             </div>
             {/* Floating Card */}
-            <div className="absolute -bottom-6 -right-6 bg-primary text-primary-foreground p-6 rounded-xl shadow-medium max-w-[200px]">
-              <div className="font-serif text-4xl font-bold">25+</div>
-              <div className="text-primary-foreground/80 text-sm">
-                Years of Handloom Excellence
+            <div className="absolute -bottom-6 -right-6 bg-primary text-primary-foreground p-6 rounded-xl shadow-medium max-w-[210px]">
+              <div className="font-serif text-4xl font-semibold">Since 1980</div>
+              <div className="text-primary-foreground/80 text-sm mt-1">
+                Four decades of handloom craft
               </div>
             </div>
           </motion.div>
@@ -55,10 +55,10 @@ const AboutSection = () => {
               <span className="text-primary">Indian Craftsmanship</span>
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
-              For over 25 years, Ishwar Handloom has been bringing the finest 
-              handwoven textiles from across India to homes in Delhi and beyond. 
-              Our journey began with a simple belief: every home deserves the 
-              warmth and beauty of authentic handloom.
+              Since 1980, Ishwar Handloom has been weaving and curating the finest
+              handloom textiles from across India for homes in Delhi and beyond.
+              What began as a small family loom in Uttam Nagar is today a trusted
+              name for authentic, honestly priced handcraft.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
               We work directly with skilled artisan communities, ensuring fair 
