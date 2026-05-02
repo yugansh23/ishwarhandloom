@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&display=swap');
 
 /* Ishwar Handloom Design System - Warm Heritage Luxury */
 
@@ -29,7 +29,7 @@
 
     /* Warm Taupe - Muted */
     --muted: 30 15% 85%;
-    --muted-foreground: 25 15% 45%;
+    --muted-foreground: 25 15% 38%;
 
     /* Antique Gold - Accent */
     --accent: 43 55% 58%;
@@ -126,11 +126,33 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Playfair Display', serif;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  @media (min-width: 768px) {
+    body { font-size: 17px; }
+  }
+
+  p { max-width: 65ch; }
+}
+
+@layer components {
+  .font-display-italic {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+  .eyebrow {
+    @apply text-xs font-medium uppercase text-accent;
+    letter-spacing: 0.25em;
   }
 }
 

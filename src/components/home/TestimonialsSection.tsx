@@ -61,8 +61,8 @@ const TestimonialsSection = () => {
               </div>
 
               {/* Text */}
-              <p className="text-muted-foreground mb-6 leading-relaxed">
-                "{testimonial.text}"
+              <p className="font-display-italic text-xl text-foreground/90 mb-6 leading-relaxed">
+                &ldquo;{testimonial.text}&rdquo;
               </p>
 
               {/* Author */}
