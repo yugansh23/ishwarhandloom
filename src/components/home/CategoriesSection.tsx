@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import SectionEyebrow from "@/components/ui/SectionEyebrow";
+import { buildWaLink } from "@/data/products";
 
 import curtainsImg from "@/assets/category-curtains.jpg";
 import bedsheetsImg from "@/assets/category-bedsheets.jpg";
@@ -59,11 +61,9 @@ const CategoriesSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="text-accent font-medium tracking-wider uppercase text-sm">
-            Our Collections
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-2 mb-4">
-            Shop by Category
+          <SectionEyebrow>Our Collections</SectionEyebrow>
+          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-semibold text-foreground mt-3 mb-4">
+            Shop by <span className="font-display-italic text-primary">category</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Explore our handpicked collection of premium handloom textiles, 
@@ -76,7 +76,7 @@ const CategoriesSection = () => {
           {categories.map((category, index) => (
             <motion.a
               key={category.name}
-              href="https://wa.me/919999999999"
+              href={buildWaLink(category.name)}
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 30 }}
