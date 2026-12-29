@@ -1,0 +1,36 @@
+.pieces{margin-top:9px;border-top:1px solid #decebe}
+.pieces a{font:500 14px/1.25 Figtree,Arial,sans-serif;color:#685649;display:grid;grid-template-columns:auto minmax(0,1fr) 16px;align-items:center;column-gap:11px;min-height:46px;border-bottom:1px solid #e5dacd;text-align:left;padding:7px 0;text-decoration:none}
+.pieces a b,.pieces a i{color:#79263d;font-size:15.5px;font-weight:650}
+.pieces a i{font-style:normal;text-align:right}
+.pieces a b{text-align:right}
+.pieces a:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:385px){.pieces a{column-gap:5px}.pieces a b{font-size:14px}}
+
+:root[data-theme="navy"]{--red:#25295a;--maroon:var(--red)}
+:root[data-theme="indigo"]{--red:#1f3a5f;--maroon:var(--red);--paper:#faf8f3}
+:root[data-theme="teal"]{--red:#0e6f68;--maroon:var(--red);--paper:#fff}
+/* Contact links are available without any catalogue JavaScript. */
+body>header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:5%}
+body>header>nav,body>header>.wrap{flex:1;width:auto;margin:0}
+.shop-contact,.shop-contact a{display:flex;align-items:center;justify-content:center;gap:8px}
+.shop-contact a{color:var(--maroon,#812740);font-size:15px;font-weight:650;min-height:44px;padding:0 12px;border-radius:8px}
+.shop-contact .chat{color:#fff;background:#087447;padding:0 18px}
+.shop-contact a:hover{text-decoration:underline}
+.brand,.cardtitle{min-height:44px}
+.room-frame{display:block;position:relative}
+.image-label{position:absolute;left:8px;bottom:8px;background:#fffdf7f5;color:#382424;font:600 14px/1.2 Figtree,Arial,sans-serif;padding:4px 7px;border-radius:5px;pointer-events:none}
+@media(max-width:920px){
+ body>header{padding-inline:0;display:block}
+ body>header>nav{width:var(--bound);margin:auto}
+ body>header>.wrap{width:91%;margin:auto}
+ .shop-contact{position:fixed;z-index:30;bottom:0;left:0;right:0;background:#fffdf9;box-shadow:0 -1px 0 #dfd3c7;padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:6px}
+ .shop-contact a{flex:1;white-space:nowrap;padding:0 6px;border:1px solid #dccfc6;font-size:14px}
+ .shop-contact .chat{flex:1.5;padding:0 9px;border:none}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .pieces a{font-size:14px}
+}
+/* Keep the shop links available even if the catalogue scripts never start. */
+#catalogue-status{padding:30px 0;font-size:16px;line-height:1.5}
+#catalogue-status[hidden],#catalogue-status:not([hidden])~section,
+body:has(#catalogue-status:not([hidden])) :is(.save-toggle,#saved){display:none}

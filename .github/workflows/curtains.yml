@@ -1,0 +1,36 @@
+name: Curtain storefront
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  storefront:
+    # Playwright 1.58 supports Ubuntu 24.04 for all three browser engines.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm run lint:curtains
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Chromium journeys
+        run: npm run test:storefront
+      - name: Firefox journeys
+        run: npm run test:storefront
+        env:
+          STOREFRONT_BROWSER: firefox
+      - name: WebKit journeys
+        run: npm run test:storefront
+        env:
+          STOREFRONT_BROWSER: webkit

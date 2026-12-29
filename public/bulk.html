@@ -7,8 +7,8 @@
 <meta name="color-scheme" content="only light">
 <link rel="icon" href="/img/logo-ishwar-144.jpg">
 <link rel="apple-touch-icon" href="/img/logo-ishwar-144.jpg">
-<title>Bulk and gifting orders from 6 pieces: Ishwar Handloom, Uttam Nagar</title>
-<meta name="description" content="Bulk and gifting orders from 6 pieces at Ishwar Handloom, Uttam Nagar, New Delhi. For weddings, gifting, donation and PG bedding. Bulk prices: enquire on WhatsApp, 90132 82866.">
+<title>Bulk orders | Ishwar Handloom, Uttam Nagar</title>
+<meta name="description" content="Bulk orders at Ishwar Handloom, Uttam Nagar, New Delhi. For weddings, gifting, donation and PG bedding. Bulk prices: enquire on WhatsApp, 90132 82866.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
@@ -138,8 +138,6 @@
   .back{display:inline-flex;align-items:center;gap:8px;min-height:48px;color:var(--brand);font-weight:var(--w-strong);text-decoration:none}
   .back .icon{width:18px;height:18px}
   .intro-line{margin-top:8px;max-width:32em;color:var(--soft)}
-  .from{display:inline-block;margin-top:12px;filter:drop-shadow(0 3px 5px rgba(40,20,25,.32));transform:rotate(-3deg);transform-origin:0 50%}
-  .from-in{display:flex;align-items:center;min-height:40px;padding:8px 16px 8px 36px;background:var(--gold);color:var(--gold-ink);font-size:var(--t-lead);font-weight:var(--w-price);line-height:var(--l-text);font-variant-numeric:tabular-nums;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 calc(100% - 12px),0 12px);-webkit-mask:radial-gradient(circle at 18px 50%,transparent 4.5px,#000 5px);mask:radial-gradient(circle at 18px 50%,transparent 4.5px,#000 5px)}
   .how,.how-end{display:none}
   .step-no{font-size:var(--t-small);font-weight:var(--w-strong);line-height:var(--l-tight);color:var(--soft)}
   .step-head h2:focus{outline:0}
@@ -159,6 +157,7 @@
   .chip input:active + span{transform:scale(.97)}
   .other{margin-top:12px}
   .other label{display:block;font-weight:var(--w-strong)}
+  #qty{display:block;width:100%;max-width:16em;min-height:48px;margin-top:8px;padding:10px 12px;border:2px solid var(--edge);border-radius:var(--r-btn);background:var(--card);color:var(--ink);font:inherit}
   .other textarea{display:block;width:100%;min-height:96px;max-height:16em;margin-top:8px;padding:10px 12px;border:2px solid var(--edge);border-radius:var(--r-btn);background:var(--card);color:var(--ink);font:500 1rem/var(--l-text) var(--sans);field-sizing:content;resize:vertical}
   .other textarea:focus-visible{border-radius:var(--r-btn);outline-offset:2px}
   .count{margin-top:4px;font-size:var(--t-small);line-height:var(--l-tight);color:var(--soft)}
@@ -297,7 +296,6 @@
     :root{--pad:24px;--gap:64px;--under:24px;--panel:48px}
     .strip-more{display:inline}
     .chips-2{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .chips-4{grid-template-columns:repeat(4,minmax(0,1fr))}
     .go .btn{display:inline-flex;width:auto}
     .go-early{display:none}
     .ideas{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -324,8 +322,6 @@
     .intro > .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:40px}
     .intro-line{grid-column:1/-1;grid-row:2;margin-top:16px;font-size:1.25rem;line-height:var(--l-lead)}
     html.js[data-step="2"] .intro-line{display:none}
-    .from{grid-column:2;grid-row:1;margin-top:0}
-    .from-in{min-height:52px;padding:8px 24px 8px 44px;-webkit-mask:radial-gradient(circle at 22px 50%,transparent 5.5px,#000 6px);mask:radial-gradient(circle at 22px 50%,transparent 5.5px,#000 6px)}
     .group + .group{margin-top:28px}
     .chips{margin-top:12px}
     .chip span{padding:6px 14px}
@@ -389,7 +385,6 @@
     html.js:not([data-step="2"]) .intro{margin-top:0;padding-top:40px}
     html.js:not([data-step="2"]) .intro > .wrap{display:block;max-width:none;padding:0}
     html.js:not([data-step="2"]) .intro-line{max-width:24em}
-    html.js:not([data-step="2"]) .from{margin-top:24px}
     html.js:not([data-step="2"]) .how{display:grid;gap:20px;margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
     .how li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;align-items:start}
     .how-no{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--gold-ink);font-size:var(--t-lead);font-weight:var(--w-price);line-height:1;font-variant-numeric:tabular-nums}
@@ -431,6 +426,11 @@
     .send{position:static;max-height:none}
     .idea,.how li{break-inside:avoid}
   }
+  #clear-qty { display:block; min-height:44px; font:inherit; font-size:14px; text-decoration:underline; cursor:pointer; background:none; border:0; color:var(--brand); }
+  #qty[aria-invalid="true"] { border-color:#962f30 }
+  #qty-error { font-size:15px; color:#86252a; margin-top:8px }
+  #ask-no-qty { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; font-size:15px; color:var(--brand) }
+  #qty-help { display:block; margin-top:6px; font-size:14px }
 </style>
 </head>
 <body id="top" ontouchstart="">
@@ -476,7 +476,7 @@
         <a href="#visit">Visit the shop</a>
       </nav>
     </details>
-    <a class="btn btn-wa head-wa" id="headWa" href="https://wa.me/919013282866?text=Hi%2C%20I%20want%20to%20ask%20about%20a%20bulk%20or%20gifting%20order%20of%206%20pieces%20or%20more.%20Please%20share%20options%20and%20prices."><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="on-1">WhatsApp us</span><span class="on-2">Send enquiry</span></a>
+    <a class="btn btn-wa head-wa" id="headWa" href="https://wa.me/919013282866?text=Hi%2C%20I%20want%20to%20ask%20about%20a%20bulk%20or%20gifting%20order.%20Please%20share%20options%20and%20prices."><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="on-1">WhatsApp us</span><span class="on-2">Send enquiry</span></a>
   </div>
 </header>
 
@@ -490,9 +490,8 @@
 
   <section class="intro" aria-labelledby="bulk-h">
     <div class="wrap">
-      <h1 id="bulk-h">Bulk and gifting orders</h1>
+      <h1 id="bulk-h">Bulk orders</h1>
       <p class="intro-line">A wide range for weddings, gifting, donation and PG bedding, picked to your need and budget.</p>
-      <p class="from"><span class="from-in">From 6 pieces</span></p>
       <ol class="how js-only" aria-label="How it works">
         <li><span class="how-no" aria-hidden="true">1</span><div><p class="how-h">Tell us about your order</p><p class="how-text">Say what it is for. Add your budget per piece and how many pieces, if you know them.</p></div></li>
         <li><span class="how-no" aria-hidden="true">2</span><div><p class="how-h">Tick ideas and send them on WhatsApp</p><p class="how-text">We show a few pieces from our stock that suit the order. Your message is written for you.</p></div></li>
@@ -539,13 +538,12 @@
           </div>
         </fieldset>
         <fieldset class="group">
-          <legend>How many pieces? <span class="opt">(optional)</span></legend>
-          <div class="chips chips-4">
-            <label class="chip"><input type="radio" name="qty" value="6 to 9" aria-label="6 to 9 pieces"><span>6 to 9</span></label>
-            <label class="chip"><input type="radio" name="qty" value="10 to 24" aria-label="10 to 24 pieces"><span>10 to 24</span></label>
-            <label class="chip"><input type="radio" name="qty" value="25 to 49" aria-label="25 to 49 pieces"><span>25 to 49</span></label>
-            <label class="chip"><input type="radio" name="qty" value="50 or more" aria-label="50 or more pieces"><span>50 or more</span></label>
-          </div>
+          <legend><label for="qty">How many pieces? <span class="opt">(optional)</span></label></legend>
+          <input type="text" name="qty" id="qty" maxlength="40" placeholder="e.g. 50 or 50-60" aria-describedby="qty-help qty-error">
+          <p id="qty-error" role="status" hidden>Enter a positive number or a range like 50-60, with the smaller number first.</p>
+          <a id="ask-no-qty" target="_blank" rel="noopener" hidden>Ask without a quantity ↗</a>
+          <button type="button" id="clear-qty" hidden>Clear quantity</button>
+          <span id="qty-help">Try 50, about 50, 1,000 or 50 to 60.</span>
         </fieldset>
         <div class="go">
           <button class="btn" type="submit">See ideas for your order</button>
@@ -634,18 +632,18 @@
             <li class="idea"><span class="idea-pic"><img src="/img/stock/product-quilt-1.jpg" width="1024" height="1280" alt="" loading="lazy" decoding="async"></span><div class="idea-body"><h4 class="idea-name">Dohars</h4><p class="idea-why">Light bedding for the warmer months.</p><p class="idea-price idea-price-ask">Bulk price on WhatsApp</p></div><label class="idea-tick js-only"><input type="checkbox" name="idea" value="dohars"><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span>Add to my enquiry<span class="vh">: dohars</span></span></label></li>
             <li class="idea"><span class="idea-pic"><img src="/img/stock/category-blankets.jpg" width="800" height="800" alt="" loading="lazy" decoding="async"></span><div class="idea-body"><h4 class="idea-name">Towels</h4><p class="idea-why">A small piece that suits larger numbers.</p><p class="idea-price idea-price-ask">Bulk price on WhatsApp</p></div><label class="idea-tick js-only"><input type="checkbox" name="idea" value="towels"><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span>Add to my enquiry<span class="vh">: towels</span></span></label></li>
           </ul>
-          <a class="ask nojs-only" href="https://wa.me/919013282866?text=Hi%2C%20I%20want%20to%20ask%20about%20a%20bulk%20or%20gifting%20order%20of%206%20pieces%20or%20more.%20Please%20share%20options%20and%20prices."><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Tell us what you need on WhatsApp</a>
+          <a class="ask nojs-only" href="https://wa.me/919013282866?text=Hi%2C%20I%20want%20to%20ask%20about%20a%20bulk%20or%20gifting%20order.%20Please%20share%20options%20and%20prices."><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Tell us what you need on WhatsApp</a>
         </div>
       </div>
 
       <div class="send">
         <div class="msg">
           <p class="msg-top"><span class="msg-label">Your WhatsApp message</span><span class="msg-count js-only" id="msgCount"></span></p>
-          <p class="msg-text" id="bulkMsg">Hi, I want to ask about a bulk or gifting order of 6 pieces or more. Please share options and prices.</p>
+          <p class="msg-text" id="bulkMsg">Hi, I want to ask about a bulk or gifting order. Please share options and prices.</p>
         </div>
-        <noscript><p class="fallback">In WhatsApp, add what the order is for, your budget per piece and how many pieces you need: 6 to 9, 10 to 24, 25 to 49, or 50 or more.</p></noscript>
+        <noscript><p class="fallback">In WhatsApp, add what the order is for, your budget per piece and how many pieces you need, if you know.</p></noscript>
         <div class="send-btns">
-          <a class="btn btn-wa" id="bulkSend" href="https://wa.me/919013282866?text=Hi%2C%20I%20want%20to%20ask%20about%20a%20bulk%20or%20gifting%20order%20of%206%20pieces%20or%20more.%20Please%20share%20options%20and%20prices."><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Send enquiry on WhatsApp</a>
+          <a class="btn btn-wa" id="bulkSend" href="https://wa.me/919013282866?text=Hi%2C%20I%20want%20to%20ask%20about%20a%20bulk%20or%20gifting%20order.%20Please%20share%20options%20and%20prices."><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Send enquiry on WhatsApp</a>
           <a class="call" href="tel:+919013282866"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><span>Call the shop<span class="call-num"> on 90132 82866</span></span></a>
         </div>
         <p class="enquire">Bulk prices: enquire on WhatsApp</p>
@@ -703,7 +701,7 @@
         <li><a href="/#p-comforters">AC comforters</a></li>
         <li><a href="https://wa.me/919013282866?text=Hi%2C%20I%20want%20to%20ask%20about%20lohis.%20Please%20share%20what%20you%20have%20and%20the%20price.">Lohis</a></li>
         <li><a href="/#p-quilted">Quilted bedcovers</a></li>
-        <li><a href="/#p-curtains">Curtains</a></li>
+        <li><a href="/curtains.html">Curtains</a></li>
         <li><a href="https://wa.me/919013282866?text=Hi%2C%20I%20want%20to%20ask%20about%20sofa%20covers.%20Please%20share%20what%20you%20have%20and%20the%20price.">Sofa covers</a></li>
         <li><a href="/#categories">More for the home</a></li>
       </ul>
@@ -726,7 +724,7 @@
 
 <div class="bar">
   <p class="bar-note" id="barNote" aria-live="polite"></p>
-  <a class="btn btn-wa" id="barWa" href="https://wa.me/919013282866?text=Hi%2C%20I%20want%20to%20ask%20about%20a%20bulk%20or%20gifting%20order%20of%206%20pieces%20or%20more.%20Please%20share%20options%20and%20prices."><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="on-1">WhatsApp us</span><span class="on-2">Send enquiry</span></a>
+  <a class="btn btn-wa" id="barWa" href="https://wa.me/919013282866?text=Hi%2C%20I%20want%20to%20ask%20about%20a%20bulk%20or%20gifting%20order.%20Please%20share%20options%20and%20prices."><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="on-1">WhatsApp us</span><span class="on-2">Send enquiry</span></a>
   <a class="btn btn-line" href="tel:+919013282866"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg>Call</a>
 </div>
 
@@ -764,7 +762,7 @@
   /* keep the chosen colour theme when going back to the shop page */
   var theme = root.getAttribute('data-theme');
   if (theme) {
-    Array.prototype.forEach.call(doc.querySelectorAll('a[href="/"],a[href^="/#"],a[href="/bulk.html"]'), function (a) {
+    Array.prototype.forEach.call(doc.querySelectorAll('a[href="/"],a[href^="/#"],a[href="/bulk.html"],a[href*="curtains.html"]'), function (a) {
       var parts = a.getAttribute('href').split('#');
       a.setAttribute('href', parts[0] + '?theme=' + theme + (parts[1] ? '#' + parts[1] : ''));
     });
@@ -792,7 +790,57 @@
   var change = doc.getElementById('sumChange');
   var sets = Array.prototype.slice.call(doc.querySelectorAll('.set'));
   var ticks = Array.prototype.slice.call(doc.querySelectorAll('input[name="idea"]'));
-  var optional = Array.prototype.slice.call(form.querySelectorAll('input[name="budget"],input[name="qty"]'));
+  var optional = Array.prototype.slice.call(form.querySelectorAll('input[name="budget"]'));
+  var quantity = doc.getElementById('qty');
+  var clearQuantity = doc.getElementById('clear-qty');
+  var quantityError = doc.getElementById('qty-error');
+  var askWithoutQuantity = doc.getElementById('ask-no-qty');
+  function pieceCount(text) {
+    // Validate grouping before removing commas. Accept 100,000 and 1,00,000.
+    if (!/^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})$/.test(text)) return null;
+    var n = Number(text.replace(/,/g, ''));
+    return n > 0 && n <= 9999999999 ? n : null;
+  }
+  function parseQuantity(value) {
+    var text = typeof value === 'string' ? value.trim() : '';
+    if (!text) return '';
+    var match = /^(?:(about|around|approximately|approx\.?)\s+)?([\d,]+)(?:(?:\s*[-–—]\s*|\s+to\s+)([\d,]+))?\s*(?:pcs?\.?|pieces?)?$/i.exec(text);
+    if (!match) return null;
+    var first = pieceCount(match[2]), last = match[3] ? pieceCount(match[3]) : first;
+    if (!first || !last || last < first) return null;
+    return (match[1] ? 'about ' : '') + first.toLocaleString('en-IN') +
+      (last !== first ? '-' + last.toLocaleString('en-IN') : '');
+  }
+  function quantityText() {
+    var value = parseQuantity(quantity.value);
+    var invalid = value === null;
+    clearQuantity.hidden = !quantity.value;
+    askWithoutQuantity.hidden = quantityError.hidden = !invalid;
+    quantity.setAttribute('aria-invalid', String(invalid));
+    quantity.setCustomValidity(invalid ? quantityError.textContent : '');
+    return value || '';
+  }
+  function checkQuantity() {
+    if (quantity.validity.valid) return true;
+    if (step === 2) {
+      history.replaceState(null, '', '#order');
+      route(false);
+    }
+    quantity.focus({ preventScroll: true });
+    quantity.parentElement.scrollIntoView({ block: 'center' });
+    return false;
+  }
+  clearQuantity.onclick = function () {
+    quantity.value = '';
+    update();
+    quantity.focus();
+  };
+  [headWa, barWa, send].forEach(function (link) {
+    if (link) link.addEventListener('click', function (event) {
+      update();
+      if (!checkQuantity()) event.preventDefault();
+    });
+  });
   var otherRadio = form.querySelector('input[name="occasion"][value="Something else"]');
   var goEarly = doc.getElementById('goEarly');
   var bar = doc.querySelector('.bar');
@@ -806,6 +854,7 @@
   var KEY = 'ih-bulk-v4';   /* the answers, kept for this tab only */
 
   function chosen(name) {
+    if (name === 'qty') return quantityText();
     var el = form.querySelector('input[name="' + name + '"]:checked');
     return el ? el.value : '';
   }
@@ -868,7 +917,7 @@
   function save() {
     try {
       sessionStorage.setItem(KEY, JSON.stringify({
-        o: chosen('occasion'), b: chosen('budget'), q: chosen('qty'), n: note.value,
+        o: chosen('occasion'), b: chosen('budget'), q: quantity.value, n: note.value,
         t: ticks.filter(function (t) { return t.checked; }).map(tickId)
       }));
     } catch (e) {}
@@ -877,7 +926,8 @@
     try {
       var s = JSON.parse(sessionStorage.getItem(KEY) || 'null');
       if (!s) return;
-      [['occasion', s.o], ['budget', s.b], ['qty', s.q]].forEach(function (p) {
+      if (typeof s.q === 'string') quantity.value = parseQuantity(s.q) ?? s.q;
+      [['occasion', s.o], ['budget', s.b]].forEach(function (p) {
         Array.prototype.forEach.call(form.querySelectorAll('input[name="' + p[0] + '"]'), function (r) { r.checked = r.value === p[1]; });
       });
       note.value = String(s.n || '');   /* update() trims it to the limit */
@@ -912,11 +962,11 @@
 
     /* the message, in pieces, so the sample budget band keeps its mark in the preview */
     var parts = [];
-    parts.push(['Hi, I want to ask about a bulk or gifting order' + ((o || b || q) ? '.' : ' of 6 pieces or more.')]);
+    parts.push(['Hi, I want to ask about a bulk or gifting order.']);
     if (own) parts.push([' It is for: ' + own + (/[.!?।॥؟…]$/.test(own) ? '' : '.')]);   /* Hindi and Urdu sentence ends count too */
     else if (o && o !== OTHER) parts.push([' Occasion: ' + o + '.']);
     if (b) { parts.push([' Budget per piece: ']); parts.push([b, true]); parts.push(['.']); }
-    if (q) parts.push([' Quantity: ' + q + ' pieces.']);
+    if (q) parts.push([' Quantity: ' + q + (q === '1' || q === 'about 1' ? ' piece.' : ' pieces.')]);
     if (likes.length) parts.push([' I like: ' + likes.join(', ') + '.']);
     parts.push([' Please share options and prices.']);
 
@@ -926,7 +976,9 @@
       parts.forEach(function (p) { piece(out, p[0], '', p[1]); });
     }
     /* every green button on the page carries this message */
-    send.href = WA + encodeURIComponent(text);
+    askWithoutQuantity.href = WA + encodeURIComponent(text);
+    // Invalid drafts must never look like a valid order with a missing quantity.
+    send.href = quantity.validity.valid ? askWithoutQuantity.href : '#order';
     if (barWa) barWa.href = send.href;
     if (headWa) headWa.href = send.href;
 
@@ -1012,6 +1064,7 @@
       try { first.focus({ preventScroll: true }); } catch (err2) { first.focus(); }
       return;
     }
+    if (!checkQuantity()) return;
     if (location.hash === '#ideas') { route(true); return; }
     /* the entry being left becomes a plain step 1 entry, so Back and "Change" return to step 1 even when
        the visitor came in through another hash such as #visit */
@@ -1039,7 +1092,9 @@
     if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); note.blur(); }
   });
 
-  /* budget and number of pieces are optional: a second tap on the chosen chip clears it */
+  quantity.addEventListener('input', function () { update(); });
+
+  /* A second tap clears the optional budget. */
   optional.forEach(function (r) {
     r.addEventListener('click', function () {
       if (r.getAttribute('data-on') === '1') r.checked = false;
