@@ -460,10 +460,9 @@ body:has(#product:not([hidden])) footer{justify-content:center}
 .mini{background:#f4ebdf;color:var(--maroon);justify-items:center}
 .mini img{height:100%;width:100%;object-fit:cover;min-height:0}
 .mini svg{width:42%;height:55%;stroke-width:1.45}
-.preview-label{display:block;font-size:14px;margin-top:3px;color:#745344}
 #product .caption,#product .caption #credit,#mobile-photo:not([hidden]),#product .thumb,#zoom.magnify nav button.sample-link{font-size:14px}
 #product .caption{min-height:32px;line-height:1.25}
-#zoom-source{bottom:auto;top:10px;left:10px;z-index:2}
+#zoom-source{display:none;font-size:14px;font-weight:600;color:#382424}
 /* The illustrated guides already have headings near the top edge. */
 #zoom[open]:not(.magnify){display:flex;flex-direction:column;width:min(100%,calc(80dvh - 42px));background:var(--paper);border-radius:9px}
 #zoom:not(.magnify) #zoom-source{position:static;order:-1;display:flex;align-items:center;min-height:52px;padding-left:12px}
@@ -473,7 +472,6 @@ body:has(#product:not([hidden])) footer{justify-content:center}
 @media(max-height:405px){
  #zoom.magnify nav button{padding:0 4px}
  #zoom.magnify nav button.sample-link{padding:0 2px}
- #zoom.magnify #zoom-source{max-width:calc(100% - 22px)}
 }
 /* Short landscape screens can scroll the illustration below its fixed heading. */
 @media(max-height:480px){
@@ -519,7 +517,6 @@ footer a{display:inline-flex;align-items:center}
  #listing .results{gap:2px}
  #listing .filters{flex-basis:100%}
  #listing #style-open{font-size:14px}
- #listing .grid .image-label{bottom:6px;left:5px;padding:4px 6px}
  #listing .choices{max-width:100%;margin-left:0;gap:1px}
  #listing .choices .tile{width:44px;flex:none;padding:4px}
  #listing .cardtitle h2 em,#listing .cardtitle h2 strong{font-size:14px}
@@ -541,7 +538,7 @@ footer a{display:inline-flex;align-items:center}
 #fabric-choices button img{width:30px;height:32px;object-fit:cover;margin:0;border-radius:3px}
 #real:has(#fabric-choices:not([hidden]))>img{max-height:41dvh}
 #product .thumbs .thumb{font-size:14px}
-#product .caption #credit,.preview-label{font-weight:600}
+#product .caption #credit{font-weight:600}
 
 /* Keep card text legible alongside the heart on a 320px screen. */
 #listing .range-label{font-size:14px;text-transform:none;letter-spacing:0;padding:5px 7px}

@@ -59,45 +59,51 @@ async function waitForLayers(page, ...ids) {
 }
 
 async function checkCards(page, selector, count) {
-  const labels = await page.locator(selector).evaluateAll(cards => cards.map(card => {
-    const badge = card.querySelector('.image-label')
-    const image = card.querySelector('img').getBoundingClientRect()
-    const box = badge?.getBoundingClientRect()
-    return !!box?.width && box.height > 0 && badge.innerText === 'AI room preview' &&
-      badge.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
-      box.left >= image.left && box.right <= image.right &&
-      box.top >= image.top && box.bottom <= image.bottom
+  const cards = await page.locator(selector).evaluateAll(nodes => nodes.map(card => {
+    const image = card.querySelector('img')
+    return !!image?.alt && image.checkVisibility() && image.getBoundingClientRect().width > 0 &&
+      !card.querySelector('.image-label, .room-note') && !/AI .*preview/i.test(card.textContent)
   }))
-  assert.equal(labels.length, count)
-  assert.ok(labels.every(Boolean), selector + ' needs a visible disclosure on each picture')
+  assert.equal(cards.length, count)
+  assert.ok(cards.every(Boolean), selector + ' should show the curtain without a preview badge')
 }
 
-test('home disclosures stay inside the picture and clear of the category name', async t => {
+test('Powder Blue opens the homepage, with an unobstructed category and a link to that shade', async t => {
   const page = await shop(t)
   await page.goto(origin)
-  assert.equal(await page.locator('.tag .tag-price', { hasText: 'AI room preview' }).count(), 1)
-  assert.equal(await page.locator('#p-curtains .room-note').innerText(), 'AI preview')
+  const feature = page.locator('.hero-row > li:first-child')
+  const tile = page.locator('.tile[href="/curtains.html"]')
+  const source = '/curtain-assets/silver-blossom/powder-blue-style.webp'
+  assert.equal(await feature.locator('img').getAttribute('src'), source)
+  assert.equal(await tile.locator('img').getAttribute('src'), source)
+  assert.equal(await page.locator('.hero-row > li').count(), 5)
+  assert.equal(await page.locator('.room-note, .image-label').count(), 0)
+  assert.doesNotMatch(await page.locator('main').innerText(), /AI (?:room )?preview/i)
+  assert.match(await page.locator('footer').innerText(), /AI illustrations/)
   for (const width of [320, 360, 390, 430, 599, 600, 768, 1366]) {
     await page.setViewportSize({ width, height: 768 })
-    const tile = page.locator('.tile[href="/curtains.html"]')
-    await tile.scrollIntoViewIfNeeded()
-    const fits = await tile.evaluate(el => {
-      const badge = el.querySelector('.room-note')
-      const label = el.querySelector('.tile-name')
-      const a = badge.getBoundingClientRect()
-      const b = label.getBoundingClientRect()
-      const pic = el.querySelector('.tile-pic').getBoundingClientRect()
-      return badge.innerText === 'AI preview' && label.innerText === 'Curtains' &&
-        badge.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
-        label.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
-        a.width && b.width && a.top >= pic.top && a.bottom <= pic.bottom &&
-        a.left >= pic.left && a.right <= pic.right && (a.bottom <= b.top || b.bottom <= a.top)
+    const fits = await feature.evaluate(async el => {
+      const img = el.querySelector('img')
+      await img.decode()
+      const pic = img.getBoundingClientRect()
+      const tag = el.querySelector('a').getBoundingClientRect()
+      return pic.width > 0 && tag.height >= 44 && tag.left >= pic.left && tag.right <= pic.right &&
+        tag.top >= pic.top && tag.bottom <= pic.bottom && tag.left >= pic.left + pic.width / 2
     })
-    assert.ok(fits, 'Curtains label overlap or missing disclosure at ' + width)
+    assert.ok(fits, 'Product tag obscures the left of the picture at ' + width)
+    await tile.scrollIntoViewIfNeeded()
+    await checkCards(page, '.tile[href="/curtains.html"]', 1)
+    assert.equal(await tile.locator('.tile-name').innerText(), 'Curtains')
+    assert.ok(await tile.locator('.tile-name').isVisible())
   }
+  await feature.locator('a').click()
+  await page.waitForSelector('#product #shade')
+  assert.equal(page.url(), origin + '/curtains.html#silver-blossom/powder-blue')
+  assert.equal(await page.locator('#shade').innerText(), 'Powder Blue')
+  assert.match(await page.locator('.picture[aria-hidden=false] img').getAttribute('src'), /powder-blue-room\.webp$/)
 })
 
-test('all cards disclose AI, Soft Glamour agrees across filters, Back preserves the list', async t => {
+test('cards have clean images, Soft Glamour agrees across filters, Back preserves the list', async t => {
   const page = await shop(t, 320)
   await page.goto(origin)
   await page.goto(origin + '/curtains.html')
@@ -140,7 +146,8 @@ test('Back and Forward handle shop photos, nested zoom and a selected length one
   assert.equal(page.url(), url)
   assert.equal(await page.locator('#wa').getAttribute('href'), draft)
   await page.click('.picture[aria-hidden=false]')
-  assert.equal(await page.locator('#zoom-source').innerText(), 'AI room preview')
+  assert.ok(await page.locator('#zoom-source').isHidden())
+  assert.ok(await page.locator('#zoom img').isVisible())
   await page.click('#zoom [data-mag="2"]')
   await page.click('#zoom .sample-link')
   await page.goBack()
@@ -185,7 +192,7 @@ test('Marigold uses the real detail and two top-aligned crops of the flat 4 by 9
   }
 })
 
-test('each combination labels both the first screen and full size, preserving the pair and length', async t => {
+test('each combination keeps its photo unobstructed and preserves the pair and length', async t => {
   const page = await shop(t)
   await page.goto(origin + '/curtain-combinations.html')
   await checkCards(page, '#cards .room-frame', 9)
@@ -198,8 +205,8 @@ test('each combination labels both the first screen and full size, preserving th
       await page.goto(origin + '/curtain-combinations.html?ft=9' + hash)
       await page.waitForFunction(h => document.querySelector('.big')?.src.endsWith(h + '.webp'), hash.slice(6))
       await checkCards(page, '#one .room-frame', 1)
-      const badge = await page.locator('#one .image-label').boundingBox()
-      assert.ok(badge.y >= 0 && badge.y + badge.height <= height, hash)
+      const photo = await page.locator('#one .big').boundingBox()
+      assert.ok(photo.y >= 0 && photo.y < height, hash)
       const draft = await page.locator('#ask').getAttribute('href')
       assert.match(decodeURIComponent(draft), /9 ft/)
       for (const link of await page.locator('#one .product').all()) {
@@ -207,7 +214,7 @@ test('each combination labels both the first screen and full size, preserving th
       }
       await page.click(width === 1366 ? '.big' : 'figcaption button')
       await waitForLayers(page, 'room-view')
-      assert.equal(await page.locator('#room-label').innerText(), 'AI room preview')
+      assert.equal(await page.locator('#room-label').innerText(), 'Combination')
       await page.click('#actual')
       const label = await page.locator('#room-label').boundingBox()
       assert.ok(label.y >= 0 && label.y + label.height <= height)
@@ -308,8 +315,8 @@ test('the grid defers full images and each of the 67 colours has five correctly 
             !draft.includes(document.querySelector('#shade').innerText) || !draft.includes('7 ft long')) {
           throw new Error(key + ' wraps or has a mismatched order')
         }
-        const expected = ['AI room preview', 'AI fabric preview', 'AI hanging preview',
-          'Illustrated size guide', 'AI styling preview']
+        const expected = ['Room view', 'Fabric detail', 'How it hangs',
+          'Illustrated size guide', 'Styling idea']
         for (const [n, tab] of document.querySelectorAll('#product .thumb').entries()) {
           tab.click()
           const frame = document.querySelector('.picture[aria-hidden=false]')

@@ -68,7 +68,6 @@ figcaption{align-items:center;gap:6px;margin-top:0}
  .hint{flex-wrap:wrap}
  .toolbar .buttons a{min-width:44px;justify-content:center}
 }
-.room-frame .image-label{top:8px;bottom:auto}
 
 .spread .room-frame{width:100%}
 body:has(#room-view[open]){overflow:hidden}

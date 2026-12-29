@@ -187,19 +187,29 @@ test('The web catalogue stays within the reviewed image budget', () => {
   assert.ok(bytes > 0 && bytes <= 75000000, 'Review image weight before exceeding 75 MB')
 })
 
-test('Room previews, shop photos and delivery information have explicit labels', () => {
+test('The home feature links to the pictured shade and the category still opens all curtains', () => {
   const home = read('../index.html')
+  const key = 'silver-blossom/powder-blue'
+  const { assets } = colours.get(key)
+  checkImage(assets.style)
+  const hero = home.match(/<ul class="car-row hero-row">\s*<li>(.*?)<\/li>/s)[1]
+  assert.ok(hero.includes('src="' + assets.style + '"'))
+  assert.ok(hero.includes('href="/curtains.html#' + key + '"'))
+  assert.match(hero, /fetchpriority="high"/)
+  assert.equal(home.match(/fetchpriority="high"/g).length, 1)
+  assert.ok(home.includes('class="tile" href="/curtains.html"><span class="tile-pic"><img src="' + assets.style + '"'))
+})
+
+test('Photos stay free of preview badges, with source information in the page copy', () => {
   const catalogue = read('curtain-assets/catalogue.js')
-  const pairs = read('curtain-assets/pairs.js')
-  assert.equal(home.split('<span class="room-note">AI preview</span>').length - 1, 2)
-  assert.match(home, /class="tag-price">AI room preview</)
-  const badge = '<span class="image-label">AI room preview</span>'
-  assert.ok(catalogue.includes(badge))
-  assert.equal(pairs.split(badge).length - 1, 2)
-  assert.match(read('curtain-combinations.html'), /id="room-label">AI room preview</)
-  assert.match(catalogue, /<small>AI room preview<\/small>/)
-  for (const label of ['AI room preview', 'AI fabric preview', 'AI hanging preview',
-    'Shop photograph', 'Illustrated size guide', 'AI styling preview']) {
+  for (const file of ['../index.html', 'curtains.html', 'curtain-combinations.html',
+    'curtain-assets/catalogue.js', 'curtain-assets/pairs.js']) {
+    const source = read(file)
+    assert.doesNotMatch(source, /AI (?:\w+ )?previews?|\b(?:room-note|image-label|preview-label)\b/i, file)
+    if (file.endsWith('.html')) assert.match(source, /<footer\b[^>]*>[\s\S]*AI illustrations[\s\S]*<\/footer>/, file)
+  }
+  for (const label of ['Room view', 'Fabric detail', 'How it hangs',
+    'Shop photograph', 'Illustrated size guide', 'Styling idea']) {
     assert.ok(catalogue.includes("'" + label + "'"), label)
   }
   assert.match(catalogue, /class="delivery">Pick up from the shop, or get it delivered across Delhi and NCR\.</)
