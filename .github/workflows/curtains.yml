@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   storefront:
-    # Playwright 1.58 supports Ubuntu 24.04 for Chromium installation.
+    # Playwright 1.58 supports Ubuntu 24.04 for all three browser engines.
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -23,5 +23,14 @@ jobs:
       - run: npm run lint:curtains
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:storefront
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Chromium journeys
+        run: npm run test:storefront
+      - name: Firefox journeys
+        run: npm run test:storefront
+        env:
+          STOREFRONT_BROWSER: firefox
+      - name: WebKit journeys
+        run: npm run test:storefront
+        env:
+          STOREFRONT_BROWSER: webkit

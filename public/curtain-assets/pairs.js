@@ -4,9 +4,9 @@ const heart=$('saved').querySelector('svg').outerHTML
 const url=new URL(location.href), params=url.searchParams
 const filters={all:'All combinations',sheer:'Sheer centre',plain:'Plain centre'}
 const mode=()=>Object.hasOwn(filters,params.get('view'))?params.get('view'):'all'
-let saved=new Set(), only=params.get('saved')==='1',size=['7','9'].includes(params.get('ft'))?params.get('ft'):''
+let saved=new Set(), only, size
 try{saved=new Set(JSON.parse(localStorage.getItem('ih-curated-v1')||'[]').filter(id=>ideas.some(x=>x.id===id)))}catch{}
-let at=null,priorY=0,previous=''
+let at=null
 const title=r=>r.a.c+' <i>&amp;</i> '+(r.b.name==='Diamond Sheer'&&r.b.c==='White'?'White Diamond':r.b.c)
 const names=r=>r.a.name+' · '+r.a.c+' + '+r.b.name+' · '+r.b.c
 const alt=r=>r.a.c+' '+r.a.name+' on both sides of '+r.b.c+' '+r.b.name
@@ -33,7 +33,7 @@ function sync(){
  if(only)params.set('saved','1');else params.delete('saved')
  if($('search').value)params.set('q',$('search').value);else params.delete('q')
  url.hash=at?'look-'+at.id:''
- history.replaceState(null,'',url.href)
+ history.replaceState(at ? history.state : null,'',url.href)
 }
 function draw(){
  let rows=match()
@@ -46,7 +46,7 @@ function draw(){
 }
 function filter(key,star=false){
  params.delete('piece');only=star;params.set('view',key);$('search').value=''
- if(at){at=null;sync();route();window.scrollTo(0,0)}else{sync();draw()}
+ if(at){at=null;dialogs.takeOrigin();sync();route();window.scrollTo(0,0)}else{sync();draw()}
 }
 function product(f,label){
  return '<a class="product" data-key="'+f.id+'" href="/curtains.html#'+f.id+'"><img src="/curtain-assets/'+f.id+'-'+(f.pic==='shop'?'shop':'swatch')+'.webp" alt=""><span><small>'+label+(f.pic==='shop'?' · Shop photo':' · Illustration')+'</small><b>'+f.name+' · '+f.c+'</b></span></a>'
@@ -68,34 +68,48 @@ function show(r){
  '<a class="button" id="ask" target="_blank" rel="noopener">Ask about both on WhatsApp ↗</a><p class="fine">Each panel is 4 ft wide when flat. The number of panels depends on your window. Ask for each curtain’s price separately.'+(r.sheer?' For independent use, hang the sheer behind the other curtains on a second rod.':'')+'</p>'+
  '<div class="hint"><button class="saveText" aria-pressed="false" data-pin="'+r.id+'"></button><a href="/curtains.html">Browse all curtains ↗</a></div></div></div>'
  $('return').href=url.pathname.split('/').pop()+url.search
- $('return').onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();location.hash=''}}
  catalogueLinks();refreshSize();update()
  document.title=names(r)+' | Ishwar Handloom'
  $('one').querySelector('h1').focus({preventScroll:true})
  window.scrollTo(0,0)
 }
 function route(){
+ // Restore the entry we arrived at before updating links, filters or drafts.
+ url.href=location.href
+ only=params.get('saved')==='1'
+ size=['7','9'].includes(params.get('ft'))?params.get('ft'):''
+ $('search').value=params.get('q')||''
  catalogueLinks()
  const incoming=ideas.find(r=>'#look-'+r.id===location.hash)
- if(incoming&&!at)priorY=window.scrollY
  at=incoming||null
  $('list').hidden=!!at;$('one').hidden=!at
- if(at){show(at);sync();return}
+ if(at){show(at);return}
  setEnquiry(null)
  $('one').replaceChildren()
  document.title='Curtain combinations · Ishwar Handloom'
  draw()
- if(previous){const anchor=document.querySelector('[data-open="'+previous+'"]');if(anchor)anchor.focus({preventScroll:true});window.scrollTo(0,priorY);previous=''}
+ const {listItem,listY}=dialogs.takeOrigin()
+ if(listItem){
+  const anchor=[...document.querySelectorAll('[data-open]')].find(a=>a.dataset.open===listItem)
+  anchor?.focus({preventScroll:true})
+  window.scrollTo(0,listY)
+ }else window.scrollTo(0,0)
 }
 $('filters').innerHTML=Object.entries(filters).map(([k,v])=>'<button data-filter="'+k+'">'+v+'</button>').join('')
-$('search').value=params.get('q')||''
 $('search').oninput=()=>{params.delete('piece');params.set('view','all');sync();draw()}
 $('saved').onclick=()=>{filter('all',!!at||!only);window.scrollTo(0,0)}
 $('reset').onclick=()=>{filter('all');window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-pin],[data-filter],[data-ft],[data-open]');if(!b)return
- const {pin,filter:key,ft,open}=b.dataset
- if(open)previous=open
+ const link=e.target.closest('[data-open],#one .toolbar a')
+ if(link){
+  if(e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+  e.preventDefault()
+  if(link.id==='return'){dialogs.backToList(link.href);return}
+  dialogs.visit(link.href,link.dataset.open)
+  return
+ }
+ const b=e.target.closest('[data-pin],[data-filter],[data-ft]');if(!b)return
+ const {pin,filter:key,ft}=b.dataset
  if(pin){
   if(saved.has(pin))saved.delete(pin);else saved.add(pin)
   try{localStorage.setItem('ih-curated-v1',JSON.stringify([...saved]))}catch{}
@@ -122,14 +136,14 @@ const dialogs=dialogHistory({'room-view':()=>{
  img.alt=alt(at)
  actualSize(false)
  viewer.showModal()
-}})
+}},route)
 $('one').addEventListener('click',e=>{
  if(e.target.closest('[data-enlarge]'))dialogs.open('room-view')
 })
 $('room-close').onclick=()=>viewer.close()
 $('actual').onclick=()=>actualSize(!scroller.classList.contains('actual'))
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
-window.addEventListener('hashchange',route)
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 route()
 dialogs.restore()
+document.getElementById('catalogue-status').hidden=true

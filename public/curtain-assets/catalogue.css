@@ -221,7 +221,7 @@ body:has(dialog[open]){overflow:hidden}
  .summary{max-width:none}.copy h1,.copy .eyebrow{display:none}
  .ordering{margin:12px 0 20px}
  .facts{margin:20px auto 0;max-width:445px}
- body:has(#product:not([hidden])) footer{display:none}
+ body:has(#product:not([hidden])) footer{margin-top:18px;padding:14px 0;gap:4px;font-size:14px}
  .picker{flex-direction:row;align-items:center;margin:0 0 9px;gap:6px}
  .picker .choices{margin:-4px -5px -4px 0;gap:3px;width:min(71%,267px);max-width:none}
  .picker .tile{width:calc((100% - 9px)/4);height:auto;aspect-ratio:1}
@@ -249,7 +249,6 @@ body:has(dialog[open]){overflow:hidden}
 
 
 
-#product:not([hidden])~footer{display:none}
 body:has(#product:not([hidden])) footer p:first-child{display:none}
 body:has(#product:not([hidden])) footer{justify-content:center}
 #product .amount .guide{position:relative}
@@ -268,7 +267,7 @@ body:has(#product:not([hidden])) footer{justify-content:center}
  .detailtop{padding:0}#product .detailtop .back{min-height:40px}.thumbs .mini{aspect-ratio:2.05}
  .thumbs .thumb{line-height:1.05}.caption{font-size:14px}
 }
-@media(max-width:355px){.label b{font-size:13.7px}.buy{font-size:13.8px;gap:4px}.buy svg{width:18px}.cardtitle h2{letter-spacing:-.7px}}
+@media(max-width:355px){.label b{font-size:13.7px}.buy{font-size:14px;gap:4px}.buy svg{width:18px}.cardtitle h2{letter-spacing:-.7px}}
 .filters,.choices.many{overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
 .choices.many {padding:4px 1px;scroll-snap-type:x proximity}
 .choices.many .tile{scroll-snap-align:start;flex-shrink:0}
@@ -370,8 +369,8 @@ body:has(#product:not([hidden])) footer{justify-content:center}
 #zoom.magnify nav button[aria-pressed=true]{background:#79233b;color:white}
 #zoom.magnify .x{z-index:2}
 @media(max-width:360px),(max-height:480px){#zoom.magnify nav span{font-size:12px;line-height:1.15;margin:0 auto 0 3px;max-width:78px}#zoom.magnify nav button{padding:0 5px}}
-@media(max-height:406px),(max-width:285px){#zoom.magnify nav span{position:absolute;top:6px;left:6px;margin:0;max-width:none;background:#faf7f1e8;padding:4px;border-radius:4px}#zoom.magnify nav button{min-width:34px}}
-@media(max-height:320px){#zoom.magnify nav button{min-width:0;padding:0 5px}}
+@media(max-height:406px),(max-width:285px){#zoom.magnify nav span{position:absolute;top:6px;left:6px;margin:0;max-width:none;background:#faf7f1e8;padding:4px;border-radius:4px}}
+
 
 #zoom.magnify nav button.sample-link{font:600 14px/1.1 system-ui,sans-serif;margin-right:auto;background:#efe4d7;padding:2px 7px}@media(max-width:360px){#zoom.magnify nav button.sample-link{font-size:12px;padding:2px}}
 
@@ -415,14 +414,15 @@ body:has(#product:not([hidden])) footer{justify-content:center}
 #look-tiles b{font:550 17px/1.14 var(--heading);letter-spacing:-.35px}
 #look-tiles small{color:#67584e;font-size:14px;margin-top:3px}
 .exacts{display:flex;align-items:center;gap:12px;margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
-#look-exact{min-width:0;font:inherit;font-size:15px;padding:9px 10px;background:white;border:1px solid #dac6b7;color:#4a2831;border-radius:8px}
+#look-exact{appearance:none;height:46px;min-width:0;font:inherit;font-size:16px;padding:9px 26px 9px 10px;
+ background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='m1 2 6 6 6-6' stroke='%2379233b' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 8px center/12px no-repeat;border:1px solid #dac6b7;color:#4a2831;border-radius:8px}
 #style-reset{margin-left:auto;font-weight:650;font-size:14px;color:var(--maroon);text-decoration:underline;text-underline-offset:3px;min-height:36px}
 #style-reset:disabled{color:#887a72;text-decoration:none;cursor:default}
 @media(min-width:1121px){.filters{justify-content:flex-start}.width{font-size:14px}}
 @media(min-width:701px) and (max-width:1120px){.width{display:none}.results{gap:16px}}
 @media(max-width:820px){.detailtop span em{font-size:14px}}
 @media(max-width:700px){.results{display:flex;gap:12px}.filters{gap:15px}.filters button{min-height:40px}.style-row{gap:0}#style-open{padding:6px 9px;font-size:13px;min-height:38px;gap:6px}#style-open svg{width:13px;height:13px}#style-clear{width:28px}.cardtitle h2 em{font-size:13.5px}.cardtitle svg{margin-top:2px}.cardtitle h2{overflow-wrap:normal}.cardtitle h2 strong{margin-top:4px}.detailtop span em{font-size:13px}.detailtop span strong{margin-top:2px}
-#looks .inside{padding:16px}#look-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#look-tiles img{aspect-ratio:2.32}#look-tiles b{font-size:15px;margin:6px 7px 0}#look-tiles small{margin:2px 7px 0}#look-tiles button{padding-bottom:6px}#looks h2{font-size:25px}#looks header{margin-bottom:12px}.exacts{margin-top:13px;padding-top:10px;gap:6px;flex-wrap:wrap}.exacts label{display:none}#look-exact{width:calc(100% - 82px);font-size:14px;padding-inline:5px}
+#looks .inside{padding:16px}#look-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#look-tiles img{aspect-ratio:2.32}#look-tiles b{font-size:15px;margin:6px 7px 0}#look-tiles small{margin:2px 7px 0}#look-tiles button{padding-bottom:6px}#looks h2{font-size:25px}#looks header{margin-bottom:12px}.exacts{margin-top:13px;padding-top:10px;gap:6px;flex-wrap:wrap}.exacts label{display:none}#look-exact{width:calc(100% - 82px);padding-left:5px}
 }
 @media(max-width:370px){.cardtitle h2 em{font-size:12px}#style-open svg:first-child{display:none}.cardtitle h2 strong{font-size:12px}#look-tiles b{font-size:14px}}
 @media(max-height:740px) and (max-width:700px){#look-tiles img{aspect-ratio:3.6}}
@@ -469,7 +469,18 @@ body:has(#product:not([hidden])) footer{justify-content:center}
 #zoom:not(.magnify) #zoom-source{position:static;order:-1;display:flex;align-items:center;min-height:52px;padding-left:12px}
 #zoom:not(.magnify) .x{position:absolute;top:3px;right:4px}
 #zoom.magnify nav{width:100%;padding:5px 7px;gap:5px}
-#zoom.magnify nav button{min-height:44px}
+#zoom.magnify nav button{min-height:44px;min-width:44px}
+@media(max-height:405px){
+ #zoom.magnify nav button{padding:0 4px}
+ #zoom.magnify nav button.sample-link{padding:0 2px}
+ #zoom.magnify #zoom-source{max-width:calc(100% - 22px)}
+}
+/* Short landscape screens can scroll the illustration below its fixed heading. */
+@media(max-height:480px){
+ #zoom[open]:not(.magnify){width:min(100%,340px)}
+ #zoom:not(.magnify)>div{overflow-y:auto;aspect-ratio:auto}
+ #zoom:not(.magnify)>div>:is(.info-pic,.fit){height:auto;min-height:125cqw}
+}
 #zoom.magnify nav button[hidden]{display:none}
 #zoom .x{z-index:3}
 #listing .fav,#product .fav,#looks .dialog-close,#style-close,#style-clear{min-height:44px;min-width:44px}
@@ -480,7 +491,7 @@ footer a{display:inline-flex;align-items:center}
 #listing .style-row{flex-shrink:0}
 #listing .choices,.picker .choices{flex-wrap:wrap}
 #listing .choices .tile,.picker .choices .tile{min-width:44px;min-height:44px}
-#product .picture .info-pic,.info-pic .annotation small,.fit>p,.fit>span,.annotation span{font-size:max(14px,3.55cqw)}
+#product .picture .info-pic,#zoom .info-pic,.info-pic .annotation small,.fit>p,.fit>span,.annotation span{font-size:max(14px,3.55cqw)}
 .info-pic .annotation span,.fit>span{font-size:max(14px,2.87cqw)}
 .info-pic .annotation{line-height:1.25}
 .info-pic.room-header>img{object-position:50% 0}

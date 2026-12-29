@@ -40,6 +40,41 @@ function dialogHistory(openers, route) {
   const stack = []
   let openedAt
   let closing = false
+  let returning = false
+  let fallbackList
+
+  // Count only detail entries we pushed ourselves. A direct link may have
+  // come from another site, so never blindly go back to find the list.
+  let listOrigin = history.state?.listOrigin
+  function visit(href, listItem) {
+    // One history write per opening, even during rapid browsing in WebKit.
+    // Carry the starting card through pairs, Forward and reload.
+    if (listItem) listOrigin = { listItem, listY: window.scrollY }
+    const steps = listItem ? 1 : (history.state?.detailSteps || 0) + 1
+    history.pushState({ detailSteps: steps, listOrigin }, '', href)
+    route()
+  }
+  function takeOrigin() {
+    const origin = listOrigin
+    listOrigin = undefined
+    return origin || {}
+  }
+
+  function backToList(href) {
+    if (returning) return
+    const steps = history.state?.detailSteps
+    if (!steps) {
+      history.replaceState(null, '', href)
+      route()
+      return
+    }
+    returning = true
+    // A chain started on a shared detail URL has no preceding list.
+    // Replace its first detail with the list once we get back there.
+    if (!history.state.listOrigin) fallbackList = href
+    history.go(-steps)
+  }
+
   function show(id) {
     const dialog = document.getElementById(id)
     if (dialog.open) return
@@ -80,9 +115,15 @@ function dialogHistory(openers, route) {
   }
   window.addEventListener('popstate', event => {
     closing = false
+    returning = false
+    if (fallbackList) {
+      history.replaceState(null, '', fallbackList)
+      fallbackList = undefined
+    }
+    if (event.state?.listOrigin) listOrigin = event.state.listOrigin
     const samePage = stack.length && openedAt === location.href
     sync(event.state)
-    if (!samePage && !event.state?.curtainDialogs) route?.()
+    if (!samePage && !event.state?.curtainDialogs) route()
   })
   // A filter selection replaces its picker with the resulting list.
   function commit() {
@@ -92,5 +133,5 @@ function dialogHistory(openers, route) {
       history.replaceState(null, '', location.href)
     }
   }
-  return {open, commit, restore: () => sync(history.state)}
+  return {open, commit, visit, backToList, takeOrigin, restore: () => sync(history.state)}
 }

@@ -427,7 +427,9 @@
     .idea,.how li{break-inside:avoid}
   }
   #clear-qty { display:block; min-height:44px; font:inherit; font-size:14px; text-decoration:underline; cursor:pointer; background:none; border:0; color:var(--brand); }
-  #clear-qty[hidden] { display:none }
+  #qty[aria-invalid="true"] { border-color:#962f30 }
+  #qty-error { font-size:15px; color:#86252a; margin-top:8px }
+  #ask-no-qty { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; font-size:15px; color:var(--brand) }
   #qty-help { display:block; margin-top:6px; font-size:14px }
 </style>
 </head>
@@ -537,9 +539,11 @@
         </fieldset>
         <fieldset class="group">
           <legend><label for="qty">How many pieces? <span class="opt">(optional)</span></label></legend>
-          <input type="text" name="qty" id="qty" maxlength="40" placeholder="e.g. 50 or 50-60" aria-describedby="qty-help">
+          <input type="text" name="qty" id="qty" maxlength="40" placeholder="e.g. 50 or 50-60" aria-describedby="qty-help qty-error">
+          <p id="qty-error" role="status" hidden>Enter a positive number or a range like 50-60, with the smaller number first.</p>
+          <a id="ask-no-qty" target="_blank" rel="noopener" hidden>Ask without a quantity ↗</a>
           <button type="button" id="clear-qty" hidden>Clear quantity</button>
-          <span id="qty-help">Try 50, 50-60 or 50 to 60.</span>
+          <span id="qty-help">Try 50, about 50, 1,000 or 50 to 60.</span>
         </fieldset>
         <div class="go">
           <button class="btn" type="submit">See ideas for your order</button>
@@ -789,18 +793,42 @@
   var optional = Array.prototype.slice.call(form.querySelectorAll('input[name="budget"]'));
   var quantity = doc.getElementById('qty');
   var clearQuantity = doc.getElementById('clear-qty');
+  var quantityError = doc.getElementById('qty-error');
+  var askWithoutQuantity = doc.getElementById('ask-no-qty');
+  function pieceCount(text) {
+    // Validate grouping before removing commas. Accept 100,000 and 1,00,000.
+    if (!/^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})$/.test(text)) return null;
+    var n = Number(text.replace(/,/g, ''));
+    return n > 0 && n <= 9999999999 ? n : null;
+  }
   function parseQuantity(value) {
     var text = typeof value === 'string' ? value.trim() : '';
     if (!text) return '';
-    var match = /^0*([1-9][0-9]{0,9})(?:(?:\s*[-–—]\s*|\s+to\s+)0*([1-9][0-9]{0,9}))?$/i.exec(text);
-    if (!match || (match[2] && Number(match[2]) < Number(match[1]))) return null;
-    return match[1] + (match[2] ? '-' + match[2] : '');
+    var match = /^(?:(about|around|approximately|approx\.?)\s+)?([\d,]+)(?:(?:\s*[-–—]\s*|\s+to\s+)([\d,]+))?\s*(?:pcs?\.?|pieces?)?$/i.exec(text);
+    if (!match) return null;
+    var first = pieceCount(match[2]), last = match[3] ? pieceCount(match[3]) : first;
+    if (!first || !last || last < first) return null;
+    return (match[1] ? 'about ' : '') + first.toLocaleString('en-IN') +
+      (last !== first ? '-' + last.toLocaleString('en-IN') : '');
   }
   function quantityText() {
     var value = parseQuantity(quantity.value);
+    var invalid = value === null;
     clearQuantity.hidden = !quantity.value;
-    quantity.setCustomValidity(value === null ? 'Enter a positive number or a range such as 50-60, or clear the quantity.' : '');
+    askWithoutQuantity.hidden = quantityError.hidden = !invalid;
+    quantity.setAttribute('aria-invalid', String(invalid));
+    quantity.setCustomValidity(invalid ? quantityError.textContent : '');
     return value || '';
+  }
+  function checkQuantity() {
+    if (quantity.validity.valid) return true;
+    if (step === 2) {
+      history.replaceState(null, '', '#order');
+      route(false);
+    }
+    quantity.focus({ preventScroll: true });
+    quantity.parentElement.scrollIntoView({ block: 'center' });
+    return false;
   }
   clearQuantity.onclick = function () {
     quantity.value = '';
@@ -809,12 +837,8 @@
   };
   [headWa, barWa, send].forEach(function (link) {
     if (link) link.addEventListener('click', function (event) {
-      quantityText();
-      if (!quantity.reportValidity()) {
-        event.preventDefault();
-        if (location.hash === '#ideas') location.hash = 'order';
-        quantity.focus();
-      }
+      update();
+      if (!checkQuantity()) event.preventDefault();
     });
   });
   var otherRadio = form.querySelector('input[name="occasion"][value="Something else"]');
@@ -893,7 +917,7 @@
   function save() {
     try {
       sessionStorage.setItem(KEY, JSON.stringify({
-        o: chosen('occasion'), b: chosen('budget'), q: chosen('qty'), n: note.value,
+        o: chosen('occasion'), b: chosen('budget'), q: quantity.value, n: note.value,
         t: ticks.filter(function (t) { return t.checked; }).map(tickId)
       }));
     } catch (e) {}
@@ -902,7 +926,7 @@
     try {
       var s = JSON.parse(sessionStorage.getItem(KEY) || 'null');
       if (!s) return;
-      quantity.value = parseQuantity(s.q) || '';
+      if (typeof s.q === 'string') quantity.value = parseQuantity(s.q) ?? s.q;
       [['occasion', s.o], ['budget', s.b]].forEach(function (p) {
         Array.prototype.forEach.call(form.querySelectorAll('input[name="' + p[0] + '"]'), function (r) { r.checked = r.value === p[1]; });
       });
@@ -942,7 +966,7 @@
     if (own) parts.push([' It is for: ' + own + (/[.!?।॥؟…]$/.test(own) ? '' : '.')]);   /* Hindi and Urdu sentence ends count too */
     else if (o && o !== OTHER) parts.push([' Occasion: ' + o + '.']);
     if (b) { parts.push([' Budget per piece: ']); parts.push([b, true]); parts.push(['.']); }
-    if (q) parts.push([' Quantity: ' + q + (q === '1' ? ' piece.' : ' pieces.')]);
+    if (q) parts.push([' Quantity: ' + q + (q === '1' || q === 'about 1' ? ' piece.' : ' pieces.')]);
     if (likes.length) parts.push([' I like: ' + likes.join(', ') + '.']);
     parts.push([' Please share options and prices.']);
 
@@ -952,7 +976,9 @@
       parts.forEach(function (p) { piece(out, p[0], '', p[1]); });
     }
     /* every green button on the page carries this message */
-    send.href = WA + encodeURIComponent(text);
+    askWithoutQuantity.href = WA + encodeURIComponent(text);
+    // Invalid drafts must never look like a valid order with a missing quantity.
+    send.href = quantity.validity.valid ? askWithoutQuantity.href : '#order';
     if (barWa) barWa.href = send.href;
     if (headWa) headWa.href = send.href;
 
@@ -1038,7 +1064,7 @@
       try { first.focus({ preventScroll: true }); } catch (err2) { first.focus(); }
       return;
     }
-    if (!quantity.reportValidity()) return;
+    if (!checkQuantity()) return;
     if (location.hash === '#ideas') { route(true); return; }
     /* the entry being left becomes a plain step 1 entry, so Back and "Change" return to step 1 even when
        the visitor came in through another hash such as #visit */

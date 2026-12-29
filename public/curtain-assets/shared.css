@@ -30,3 +30,7 @@ body>header>nav,body>header>.wrap{flex:1;width:auto;margin:0}
  html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
  .pieces a{font-size:14px}
 }
+/* Keep the shop links available even if the catalogue scripts never start. */
+#catalogue-status{padding:30px 0;font-size:16px;line-height:1.5}
+#catalogue-status[hidden],#catalogue-status:not([hidden])~section,
+body:has(#catalogue-status:not([hidden])) :is(.save-toggle,#saved){display:none}

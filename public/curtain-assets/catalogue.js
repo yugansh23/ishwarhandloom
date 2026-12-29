@@ -8,7 +8,7 @@ const key='ih:curtains:choices-v2';
 let range='all';
 const inRange=d=>range==='all'||d.range.toLowerCase()===range;
 const productTitle=d=>d.name+(d.look?' <em>('+d.look+')</em>':'')+(d.blackout100?' <strong>100% Blackout Curtains</strong>':'');
-let saved=Object.create(null),selectedLength=0,active=null,filter='All designs',onlySaved=false,slide=0,fromList=false,prevY=0;
+let saved=Object.create(null),selectedLength=0,active=null,filter='All designs',onlySaved=false,slide=0,prevY=0;
 try{const remembered=JSON.parse(localStorage.getItem(key)||'{}');
  for(const d of list)if(d.colours.includes(remembered[d.id])){saved[d.id]=d.colours.indexOf(remembered[d.id]);colours[d.id]=saved[d.id]}}catch{}
 const icon=id=>`<svg aria-hidden="true"><use href="#${id}"></use></svg>`;
@@ -147,7 +147,12 @@ function refreshStyle(){
 }
 function chooseLook(key='',exact=''){
  const group=styles.find(g=>g.title===exact)
- styleKey=group?.key||key;exactLook=group?'':exact
+ const nextKey=group?.key||key, nextLook=group?'':exact
+ if($('#looks').open&&styleKey===nextKey&&exactLook===nextLook){
+  $('#looks').close()
+  return
+ }
+ styleKey=nextKey;exactLook=nextLook
  if($('#looks').open)dialogs.commit()
  filterGrid(filter,onlySaved)
  $('#style-open').focus({preventScroll:true})
@@ -264,8 +269,8 @@ function setOrder(){
  const msg='Hi, I would like to '+(selectedLength?'order':'enquire about')+' the '+item+' in '+c+', '+(selectedLength?selectedLength+' ft':'7 ft or 9 ft')+' long and 4 ft / 48 inches wide per panel. Please confirm the price, pack size and availability.';
  $('#wa').href='https://wa.me/919013282866?text='+encodeURIComponent(msg);
  setEnquiry($('#wa'));
- const paired=ideas.some(r=>[r.a.id,r.b.id].includes(colourKey(d,colours[d.id])));
- $('#wa span').textContent=paired?(selectedLength?'Order · '+c+' · '+selectedLength+' ft':'Check price · '+c):selectedLength?'Order '+(c.length<12?c+', ':'')+selectedLength+' ft on WhatsApp':'Check price on WhatsApp';
+ $('#wa span').textContent=selectedLength?'Order on WhatsApp':'Check price on WhatsApp';
+ $('#wa').setAttribute('aria-label',$('#wa span').textContent+' for '+d.name+' in '+c+(selectedLength?', '+selectedLength+' ft':''));
  if(location.hash!==links(d))history.replaceState(history.state,'',links(d));
 }
 // Size guides use one coordinate system for the flat panels and extension lines.
@@ -361,6 +366,7 @@ function show(n){
 const ro=new ResizeObserver(()=>{if(active)show(slide)});
 function openProduct(d){
  if(!active)prevY=window.scrollY;
+ else ro.disconnect();
  active=d;slide=0;names[2]=d.eyelets?'Eyelets':'Hanging';
  listing.hidden=true;product.hidden=false;
  document.title=d.title+' | Ishwar Handloom';
@@ -403,11 +409,15 @@ function closeProduct(){
  setEnquiry(null);ro.disconnect();active=null;product.hidden=true;product.textContent='';listing.hidden=false;
  document.title='Curtains | Ishwar Handloom';updateFilters();
  if(onlySaved){for(const k in saved)choose(byId[k],saved[k]);}
- window.scrollTo(0,prevY);$('.image-link',card(d)).focus({preventScroll:true});
+ const {listItem,listY}=dialogs.takeOrigin()
+ window.scrollTo(0,listY??prevY);
+ $('.image-link',card(byId[listItem]||d)).focus({preventScroll:true});
 }
 function backToList(){
- if(history.state?.fromList)history.back();
- else {history.replaceState(null,'',stylePath());closeProduct()}
+ const listUrl=new URL(location.href)
+ listUrl.searchParams.delete('pair')
+ listUrl.hash=stylePath()
+ dialogs.backToList(listUrl.href)
 }
 function readHash(){
  for(const node of $$('dialog[open]'))node.close();
@@ -418,7 +428,8 @@ function readHash(){
  if(!d){readList(['curtains']);return}
  const idx=d.colours.findIndex(x=>x.toLowerCase().replaceAll(' ','-')===c);
  if(idx>=0)colours[id]=idx;
- if(l==='7ft'||l==='9ft')selectedLength=+l[0];
+ const length=l==='7ft'||l==='9ft'?l[0]:new URLSearchParams(location.search).get('ft');
+ selectedLength=['7','9'].includes(length)?+length:0;
  openProduct(d);setLength(selectedLength);
 }
 function filterGrid(f,savedOnly,nextRange=range){
@@ -446,7 +457,7 @@ document.addEventListener('click',e=>{
 
  if(target.matches('.back'))backToList();
  if(target.matches('.image-link,.cardtitle')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){
-  e.preventDefault();history.pushState({fromList:true},'',links(d));openProduct(d);
+  e.preventDefault();dialogs.visit(links(d),d.id);
  }
  if(target.matches('.thumb'))show(+target.dataset.n);
  if(target.matches('.guide')){show(3);$('.gallery').scrollIntoView({block:'nearest'})}
@@ -628,9 +639,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('#pairing .pieces a');
  if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  e.preventDefault()
- if(a.href!==location.href)history.pushState({fromList:false},'',a.href)
- if(active)ro.disconnect()
- readHash()
+ if(!a.hasAttribute('aria-current')&&a.href!==location.href)dialogs.visit(a.href)
 });
 
 bindStyles();grid();writeLabel();
@@ -638,3 +647,4 @@ const preferredLength=new URLSearchParams(location.search).get('ft')
 if(['7','9'].includes(preferredLength))setLength(+preferredLength);
 readHash();
 dialogs.restore()
+document.getElementById('catalogue-status').hidden=true

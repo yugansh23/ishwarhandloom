@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
-import { chromium } from 'playwright'
+import { chromium, firefox, webkit } from 'playwright'
 import { preview } from 'vite'
 
 // Serve the production output. Only requests to this local server are allowed.
@@ -8,7 +8,8 @@ let server, browser, origin
 before(async () => {
   server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
   origin = 'http://127.0.0.1:' + server.httpServer.address().port
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+  const engine = { chromium, firefox, webkit }[process.env.STOREFRONT_BROWSER || 'chromium']
+  browser = await engine.launch(engine === chromium ? { executablePath: process.env.CHROMIUM_PATH } : {})
 })
 after(async () => {
   await browser?.close()
@@ -17,7 +18,7 @@ after(async () => {
 
 async function shop(t, width = 360, height = 660) {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' })
-  page.setDefaultTimeout(5000)
+  page.setDefaultTimeout(8000)
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
@@ -241,6 +242,9 @@ test('contact links survive missing scripts on both curtain pages', async t => {
   await page.route('**/curtain-assets/*.js', r => r.fulfill({ contentType: 'text/javascript', body: '' }))
   for (const path of ['/curtains.html', '/curtain-combinations.html']) {
     await page.goto(origin + path)
+    assert.ok(await page.isVisible('#catalogue-status'))
+    assert.match(await page.innerText('#catalogue-status'), /contact the shop/)
+    assert.equal(await page.locator('#list:visible,#listing:visible').count(), 0)
     const links = page.locator('.shop-contact a:visible')
     assert.equal(await links.count(), 3)
     await checkControls(page, '.shop-contact a')
@@ -249,7 +253,7 @@ test('contact links survive missing scripts on both curtain pages', async t => {
 
 
 test('the grid defers full images and each of the 67 colours has five correctly labelled views', async t => {
-  const page = await shop(t)
+  const page = await shop(t, 320, 660)
   const requests = new Set()
   page.on('request', req => {
     if (req.resourceType() === 'image') requests.add(new URL(req.url()).pathname)
@@ -278,6 +282,17 @@ test('the grid defers full images and each of the 67 colours has five correctly 
         button?.click()
         const key = location.hash.slice(1).split('/').slice(0, 2).join('/')
         const path = '/curtain-assets/' + key + '-'
+        const shipping = document.querySelector('#product .delivery')
+        if (!shipping.checkVisibility() || !shipping.innerText.includes('delivered across Delhi and NCR')) {
+          throw new Error(key + ' missing delivery information')
+        }
+        document.querySelector('#product [data-length="7"]').click()
+        const order = document.querySelector('#wa span')
+        const draft = new URL(order.parentElement.href).searchParams.get('text')
+        if (order.offsetHeight > Math.ceil(parseFloat(getComputedStyle(order).lineHeight)) ||
+            !draft.includes(document.querySelector('#shade').innerText) || !draft.includes('7 ft long')) {
+          throw new Error(key + ' wraps or has a mismatched order')
+        }
         const expected = ['AI room preview', 'AI fabric preview', 'AI hanging preview',
           'Illustrated size guide', 'AI styling preview']
         for (const [n, tab] of document.querySelectorAll('#product .thumb').entries()) {
@@ -309,4 +324,219 @@ test('the grid defers full images and each of the 67 colours has five correctly 
     return { shades, views }
   })
   assert.deepEqual(total, { shades: 67, views: 335 })
+})
+
+test('every room returns to the list after a length change, and Forward restores its order', async t => {
+  const page = await shop(t)
+  const list = origin + '/curtain-combinations.html'
+  await page.goto(list)
+  const ids = await page.locator('[data-open]').evaluateAll(els => els.map(el => el.dataset.open))
+  assert.equal(ids.length, 9)
+  const general = await page.locator('.shop-contact .chat').getAttribute('href')
+  for (const [width, height] of [[360, 660], [1366, 768]]) {
+    await page.setViewportSize({ width, height })
+    for (const ft of ['7', '9']) {
+      for (const id of ids) {
+        const card = page.locator('[data-open="' + id + '"]')
+        await card.scrollIntoViewIfNeeded()
+        const previousY = await page.evaluate(() => scrollY)
+        await card.click()
+        await page.click('[data-ft="' + ft + '"]')
+        const detail = page.url()
+        assert.equal(detail, list + '?ft=' + ft + '#look-' + id)
+        await page.goBack()
+        await page.waitForSelector('#list')
+        assert.equal(page.url(), list)
+        assert.equal(await page.locator('.shop-contact .chat').getAttribute('href'), general)
+        assert.equal(await card.evaluate(el => document.activeElement === el), true)
+        assert.ok(Math.abs(previousY - await page.evaluate(() => scrollY)) < 5)
+        await page.goForward()
+        await page.waitForSelector('#one')
+        assert.equal(page.url(), detail)
+        assert.equal(await page.locator('[data-ft][aria-pressed=true]').getAttribute('data-ft'), ft)
+        const draft = await page.locator('#ask').getAttribute('href')
+        assert.ok(new URL(draft).searchParams.get('text').includes(ft + ' ft length'))
+        assert.equal(await page.locator('.shop-contact .chat').getAttribute('href'), draft)
+        const products = await page.locator('#one .product').evaluateAll(nodes => nodes.map(a => a.href))
+        assert.equal(products.length, 2)
+        assert.ok(products.every(url => url.endsWith('/' + ft + 'ft')))
+        await page.click('#return')
+        await page.waitForSelector('#list')
+        assert.equal(page.url(), list)
+        assert.equal(await card.evaluate(el => document.activeElement === el), true)
+      }
+    }
+  }
+})
+
+test('different lengths, search, saved rooms and viewer reload respect history', async t => {
+  const page = await shop(t)
+  const list = origin + '/curtain-combinations.html?view=sheer&ft=7'
+  await page.goto(list)
+  assert.equal(await page.locator('[data-open]').count(), 3)
+  await page.click('[data-open]')
+  const first = page.url()
+  await page.click('.toolbar .buttons a:last-child')
+  await page.click('[data-ft="9"]')
+  const second = page.url()
+  await page.goBack()
+  assert.equal(page.url(), first)
+  assert.equal(await page.locator('[data-ft="7"]').getAttribute('aria-pressed'), 'true')
+  await page.goForward()
+  assert.equal(page.url(), second)
+  await page.click('.big')
+  await page.reload()
+  await waitForLayers(page, 'room-view')
+  await page.goBack()
+  await waitForLayers(page)
+  assert.equal(page.url(), second)
+  await page.click('#return')
+  await page.waitForSelector('#list')
+  assert.equal(page.url(), list)
+  const href = await page.locator('#cards .pieces a').first().getAttribute('href')
+  assert.ok(href.endsWith('/7ft'))
+  await page.click('[data-open]')
+  await page.click('[data-ft="9"]')
+  await page.click('#saved')
+  await page.waitForSelector('#empty')
+  await page.goBack()
+  await page.waitForSelector('[data-filter="sheer"][aria-pressed="true"]')
+  assert.equal(page.url(), list)
+  assert.equal(await page.locator('[data-open]').count(), 3)
+  await page.fill('#search', 'petrol')
+  const results = page.url()
+  await page.click('[data-open]')
+  await page.click('[data-ft="9"]')
+  await page.goBack()
+  await page.waitForSelector('#list')
+  assert.equal(page.url(), results)
+  assert.equal(await page.inputValue('#search'), 'petrol')
+  assert.ok((await page.locator('#cards .pieces a').first().getAttribute('href')).endsWith('/7ft'))
+})
+
+test('list shortcuts consume only their own detail trail, including direct and paired links', async t => {
+  const page = await shop(t)
+  const catalogue = origin + '/curtains.html'
+  const pairs = origin + '/curtain-combinations.html'
+  await page.goto(origin)
+  await page.goto(pairs)
+  await page.click('[data-open]')
+  await page.click('[data-ft="7"]')
+  await page.click('.toolbar .buttons a:last-child')
+  await page.click('#return')
+  await page.waitForSelector('#list')
+  await page.goBack()
+  assert.equal(page.url(), origin + '/')
+  await page.goto(pairs + '?ft=7#look-38-24')
+  await page.click('#return')
+  await page.waitForSelector('#list')
+  assert.equal(page.url(), pairs + '?ft=7')
+  await page.goto(catalogue)
+  await page.click('#card-soft-lustre .image-link')
+  await page.click('#product [data-length="7"]')
+  await page.click('#pairing .pieces a:not([aria-current])')
+  assert.match(page.url(), /petal-chain-sheer\/turquoise\/7ft$/)
+  await page.click('.back')
+  await page.waitForSelector('#listing')
+  assert.equal(page.url(), catalogue)
+  assert.ok(await page.locator('#card-soft-lustre .image-link').evaluate(el => document.activeElement === el))
+  await page.goBack()
+  assert.equal(page.url(), pairs + '?ft=7')
+  await page.goto(catalogue + '#soft-lustre/petrol-teal/7ft')
+  await page.click('#pairing .pieces a:not([aria-current])')
+  await page.click('.back')
+  await page.waitForSelector('#listing')
+  assert.equal(page.url(), catalogue + '#curtains')
+  await page.goBack()
+  assert.equal(page.url(), pairs + '?ft=7')
+})
+
+test('selecting the current style again leaves no extra Back step', async t => {
+  const page = await shop(t)
+  await page.goto(origin + '/curtains.html')
+  for (let i = 0; i < 2; i++) {
+    await page.click('#style-open')
+    await page.click('button[data-key=glam]')
+    await page.waitForFunction(() => !history.state?.curtainDialogs)
+    assert.match(page.url(), /#style\/soft-glamour$/)
+  }
+  await page.goBack()
+  await page.waitForFunction(() => !location.hash)
+  assert.equal(await page.locator('#listing article:visible').count(), 28)
+})
+
+
+test('bulk enquiry taps preserve counts and let shoppers explicitly omit invalid input', async t => {
+  const page = await shop(t)
+  await page.goto(origin + '/bulk.html#order')
+  await page.locator('label.chip:has(input[name=occasion])').first().click()
+  const qty = page.locator('#qty')
+  // Observe the real link handlers, then stop the browser before it opens WhatsApp.
+  async function taps(selector = '#barWa,#headWa,#bulkSend') {
+    return page.locator(selector).evaluateAll(links => links.map(link => {
+      let allowed
+      document.addEventListener('click', event => {
+        allowed = !event.defaultPrevented
+        event.preventDefault()
+      }, { once: true })
+      link.click()
+      return [allowed, new URL(link.href).searchParams.get('text')]
+    }))
+  }
+  for (const [value, expected] of [
+    ['50', '50 pieces'], ['50 pcs', '50 pieces'], ['about 50', 'about 50 pieces'],
+    ['1,000', '1,000 pieces'], ['1,00,000 pieces', '1,00,000 pieces'],
+    ['1,000 to 1,250 pcs', '1,000-1,250 pieces'], ['50 to 60', '50-60 pieces']
+  ]) {
+    await qty.fill(value)
+    const checks = await taps()
+    assert.equal(checks.length, 3)
+    for (const [allowed, text] of checks) {
+      assert.ok(allowed && text.includes('Quantity: ' + expected + '.'), value)
+    }
+  }
+  await page.reload()
+  assert.equal(await qty.inputValue(), '50-60')
+  for (const value of ['50,5', '0', '60-50', '5.5', '50x', '1,00']) {
+    await qty.fill(value)
+    assert.ok((await taps()).every(([allowed]) => !allowed))
+    assert.equal(await qty.getAttribute('aria-invalid'), 'true')
+    assert.ok(await page.isVisible('#qty-error'))
+    assert.ok(await page.isVisible('#ask-no-qty'))
+    assert.ok(await qty.evaluate(el => el === document.activeElement))
+  }
+  await page.reload()
+  assert.equal(await qty.inputValue(), '1,00')
+  assert.ok(await page.isVisible('#qty-error'))
+  const [[allowed, draft]] = await taps('#ask-no-qty')
+  assert.ok(allowed && draft.includes('Occasion:') && !draft.includes('Quantity:'))
+  await qty.fill('50 pcs')
+  assert.ok(!(await page.isVisible('#qty-error')))
+  assert.ok(!(await page.isVisible('#ask-no-qty')))
+  assert.ok((await taps()).every(([ok, msg]) => ok && msg.includes('50 pieces')))
+})
+
+test('small phones keep readable zoom descriptions, controls and a compact footer', async t => {
+  const page = await shop(t, 320)
+  await page.goto(origin + '/curtains.html#soft-lustre/petrol-teal/7ft')
+  assert.ok(await page.isVisible('footer a[href="/bulk.html"]'))
+  for (const [width, height] of [[320, 660], [360, 660], [568, 320], [660, 360]]) {
+    await page.setViewportSize({ width, height })
+    for (const n of [0, 1, 2, 4]) {
+      await page.locator('.thumb').nth(n).click()
+      await page.click('.picture[aria-hidden=false]')
+      await waitForLayers(page, 'zoom')
+      if (n === 0) {
+        await checkControls(page, '#zoom button')
+        assert.equal(await page.locator('#zoom [data-mag]:visible').count(), 2)
+        assert.ok(await page.locator('#zoom nav').evaluate(el => el.scrollWidth <= el.clientWidth))
+      } else {
+        const copy = page.locator('#zoom .annotation p')
+        assert.ok(await copy.evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 14))
+        assert.ok(await page.locator('#zoom .info-pic').evaluate(el => el.scrollHeight <= el.clientHeight + 1))
+      }
+      await page.goBack()
+      await waitForLayers(page)
+    }
+  }
 })

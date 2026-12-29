@@ -186,3 +186,42 @@ test('The web catalogue stays within the reviewed image budget', () => {
   }
   assert.ok(bytes > 0 && bytes <= 75000000, 'Review image weight before exceeding 75 MB')
 })
+
+test('Room previews, shop photos and delivery information have explicit labels', () => {
+  const home = read('../index.html')
+  const catalogue = read('curtain-assets/catalogue.js')
+  const pairs = read('curtain-assets/pairs.js')
+  assert.equal(home.split('<span class="room-note">AI preview</span>').length - 1, 2)
+  assert.match(home, /class="tag-price">AI room preview</)
+  const badge = '<span class="image-label">AI room preview</span>'
+  assert.ok(catalogue.includes(badge))
+  assert.equal(pairs.split(badge).length - 1, 2)
+  assert.match(read('curtain-combinations.html'), /id="room-label">AI room preview</)
+  assert.match(catalogue, /<small>AI room preview<\/small>/)
+  for (const label of ['AI room preview', 'AI fabric preview', 'AI hanging preview',
+    'Shop photograph', 'Illustrated size guide', 'AI styling preview']) {
+    assert.ok(catalogue.includes("'" + label + "'"), label)
+  }
+  assert.match(catalogue, /class="delivery">Pick up from the shop, or get it delivered across Delhi and NCR\.</)
+})
+
+test('Check the default listing and each colour separately from the whole collection', () => {
+  function size(url) {
+    return statSync(new URL(url.slice(1), root)).size
+  }
+  const previews = new Set(designs.map(d => d.assets[0].card))
+  for (const [id, { assets }] of colours) {
+    previews.add(assets.swatch)
+    const files = new Set(Object.values(assets).filter(value => typeof value === 'string' && value.endsWith('.webp')))
+    const total = [...files].reduce((sum, path) => sum + size(path), 0)
+    assert.ok(total <= 2_000_000, id + ' exceeds 2 MB across all images')
+  }
+  const thumbnails = read('curtains.html').match(/\/curtain-assets\/rooms\/[^"]+-sm\.webp/g)
+  assert.equal(thumbnails.length, 3)
+  thumbnails.forEach(path => previews.add(path))
+  const listing = [...previews].reduce((sum, path) => sum + size(path), 0)
+  assert.ok(listing <= 2_000_000, 'Grid images exceed 2 MB')
+  for (const [id, { assets }] of colours) {
+    assert.ok(listing + size(assets.room) <= 2_500_000, id + ' exceeds the list and hero budget')
+  }
+})
