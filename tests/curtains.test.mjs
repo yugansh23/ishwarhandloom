@@ -91,3 +91,75 @@ test('Room links use both catalogue ranges and bulk copy has no six-piece thresh
     assert.doesNotMatch(page, /\b(?:six|6)\+? (?:pieces|pcs)\b/i)
   }
 })
+
+test('Phone, directions and WhatsApp links remain usable without JavaScript', () => {
+  for (const path of ['curtains.html', 'curtain-combinations.html']) {
+    const bar = read(path).match(/<div class="shop-contact"[^>]*>([\s\S]*?)<\/div>/)?.[1]
+    assert.ok(bar, path)
+    assert.match(bar, /href="tel:\+919013282866"/)
+    assert.match(bar, /https:\/\/wa\.me\/919013282866\?text=/)
+    assert.match(bar, /destination_place_id=ChIJ_9Sb3NkEDTkRl5KA9CC_BjQ/)
+  }
+  for (const path of ['../index.html', 'bulk.html', 'curtains.html', 'curtain-combinations.html',
+    'curtain-assets/catalogue.js', 'curtain-assets/pairs.js']) {
+    const destinations = [...read(path).matchAll(/(?:wa\.me\/|tel:\+?)(\d+)/g)]
+    assert.ok(destinations.length, path)
+    for (const [, number] of destinations) assert.equal(number, '919013282866', path)
+  }
+})
+
+test('Blackout is restricted to the four confirmed designs', () => {
+  const confirmed = ['buti', 'fine-fleck', 'soft-lustre', 'trailing-buds']
+  assert.deepEqual(designs.filter(d => d.blackout100).map(d => d.id).sort(), confirmed)
+  for (const d of designs) {
+    assert.equal(/blackout/i.test(d.title), confirmed.includes(d.id), d.id)
+  }
+})
+
+test('Room views have enough source pixels and mobile previews stay small', () => {
+  for (const [id, { assets }] of colours) {
+    const image = readFileSync(new URL(assets.room.slice(1), root))
+    assert.equal(image.toString('ascii', 12, 16), 'VP8 ', id)
+    assert.equal(image.readUInt16LE(26) & 0x3fff, assets.width, id)
+    assert.ok(assets.width >= 1080, id)
+    if (assets.zoom) {
+      const zoom = readFileSync(new URL(assets.zoom.slice(1), root))
+      assert.ok(assets.zoom.endsWith('.webp'), id)
+      assert.equal(zoom.readUInt16LE(26) & 0x3fff, assets.zoomWidth, id)
+    }
+    for (const key of ['card', 'swatch']) {
+      const size = statSync(new URL(assets[key].slice(1), root)).size
+      assert.ok(size <= (key === 'card' ? 150000 : 15000), id)
+    }
+  }
+})
+
+test('All paired scenes reserve their original aspect ratio and link to 15 colours', () => {
+  assert.equal(new Set(rooms.flatMap(r => [r.a.id, r.b.id])).size, 15)
+  for (const r of rooms) {
+    const img = readFileSync(new URL('curtain-assets/rooms/' + r.id + '.webp', root))
+    assert.equal(img.readUInt16LE(26) & 0x3fff, r.width)
+    assert.equal(img.readUInt16LE(28) & 0x3fff, r.height)
+  }
+})
+
+test('Shop detail views use distinct photographs for the shades shoppers need to compare', () => {
+  const photos = new Set()
+  for (const [id, { assets, design }] of colours) {
+    if (!assets.shop) continue
+    assert.ok(assets.photoWidth > 0, id)
+    photos.add(assets.shop)
+    if (design.id === 'fine-fleck' || id === 'willow-trail/pale-stone' || id === 'petal-chain-sheer/marigold') {
+      assert.equal(assets.photoDetail, true, id)
+    }
+  }
+  assert.equal(photos.size, 34)
+  for (const [first, second] of [
+    ['fine-fleck/pale-lilac', 'fine-fleck/oat'],
+    ['fine-fleck/oat', 'fine-fleck/pearl-white'],
+    ['willow-trail/warm-taupe', 'willow-trail/pale-stone'],
+  ]) {
+    const photo = id => readFileSync(new URL(colours.get(id).assets.shop.slice(1), root))
+    assert.ok(!photo(first).equals(photo(second)), first + ' and ' + second)
+  }
+})

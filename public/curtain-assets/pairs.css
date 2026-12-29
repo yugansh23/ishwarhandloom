@@ -57,3 +57,15 @@ figcaption a{text-decoration:underline}
 @media(max-width:370px){.brand img{display:none}#filters button{font-size:12.5px}h1{font-size:30px}.hint{font-size:14px}.buttons{gap:5px}.buttons a{padding:9px 7px}.bar{gap:9px}}
 
 .intro p{color:var(--red);font-size:clamp(17px,1.5vw,21px)}.product b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.product small{margin-bottom:3px}.product span{flex:1;min-width:0}.product img{flex:none}#cards article>a{display:block}.pin{height:44px;width:44px}.pieces a b{font-size:15px}.room{object-position:center}
+#filters{flex-wrap:wrap}
+#filters button,.toolbar a,.hint a,.hint button,.back,footer a,figcaption a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+#saved,.pin{min-width:44px;min-height:44px}
+figcaption{align-items:center;gap:6px;margin-top:0}
+@media(max-width:560px){
+ .rail{align-items:start;flex-direction:column;gap:6px}
+ #filters{gap:5px}
+ #filters button{padding:5px 9px}
+ .hint{flex-wrap:wrap}
+ .toolbar .buttons a{min-width:44px;justify-content:center}
+}
+.room-frame .image-label{top:8px;bottom:auto}

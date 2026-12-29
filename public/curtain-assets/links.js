@@ -26,3 +26,10 @@ function pairLinks(room, length, current) {
     return '<a href="'+piecePage(room,piece,length)+'"'+here+'><span>'+label+'</span><b>'+piece.name+' · '+piece.c+'</b><i aria-hidden="true">↗</i></a>'
   }).join('') + '</div>'
 }
+
+// Plain links work even if any catalogue script fails to load.
+const contactLink = document.querySelector('.shop-contact .chat')
+const initialEnquiry = contactLink.getAttribute('href')
+function setEnquiry(link) {
+  contactLink.href = link ? link.href : initialEnquiry
+}

@@ -100,16 +100,20 @@ const styles = [
     "index": 0,
     "slug": "soft-glamour"
   }
-];;
+];
 let styleKey='', exactLook=''
 const slugFor=s=>s.toLowerCase().replace(/ +/g,'-')
 const selectedStyle=()=>styles.find(g=>g.key===styleKey)
 const styleLabel=()=>exactLook||selectedStyle()?.title||''
-const isLook=d=>exactLook?d.look===exactLook:!styleKey||d.collections.includes(styleKey)
+function matchesStyle(d, key, name) {
+ const group=styles.find(g=>g.key===key||g.title===name)
+ return group ? d.collections.includes(group.key) : !name || d.look===name
+}
+const isLook=d=>matchesStyle(d,styleKey,exactLook)
 const activePattern=d=>filter==='All designs'||filter===d.group
 const isSavedMatch=d=>!onlySaved||d.id in saved
 const matchesOthers=d=>inRange(d)&&isSavedMatch(d)&&activePattern(d)
-const looks=[...new Set(list.map(d=>d.look).filter(Boolean))].sort()
+const looks=[...new Set([...styles.map(s=>s.title), ...list.map(d=>d.look).filter(Boolean)])].sort()
 function stylePath(){
  const head=exactLook?'#look/'+slugFor(exactLook):styleKey?'#style/'+selectedStyle().slug:range==='all'?'#curtains':'#range/'+range
  const tail=[]
@@ -120,9 +124,9 @@ function stylePath(){
 }
 function readList(route){
  const [id,value]=route
- const group=id==='style'&&styles.find(s=>s.slug===value)
+ const group=['style','look'].includes(id)&&styles.find(s=>s.slug===value)
  styleKey=group?.key||''
- exactLook=id==='look'?looks.find(s=>slugFor(s)===value)||'':''
+ exactLook=!group&&id==='look'?looks.find(s=>slugFor(s)===value)||'':''
  const mode=route.slice(id==='curtains'?1:2)
  range=id==='range'&&['regular','premium'].includes(value)?value:mode.find(k=>['regular','premium'].includes(k))||'all'
  onlySaved=mode.includes('saved')
@@ -142,7 +146,8 @@ function refreshStyle(){
  if(!active&&label)document.title=label+' curtains | Ishwar Handloom'
 }
 function chooseLook(key='',exact=''){
- styleKey=key;exactLook=exact
+ const group=styles.find(g=>g.title===exact)
+ styleKey=group?.key||key;exactLook=group?'':exact
  if($('#looks').open)$('#looks').close()
  filterGrid(filter,onlySaved)
  $('#style-open').focus({preventScroll:true})
@@ -152,10 +157,10 @@ function openLooks(){
  select.replaceChildren(new Option('Choose a style name',''))
  for(const label of looks){
   const o=new Option(label,label)
-  o.disabled=!list.some(d=>matchesOthers(d)&&d.look===label)
+  o.disabled=!list.some(d=>matchesOthers(d)&&matchesStyle(d,'',label))
   select.add(o)
  }
- select.value=exactLook
+ select.value=styleLabel()
  const panel=$('#look-tiles')
  panel.replaceChildren(...styles.map(g=>{
   const available=list.filter(d=>matchesOthers(d)&&d.collections.includes(g.key))
@@ -163,7 +168,7 @@ function openLooks(){
   b.type='button';b.dataset.key=g.key
   b.disabled=!available.length
   b.setAttribute('aria-pressed',String(g.key===styleKey))
-  const pic=new Image();pic.src=cover.assets[g.index].card;pic.alt=''
+  const pic=new Image();pic.src=cover.assets[g.index].card;pic.alt='AI room preview'
   const text=document.createElement('b');text.textContent=g.title
   const count=document.createElement('small')
   count.textContent=available.length===1?'1 design':available.length+' designs'
@@ -185,7 +190,7 @@ function bindStyles(){
 
 function grid(){
  $('.grid').innerHTML=list.map(d=>`<article id="card-${d.id}" class="card" data-design="${d.id}" data-range="${d.range.toLowerCase()}" ${d.blackout100?'data-blackout':''}>
- <a class="image-link" href="${links(d)}"><img loading="lazy" src="${d.assets[colours[d.id]].card}" alt="${d.title} in ${d.colours[colours[d.id]]}">${d.range==='Premium'?'<span class="range-label">Premium</span>':''}</a>
+ <a class="image-link" href="${links(d)}"><img loading="lazy" src="${d.assets[colours[d.id]].card}" alt="${d.title} in ${d.colours[colours[d.id]]}"><span class="image-label">AI room preview</span>${d.range==='Premium'?'<span class="range-label">Premium</span>':''}</a>
  ${fav(d)}
  <a class="cardtitle" href="${links(d)}"><h2>${productTitle(d)}</h2>${icon('arrow')}</a>
  <div class="tagline"><b>${d.colours[colours[d.id]]}</b><span class="dot"></span>${d.colours.length} ${d.colours.length===1?"colour":"colours"}</div>
@@ -233,7 +238,7 @@ function choose(d,i){
  colours[d.id]=i;
  const el=card(d), c=d.colours[i];
  const im=$('.image-link img',el);
- im.src=d.assets[i].card;im.alt=d.title+' in '+c;
+ im.src=d.assets[i].card;im.alt=d.title+' in '+c+' · AI room preview';
  $('.tagline b',el).textContent=c;
  mark(el,i);writeLabel(d);
  if(active===d){
@@ -248,7 +253,7 @@ function setLength(n){
  for(const b of $$('.size'))b.setAttribute('aria-pressed',+b.dataset.length===n);
  for(const d of list)for(const a of $$('a',card(d)))a.href=links(d);
  if(active){setOrder();refreshExtras()}
- announce('Length '+n+' ft selected for all designs.');
+ if(n)announce('Length '+n+' ft selected for all designs.');
 }
 function setOrder(){
  const d=active,c=d.colours[colours[d.id]];
@@ -258,6 +263,7 @@ function setOrder(){
  const item=d.blackout100?d.title:d.displayName+' curtains';
  const msg='Hi, I would like to '+(selectedLength?'order':'enquire about')+' the '+item+' in '+c+', '+(selectedLength?selectedLength+' ft':'7 ft or 9 ft')+' long and 4 ft / 48 inches wide per panel. Please confirm the price, pack size and availability.';
  $('#wa').href='https://wa.me/919013282866?text='+encodeURIComponent(msg);
+ setEnquiry($('#wa'));
  const paired=ideas.some(r=>[r.a.id,r.b.id].includes(colourKey(d,colours[d.id])));
  $('#wa span').textContent=paired?(selectedLength?'Order · '+c+' · '+selectedLength+' ft':'Check price · '+c):selectedLength?'Order '+(c.length<12?c+', ':'')+selectedLength+' ft on WhatsApp':'Check price on WhatsApp';
  if(location.hash!==links(d))history.replaceState(history.state,'',links(d));
@@ -291,8 +297,8 @@ function dimensionPanel(n, sample, border, stagger, panel, placement){
  const x=n===7?204:568,y=387,h=n*77,c=n===7?96:984,w=308;
  const colour='var(--accent)';
  const text=(left,top,size,value,serif=false)=>`<text x="${left}" y="${top}" text-anchor="middle" fill="${serif?colour:'#30241f'}" stroke="none" style="font:${serif?'550':'520'} ${size}px ${serif?'Fraunces':'Figtree'}">${value}</text>`;
- const label=text(x+154,284,49,'4 ft wide',true)+text(x+154,334,34,'48 inches');
- const vertical=text(c,y+h/2-26,52,n+' ft',true)+text(c,y+h/2+16,34,'long')+text(c,y+h/2+62,31,(n*12)+' inches');
+ const label=text(x+154,275,51,'4 ft wide',true)+text(x+154,332,51,'48 in');
+ const vertical=text(c,y+h/2-12,54,n+' ft',true)+text(c,y+h/2+50,51,(n*12)+' in');
  const rulers=`<g stroke="${colour}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
   <path d="M${x} 357h308 m-292 -10l-16 10 16 10 M${x+292} 347l16 10 -16 10 M${c} ${y}v${h/2-90}m0 180v${h/2-90} M${c-10} ${y+16}l10 -16 10 16 M${c-10} ${y+h-16}l10 16 10 -16"/>
   <path opacity=".5" stroke-width="2" d="M${x} 338v38 M${x+w} 338v38 M${n===7?76:888} ${y}h116 M${n===7?76:888} ${y+h}h116"/></g>`;
@@ -304,39 +310,53 @@ function dimensionPanel(n, sample, border, stagger, panel, placement){
 }
 function display(d,i){
  const a=d.assets[i],{room,fabric,style,heading}=a,colour=d.colours[i],name=d.name+' in '+colour;
- const lead=`<img src="${room}" alt="${name} from rod to hem">`;
+ const lead=`<img src="${room}" alt="${name} from rod to hem · AI room preview">`;
  const eyebrow=(label)=>label==='Pattern'&&d.blackout100?`<span>${d.name} 100% Blackout Curtains</span>`:`<span>${label} &nbsp; / &nbsp; ${d.name}</span>`;
  const washer='<svg class="washer" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="3" width="40" height="56" rx="5"/><circle cx="32" cy="36" r="13"/><path d="M12 15H52M19 9H24M43 9H45M20 37C26 30 33 43 44 35"/></svg>';
- const genuine=d.id==='fine-fleck'&&a.shop;
- const material=`<div class="info-pic textile${genuine?' real-sample':''}"><img src="${genuine?a.shop:fabric}" alt="${name} ${genuine?'shop photograph':'pattern'}"><div class="annotation">${eyebrow('Pattern')}<h3>${colour}</h3><p>${genuine?'Shop photo · The room view can’t capture how beautifully this fabric shimmers in person.':d.description}</p>${d.detail?'<small>'+(d.care==='Machine washable'?washer:'')+d.detail+'</small>':''}</div></div>`;
- const top=`<div class="info-pic ring"><img src="${heading}" alt="${name} hanging illustration"><div class="annotation"><span>How it hangs</span><h3>${d.hangTitle}</h3><p>${d.hanging}</p></div></div>`;
+ const genuine=a.photoDetail
+ const useRoomDetail=a.useRoomDetail
+ const fabricCopy=d.id==='fine-fleck'?'The room preview can’t capture the full shimmer. See the shop photo for the finish.':d.description
+ const fabricSource=genuine?'Shop photograph':'Pattern'
+ const material=`<div class="info-pic textile${genuine?' real-sample':''}"><img src="${genuine?a.shop:fabric}" alt="${name} ${genuine?'shop photograph':'pattern'}"><div class="annotation">${eyebrow(fabricSource)}<h3>${colour}</h3><p>${fabricCopy}</p>${d.detail?'<small>'+(d.care==='Machine washable'?washer:'')+d.detail+'</small>':''}</div></div>`;
+ const top=`<div class="info-pic ring${useRoomDetail?' room-header':''}"><img src="${useRoomDetail?room:heading}" alt="${name} hanging illustration"><div class="annotation"><span>How it hangs</span><h3>${d.hangTitle}</h3><p>${d.hanging}</p></div></div>`;
  const border=d.group==='Borders';
- const size=`<div class="fit ${(a.continuousSample??d.continuousSample)&&!border&&!a.panel?'continuous-sheen':''} ${d.eyelets?'eyelets':''}">${eyebrow('Size guide')}<h3>One panel, laid flat</h3>${[7,9].map(n=>dimensionPanel(n,a.panel||(border?room:fabric),border,a.guide==='staggered',a.panel,a.placement)).join('')}<p>${a.placement?'Measure from the top edge to the hem.<br>Folds reduce width. Pattern placement is approximate.':(a.guide||a.panel||a.continuousSample)?'Measure from the top edge to the hem.<br>Folds reduce the width. Pattern scale is approximate.':'Measure the length from the top edge to the hem.<br>Folds reduce the width when hung.'}</p></div>`;
- const look=`<div class="info-pic styling"><img src="${style}" alt="${name} in a furnished ${d.room.toLowerCase()}"><div class="annotation"><div class="strip">${eyebrow('Styling idea')}<div class="pair"><i style="background:var(--accent)"></i>${(a.pair||d.pair).map(col=>'<i style="background:'+col+'"></i>').join('')}</div></div><h3>${d.room}</h3><p>${a.tip||d.note}</p></div></div>`;
+ const size=`<div class="fit ${(a.continuousSample??d.continuousSample)&&!border&&!a.panel?'continuous-sheen':''} ${d.eyelets?'eyelets':''}">${eyebrow('Size guide')}<h3>One panel, laid flat</h3>${[7,9].map(n=>dimensionPanel(n,useRoomDetail?a.shop:a.panel||(border?room:fabric),border,a.guide==='staggered',useRoomDetail?null:a.panel,a.placement)).join('')}<p>${a.placement?'Measure from the top edge to the hem.<br>Folds reduce width. Pattern placement is approximate.':(a.guide||a.panel||a.continuousSample)?'Measure from the top edge to the hem.<br>Folds reduce the width. Pattern scale is approximate.':'Measure the length from the top edge to the hem.<br>Folds reduce the width when hung.'}</p></div>`;
+ const look=`<div class="info-pic styling"><img src="${style}" alt="${name} · AI styling preview · ${d.room}"><div class="annotation"><div class="strip">${eyebrow('Styling idea')}<div class="pair"><i style="background:var(--accent)"></i>${(a.pair||d.pair).map(col=>'<i style="background:'+col+'"></i>').join('')}</div></div><h3>${d.room}</h3><p>${a.tip||d.note}</p></div></div>`;
  return [lead,material,top,size,look];
+}
+function slideLabel(i) {
+ const a=active.assets[colours[active.id]]
+ return ['AI room preview',a.photoDetail?'Shop photograph':'AI fabric preview','AI hanging preview','Illustrated size guide','AI styling preview'][i]
+}
+function mountSlide(i){
+ const frame=$$('.picture',product)[i]
+ if(!frame || frame.hasChildNodes())return
+ frame.innerHTML=display(active,colours[active.id])[i]
 }
 function refreshGallery(){
  const d=active,i=colours[d.id];
  product.style.setProperty('--accent',d.tones[i]);
- const panels=display(d,i);
+ const a=d.assets[i];
  $$('.picture',product).forEach((frame,n)=>{
-  frame.innerHTML=panels[n];frame.dataset.colour=d.colours[i];
-  frame.setAttribute('aria-label',d.name+' in '+d.colours[i]+', '+names[n]+'. Enlarge');
+  frame.replaceChildren();frame.dataset.colour=d.colours[i];
+  frame.setAttribute('aria-label',d.name+' in '+d.colours[i]+', '+names[n]+', '+slideLabel(n)+'. Enlarge');
  });
  $$('.thumb',product).forEach((btn,n)=>{
 
-  btn.innerHTML=`<div class="mini m${n}"><div class="miniature">${panels[n]}</div></div>${names[n]}`;
+  const icons=['','', 'hanger', 'ruler', 'style']
+  const art=n<2?`<img src="${n===0?a.card:a.swatch}" alt="">`:icon(icons[n])
+  btn.innerHTML=`<div class="mini m${n}">${art}</div>${names[n]}`;
  });
  show(slide);refreshExtras();
 }
 function indicate(i){
  slide=i;$('#count').textContent=(i+1)+' / 5';
- $('#credit').textContent=['AI room preview',active?.id==='fine-fleck'&&active.assets[colours[active.id]].shop?'Actual fabric · Shop photo':'Illustrated fabric detail','Illustrated hanging style','Size guide','Styling illustration'][i];
+ mountSlide(i);$('#credit').textContent=slideLabel(i);
  $$('.thumb',product).forEach((b,n)=>b.setAttribute('aria-current',n===i));
  $$('.picture',product).forEach((b,n)=>{b.setAttribute('aria-hidden',n!==i);b.tabIndex=n===i?0:-1});
 }
 function show(n){
- const reel=$('.reel');reel.scrollLeft=n*reel.clientWidth;indicate(n);
+ const reel=$('.reel');indicate(n);reel.scrollLeft=n*reel.clientWidth;
 }
 const ro=new ResizeObserver(()=>{if(active)show(slide)});
 function openProduct(d){
@@ -347,7 +367,7 @@ function openProduct(d){
  product.dataset.design=d.id;
  product.innerHTML=`<div class="detailtop"><button class="back">${icon('arrow')}Curtains</button><span>${productTitle(d)}</span></div>
  <div class="detail">
- <div class="gallery"><div class="viewport"><div class="reel">${names.map(()=>'<button class="picture"></button>').join('')}</div><span class="expand">${icon('big')}</span><div class="row caption"><span id="credit"></span><button id="mobile-photo" type="button" aria-haspopup="dialog" hidden>Real fabric ↗</button><span id="count"></span></div></div>
+ <div class="gallery"><div class="viewport"><div class="reel">${names.map(()=>'<button class="picture"></button>').join('')}</div><span class="expand">${icon('big')}</span><div class="row caption"><span id="credit"></span><button id="mobile-photo" type="button" aria-haspopup="dialog" hidden>View shop photo ↗</button><span id="count"></span></div><p class="shade-note" hidden></p></div>
  <div class="thumbs">${names.map((f,n)=>`<button class="thumb" data-n="${n}" aria-label="Show ${f}"></button>`).join('')}</div><button id="shop-photo" type="button" hidden aria-haspopup="dialog"></button></div>
  <div class="summary"><div class="copy"><div class="eyebrow">${d.range} · ${d.eyebrow}</div><h1>${productTitle(d)}</h1><p>${d.description}</p></div>
  <section class="ordering"><div class="picker"><div class="label">Colour <b id="shade"></b></div>${palette(d)}</div>
@@ -370,7 +390,9 @@ function openProduct(d){
  <p class="delivery">Pick up from the shop, or get it delivered across Delhi and NCR.</p></div></div>`;
  const reel=$('.reel');
  reel.addEventListener('scroll',()=>{if(!active||!reel.clientWidth)return;
- const i=Math.round(reel.scrollLeft/reel.clientWidth);
+ const position=Math.max(0,Math.min(4,reel.scrollLeft/reel.clientWidth));
+ mountSlide(Math.floor(position));mountSlide(Math.ceil(position));
+ const i=Math.round(position);
  if(i>=0&&i<5&&i!==slide)indicate(i)},{passive:true});
  choose(d,colours[d.id]);ro.observe(reel);window.scrollTo(0,0);
  $('.back').focus({preventScroll:true});
@@ -378,7 +400,7 @@ function openProduct(d){
 function closeProduct(){
  const d=active;
  if(!d)return;
- ro.disconnect();active=null;product.hidden=true;product.textContent='';listing.hidden=false;
+ setEnquiry(null);ro.disconnect();active=null;product.hidden=true;product.textContent='';listing.hidden=false;
  document.title='Curtains | Ishwar Handloom';updateFilters();
  if(onlySaved){for(const k in saved)choose(byId[k],saved[k]);}
  window.scrollTo(0,prevY);$('.image-link',card(d)).focus({preventScroll:true});
@@ -431,32 +453,45 @@ document.addEventListener('click',e=>{
  if(target.matches('.picture')){
   const zoom=$('#zoom');zoom.style.setProperty('--accent',d.tones[colours[d.id]]);
   const selected=d.assets[colours[d.id]];
+  $('#zoom-source').textContent=slideLabel($$('.picture',product).indexOf(target));
   const detail=target===$('.picture',product)?(selected.zoom||selected.room):null;
   zoom.resetZoom?.();
   $('#zoom>div').innerHTML=target.innerHTML;
-  if(detail)openFabricZoom(zoom,detail);
+  if(!history.state?.curtainZoom)history.pushState({...history.state,curtainZoom:true},'',location.href)
   zoom.showModal();
+  if(detail)openFabricZoom(zoom,detail,selected.zoomWidth||selected.width);
  }
  if(target.matches('.x'))$('#zoom').close();
 });
 // Optional magnifier for a particular approved hero. Never replace the card or gallery image.
-function openFabricZoom(dialog,detail){
+function openFabricZoom(dialog,detail,sourceWidth){
  const stage=dialog.firstElementChild,image=stage.querySelector('img'),hero=image.getAttribute('src');
  const nav=document.createElement('nav');
  nav.setAttribute('aria-label','Fabric zoom');
- nav.innerHTML='<span>Illustrated detail</span><button data-mag="1">Full</button><button data-mag="2">2×</button><button data-mag="3">3×</button><button data-mag="4">4×</button>';
+ nav.innerHTML='<button data-mag="1">Full</button><button data-mag="2">2×</button>';
 
  if(active.assets[colours[active.id]].shop){
   const btn=document.createElement('button');
-  btn.className='sample-link';btn.textContent='Real fabric ↗';btn.type='button';
+  btn.className='sample-link';btn.textContent='View shop photo ↗';btn.type='button';
   btn.setAttribute('aria-haspopup','dialog');btn.addEventListener('click',realPhoto);
-  nav.firstElementChild.replaceWith(btn);
+  nav.prepend(btn);
  }
  dialog.classList.add('magnify');dialog.append(nav);
  stage.tabIndex=0;stage.setAttribute('role','group');stage.setAttribute('aria-label','Tap to zoom. Drag or use arrow keys to move.');
  image.draggable=false;
  const controller=new AbortController(),on=(el,type,fn)=>el.addEventListener(type,fn,{signal:controller.signal});
  let scale=1,x=.5,y=.5,start=null;
+ // Cap the view at available image pixels and never advertise 3× or 4×.
+ const limitScale=()=>Math.max(1,Math.min(2,sourceWidth/stage.clientWidth))
+ const larger=nav.querySelector('[data-mag="2"]')
+ function fitZoom(){
+  const max=limitScale()
+  larger.hidden=max<1.05
+  larger.textContent=max===2?'2×':'Enlarge'
+  scale=Math.min(max,scale)
+  render()
+ }
+ on(window,'resize',fitZoom);
  function render(){
   const pad=.5/scale,limit=n=>Math.min(1-pad,Math.max(pad,n));
   x=limit(x);y=limit(y);
@@ -464,11 +499,11 @@ function openFabricZoom(dialog,detail){
   if(image.getAttribute('src')!==source)image.src=source;
   image.style.transform='translate('+((.5-scale*x)*100)+'%,'+((.5-scale*y)*100)+'%) scale('+scale+')';
   stage.classList.toggle('panning',scale>1);
-  for(const button of nav.querySelectorAll('button[data-mag]'))button.setAttribute('aria-pressed',+button.dataset.mag===scale);
+  for(const button of nav.querySelectorAll('button[data-mag]'))button.setAttribute('aria-pressed',+button.dataset.mag===(scale>1?2:1));
  }
  function select(n){
-  if(scale===1&&n>1){x=.3;y=.42}
-  scale=n;render();
+  if(scale===1&&n>1){x=.38;y=.42}
+  scale=Math.min(n,limitScale());render();
  }
  on(nav,'click',e=>{if(e.target.dataset.mag)select(+e.target.dataset.mag)});
  on(stage,'pointerdown',e=>{
@@ -487,7 +522,7 @@ function openFabricZoom(dialog,detail){
   if(!start||e.pointerId!==start.id)return;
   if(!start.moved){
    const r=stage.getBoundingClientRect();
-   if(scale===1){x=(e.clientX-r.left)/r.width;y=(e.clientY-r.top)/r.height;scale=3}
+   if(scale===1){x=(e.clientX-r.left)/r.width;y=(e.clientY-r.top)/r.height;scale=limitScale()}
    else scale=1;
    render();
   }
@@ -495,7 +530,7 @@ function openFabricZoom(dialog,detail){
  });
  for(const type of ['pointercancel','lostpointercapture'])on(stage,type,()=>{start=null});
  on(stage,'keydown',e=>{
-  if(['Enter',' '].includes(e.key)){e.preventDefault();select(scale===1?3:1);return}
+  if(['Enter',' '].includes(e.key)){e.preventDefault();select(scale===1?2:1);return}
   const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(step){e.preventDefault();x+=step[0]*.14/scale;y+=step[1]*.14/scale;render()}
  });
@@ -504,7 +539,7 @@ function openFabricZoom(dialog,detail){
   for(const a of ['role','aria-label','tabindex'])stage.removeAttribute(a);
   dialog.resetZoom=null;
  };
- render();
+ fitZoom();
 }
 $('#zoom').addEventListener('close',function(){if(!this.open){this.resetZoom?.();this.firstElementChild.replaceChildren()}});
 $('#zoom').addEventListener('click',e=>{if(e.target.classList.contains('x'))$('#zoom').resetZoom?.()});
@@ -521,7 +556,25 @@ document.addEventListener('keydown',e=>{
  btns[i].focus({preventScroll:true});
 });
 history.scrollRestoration='manual';
-window.addEventListener('popstate',readHash);
+// Closing an enlarged image should leave the selected shade, slide and scroll intact.
+const viewer=$('#zoom')
+let closingViewer=false
+viewer.addEventListener('close',()=>{
+ if(!viewer.open && history.state?.curtainZoom){
+  closingViewer=true
+  history.back()
+ }
+})
+window.addEventListener('popstate',event=>{
+ if(closingViewer){closingViewer=false;return}
+ if(viewer.open && !event.state?.curtainZoom){
+  if($('#real').open)$('#real').close()
+  viewer.close()
+  return
+ }
+ if(event.state?.curtainZoom && active){$('.picture[aria-hidden="false"]',product).click();return}
+ readHash()
+});
 const swatchFor=(d,i)=>d.assets[i].swatch;
 const colourKey=(d,i)=>d.id+'/'+slugFor(d.colours[i]);
 function setRoomLinks() {
@@ -531,9 +584,13 @@ function setRoomLinks() {
 function refreshExtras(){
  const d=active,i=colours[d.id],key=colourKey(d,i),a=d.assets[i],spot=$('#pairing'),sample=$('#shop-photo')
  if(!spot)return
+ const note=$('.shade-note',product)
+ note.textContent=a.shadeNote||''
+ note.hidden=!a.shadeNote
+ if(!a.shop)sample.replaceChildren();
  sample.hidden=!a.shop;$('#mobile-photo').hidden=!a.shop
  if(a.shop){
-  sample.innerHTML='<img src="'+a.shop+'" alt=""><span><b>See real fabric</b><small>'+ (d.id==='fine-fleck'?'The room view can’t capture how beautifully Pearl Glow shimmers in person.':'Shop photograph · '+d.colours[i])+'</small></span>'+icon('arrow')
+  sample.innerHTML='<img loading="lazy" src="'+(a.photoDetail?a.swatch:a.shop)+'" alt=""><span><b>See real fabric</b><small>'+ (d.id==='fine-fleck'?'The room view can’t capture how beautifully Pearl Glow shimmers in person.':'Shop photograph · '+d.colours[i])+'</small></span>'+icon('arrow')
  }
  const choices=ideas.filter(r=>r.a.id===key || r.b.id===key)
  const pinned=new URLSearchParams(location.search).get('pair')
@@ -551,10 +608,32 @@ function refreshExtras(){
 function realPhoto(){
  const d=active,i=colours[d.id],a=d.assets[i];
  if(!a.shop)return;
- $('#fabric-title').textContent=d.name+' · '+d.colours[i];
- $('#real img').src=a.shop;
- $('#real img').alt='Original shop photograph of '+d.name+' in '+d.colours[i];
- $('#real p').textContent=(d.id==='fine-fleck'?'The room view can’t capture how beautifully this fabric shimmers as the light moves. ':'')+'A close look at the actual fabric in our shop. Daylight and your screen can change how the colour looks.';
+ const compare=$('#fabric-choices')
+ const photos=d.assets.map((asset,index)=>({asset,index})).filter(item=>item.asset.shop)
+ const image=$('#real img')
+ function view(index){
+  const photo=d.assets[index]
+  $('#fabric-title').textContent=d.name+' · '+d.colours[index]
+  image.style.maxWidth=photo.photoWidth+'px'
+  image.src=photo.shop
+  image.alt='Shop photograph of '+d.name+' in '+d.colours[index]
+  $('#real p').textContent=photo.shadeNote||'Lighting and screen settings can affect how the colour looks. Confirm the shade with us before ordering.'
+  for(const button of compare.children)button.setAttribute('aria-pressed',Number(button.dataset.index)===index)
+ }
+ // Comparing photographs must not change the colour in the order.
+ compare.hidden=photos.length<2
+ compare.replaceChildren(...photos.map(({asset,index})=>{
+  const button=document.createElement('button')
+  button.type='button'
+  button.dataset.index=index
+  const thumb=new Image()
+  thumb.src=asset.shop
+  thumb.alt=''
+  button.append(thumb,d.colours[index])
+  button.onclick=()=>view(index)
+  return button
+ }))
+ view(i)
  $('#real').showModal();
 }
 document.addEventListener('click',e=>{

@@ -37,7 +37,7 @@ function sync(){
 }
 function draw(){
  let rows=match()
- $('cards').innerHTML=rows.map((r,i)=>'<article><a href="#look-'+r.id+'" data-open="'+r.id+'"><img class="room" '+(i>=4?'loading="lazy"':'')+' width="680" height="560" src="'+room(r,true)+'" alt="'+alt(r)+'"><div class="cardhead"><h2>'+title(r)+'</h2><span aria-hidden="true">↗</span></div></a>'+pairLinks(r,size)+pin(r.id)+'</article>').join('')
+ $('cards').innerHTML=rows.map((r,i)=>'<article><a href="#look-'+r.id+'" data-open="'+r.id+'"><span class="room-frame"><img class="room" '+(i>=4?'loading="lazy"':'')+' width="600" height="492" src="'+room(r,true)+'" alt="'+alt(r)+'"><span class="image-label">AI room preview</span></span><div class="cardhead"><h2>'+title(r)+'</h2><span aria-hidden="true">↗</span></div></a>'+pairLinks(r,size)+pin(r.id)+'</article>').join('')
  $('count').textContent=rows.length+(rows.length===1?' room':' rooms')
  $('empty').hidden=!!rows.length
  $('empty').querySelector('p').textContent=only?'Tap a heart on a room you like to keep it here.':'Try another colour or a shorter design name.'
@@ -55,12 +55,13 @@ function refreshSize(){
  document.querySelectorAll('.product').forEach((el,i)=>el.href=piecePage(at,i?at.b:at.a,size))
  document.querySelectorAll('[data-ft]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.ft===size))
  $('ask').href='https://wa.me/919013282866?text='+encodeURIComponent('Hi Ishwar Handloom, could you help me with this combination? Curtain A (sides) is '+at.a.name+' in '+at.a.c+'. Curtain B (centre) is '+at.b.name+' in '+at.b.c+'. '+(size?'I need the '+size+' ft length. ':'I am considering 7 ft or 9 ft. ')+'Please share the prices, availability and how many panels I would need.')
+ setEnquiry($('ask'))
 }
 function show(r){
  let group=match();if(!group.includes(r)||group.length<2)group=ideas
  let n=group.indexOf(r),last=group[(n+group.length-1)%group.length],next=group[(n+1)%group.length]
  $('one').innerHTML='<div class="toolbar"><a href="#" id="return">← Combinations</a><div class="buttons"><a href="#look-'+last.id+'" aria-label="Previous combination">← <span class="prevLabel">Previous</span></a><a href="#look-'+next.id+'">Next →</a></div></div>'+
- '<div class="spread"><figure><a href="'+room(r,false)+'" aria-label="Open full-size room"><img class="big" alt="'+alt(r)+'" src="'+room(r,false)+'"></a><figcaption>AI room preview<a href="'+room(r,false)+'">View full size ↗</a></figcaption></figure>'+
+ '<div class="spread"><figure><a href="'+room(r,false)+'" aria-label="Open full-size room"><img class="big" width="'+r.width+'" height="'+r.height+'" alt="'+alt(r)+'" src="'+room(r,false)+'"></a><figcaption>AI room preview<a href="'+room(r,false)+'">View full size ↗</a></figcaption></figure>'+
  '<div class="info"><div class="eyebrow">'+(r.sheer?'Sheer centre':'Plain centre')+' · '+(n+1)+' of '+group.length+'</div><h1 tabindex="-1">'+title(r)+'</h1><p>'+r.t+'</p>'+
  product(r.a,'Curtain A · Sides')+product(r.b,'Curtain B · Centre')+
  '<div class="length"><b>Length for both</b><button data-ft="7">7 ft</button><button data-ft="9">9 ft</button></div>'+
@@ -70,6 +71,7 @@ function show(r){
  $('return').onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();location.hash=''}}
  catalogueLinks();refreshSize();update()
  document.title=names(r)+' | Ishwar Handloom'
+ $('one').querySelector('h1').focus({preventScroll:true})
  window.scrollTo(0,0)
 }
 function route(){
@@ -79,6 +81,7 @@ function route(){
  at=incoming||null
  $('list').hidden=!!at;$('one').hidden=!at
  if(at){show(at);sync();return}
+ setEnquiry(null)
  $('one').replaceChildren()
  document.title='Curtain combinations · Ishwar Handloom'
  draw()

@@ -7,6 +7,37 @@ import tseslint from "typescript-eslint";
 export default tseslint.config(
   { ignores: ["dist"] },
   {
+    ...js.configs.recommended,
+    files: ["public/curtain-assets/*.js"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "script",
+      globals: {
+        ...globals.browser,
+      },
+    },
+    rules: {
+      ...js.configs.recommended.rules,
+      // The two HTML entry points load their shared data and helpers as classic scripts.
+      "no-unused-vars": ["error", { vars: "local", caughtErrors: "none" }],
+      "no-empty": ["error", { allowEmptyCatch: true }],
+    },
+  },
+  {
+    files: ["public/curtain-assets/{catalogue,pairs}.js"],
+    languageOptions: {
+      globals: {
+        list: "readonly",
+        ideas: "readonly",
+        setEnquiry: "readonly",
+        roomPage: "readonly",
+        piecePage: "readonly",
+        pairLinks: "readonly",
+        themed: "readonly",
+      },
+    },
+  },
+  {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
     languageOptions: {
