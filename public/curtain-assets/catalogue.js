@@ -174,7 +174,7 @@ function openLooks(){
   b.type='button';b.dataset.key=g.key
   b.disabled=!available.length
   b.setAttribute('aria-pressed',String(g.key===styleKey))
-  const pic=new Image();pic.src=cover.assets[g.index].card;pic.alt='AI room preview'
+  const pic=new Image();pic.src=cover.assets[g.index].card;pic.alt=cover.name+' in '+cover.colours[g.index]
   const text=document.createElement('b');text.textContent=g.title
   const count=document.createElement('small')
   count.textContent=available.length===1?'1 design':available.length+' designs'
@@ -196,7 +196,7 @@ function bindStyles(){
 
 function grid(){
  $('.grid').innerHTML=list.map(d=>`<article id="card-${d.id}" class="card" data-design="${d.id}" data-range="${d.range.toLowerCase()}" ${d.blackout100?'data-blackout':''}>
- <a class="image-link" href="${links(d)}"><img loading="lazy" src="${d.assets[colours[d.id]].card}" alt="${d.title} in ${d.colours[colours[d.id]]}"><span class="image-label">AI room preview</span>${d.range==='Premium'?'<span class="range-label">Premium</span>':''}</a>
+ <a class="image-link" href="${links(d)}"><img loading="lazy" src="${d.assets[colours[d.id]].card}" alt="${d.title} in ${d.colours[colours[d.id]]}">${d.range==='Premium'?'<span class="range-label">Premium</span>':''}</a>
  ${fav(d)}
  <a class="cardtitle" href="${links(d)}"><h2>${productTitle(d)}</h2>${icon('arrow')}</a>
  <div class="tagline"><b>${d.colours[colours[d.id]]}</b><span class="dot"></span>${d.colours.length} ${d.colours.length===1?"colour":"colours"}</div>
@@ -244,7 +244,7 @@ function choose(d,i){
  colours[d.id]=i;
  const el=card(d), c=d.colours[i];
  const im=$('.image-link img',el);
- im.src=d.assets[i].card;im.alt=d.title+' in '+c+' · AI room preview';
+ im.src=d.assets[i].card;im.alt=d.title+' in '+c;
  $('.tagline b',el).textContent=c;
  mark(el,i);writeLabel(d);
  if(active===d){
@@ -318,7 +318,7 @@ function dimensionPanel(n, sample, border, stagger, panel, placement){
 }
 function display(d,i){
  const a=d.assets[i],{room,fabric,style,heading}=a,colour=d.colours[i],name=d.name+' in '+colour;
- const lead=`<img src="${room}" alt="${name} from rod to hem · AI room preview">`;
+ const lead=`<img src="${room}" alt="${name} from rod to hem">`;
  const eyebrow=(label)=>label==='Pattern'&&d.blackout100?`<span>${d.name} 100% Blackout Curtains</span>`:`<span>${label} &nbsp; / &nbsp; ${d.name}</span>`;
  const washer='<svg class="washer" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="3" width="40" height="56" rx="5"/><circle cx="32" cy="36" r="13"/><path d="M12 15H52M19 9H24M43 9H45M20 37C26 30 33 43 44 35"/></svg>';
  const genuine=a.photoDetail
@@ -329,12 +329,12 @@ function display(d,i){
  const top=`<div class="info-pic ring${useRoomDetail?' room-header':''}"><img src="${useRoomDetail?room:heading}" alt="${name} hanging illustration"><div class="annotation"><span>How it hangs</span><h3>${d.hangTitle}</h3><p>${d.hanging}</p></div></div>`;
  const border=d.group==='Borders';
  const size=`<div class="fit ${(a.continuousSample??d.continuousSample)&&!border&&!a.panel?'continuous-sheen':''} ${d.eyelets?'eyelets':''}">${eyebrow('Size guide')}<h3>One panel, laid flat</h3>${[7,9].map(n=>dimensionPanel(n,a.panel||(border?room:fabric),border,a.guide==='staggered',a.panel,a.placement)).join('')}<p>${a.placement?'Measure from the top edge to the hem.<br>Folds reduce width. Pattern placement is approximate.':(a.guide||a.panel||a.continuousSample)?'Measure from the top edge to the hem.<br>Folds reduce the width. Pattern scale is approximate.':'Measure the length from the top edge to the hem.<br>Folds reduce the width when hung.'}</p></div>`;
- const look=`<div class="info-pic styling"><img src="${style}" alt="${name} · AI styling preview · ${d.room}"><div class="annotation"><div class="strip">${eyebrow('Styling idea')}<div class="pair"><i style="background:var(--accent)"></i>${(a.pair||d.pair).map(col=>'<i style="background:'+col+'"></i>').join('')}</div></div><h3>${d.room}</h3><p>${a.tip||d.note}</p></div></div>`;
+ const look=`<div class="info-pic styling"><img src="${style}" alt="${name} · ${d.room}"><div class="annotation"><div class="strip">${eyebrow('Styling idea')}<div class="pair"><i style="background:var(--accent)"></i>${(a.pair||d.pair).map(col=>'<i style="background:'+col+'"></i>').join('')}</div></div><h3>${d.room}</h3><p>${a.tip||d.note}</p></div></div>`;
  return [lead,material,top,size,look];
 }
 function slideLabel(i) {
  const a=active.assets[colours[active.id]]
- return ['AI room preview',a.photoDetail?'Shop photograph':'AI fabric preview','AI hanging preview','Illustrated size guide','AI styling preview'][i]
+ return ['Room view',a.photoDetail?'Shop photograph':'Fabric detail','How it hangs','Illustrated size guide','Styling idea'][i]
 }
 function mountSlide(i){
  const frame=$$('.picture',product)[i]
@@ -599,7 +599,7 @@ function refreshExtras(){
  const byShade=more+(more.includes('?')?'&':'?')+'piece='+encodeURIComponent(key)+'&q='+encodeURIComponent(d.name+' '+d.colours[i])
  spot.innerHTML='<div class="pair-lead"><h2>Curtain combinations</h2><a class="moreRooms" href="'+more+'">See more →</a></div>'+
   '<p class="motto">Two curtains. One beautiful window.</p>'+
-  '<a class="roomLink" href="'+roomPage(r.id,selectedLength)+'"><img loading="lazy" src="/curtain-assets/rooms/'+r.id+'-sm.webp" alt="'+r.a.c+' '+r.a.name+' on both sides with '+r.b.c+' '+r.b.name+' in the centre"><span><small>AI room preview</small><b>View combination ↗</b></span></a>'+
+  '<a class="roomLink" href="'+roomPage(r.id,selectedLength)+'"><img loading="lazy" src="/curtain-assets/rooms/'+r.id+'-sm.webp" alt="'+r.a.c+' '+r.a.name+' on both sides with '+r.b.c+' '+r.b.name+' in the centre"><span><b>View combination ↗</b></span></a>'+
   pairLinks(r,selectedLength,key)+
   (choices.length>1?'<a class="with-shade" href="'+byShade+'">All '+choices.length+' looks with '+d.colours[i]+' →</a>':'')
 }

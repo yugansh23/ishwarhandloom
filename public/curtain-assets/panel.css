@@ -42,8 +42,7 @@
 @media(max-width:370px){#combos p{text-wrap:balance}}
 @media(hover:none){.doors a:hover img{outline:none}}
 #pairing .roomLink{margin-bottom:0;text-decoration:none}
-#pairing .roomLink span{display:flex;align-items:center;justify-content:space-between;position:static;background:none;min-height:38px;padding:0}
-#pairing .roomLink small{margin:0}
+#pairing .roomLink span{display:flex;align-items:center;justify-content:flex-end;position:static;background:none;min-height:38px;padding:0}
 #pairing .roomLink b{font-weight:650;text-decoration:underline;text-underline-offset:3px}
 #pairing .roomLink:hover span{text-decoration:none}
 #pairing .pieces{margin-top:0}
