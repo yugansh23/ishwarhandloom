@@ -133,12 +133,35 @@ function dialogHistory(openers, route) {
       history.replaceState(null, '', location.href)
     }
   }
+  // Firefox can discard the active entry's state on refresh, even though
+  // Back still leads to the room. Keep a one-use, tab-local copy of the
+  // open layers only. A pasted URL must never inherit another visit's dialog.
+  const reloadKey = 'ih-curtain-dialogs'
+  window.addEventListener('pagehide', () => {
+    try {
+      if (stack.length) sessionStorage.setItem(reloadKey, JSON.stringify({ url: location.href, stack }))
+      else sessionStorage.removeItem(reloadKey)
+    } catch { /* Storage is optional. */ }
+  })
+
   function restore() {
-    // On reload, session history can become available after the initial script.
-    // Reconciling the same stack twice never pushes a new entry or reopens it.
     if (history.state?.listOrigin) listOrigin = history.state.listOrigin
     sync(history.state)
   }
-  window.addEventListener('pageshow', restore)
+  window.addEventListener('pageshow', event => {
+    try {
+      const stored = sessionStorage.getItem(reloadKey)
+      sessionStorage.removeItem(reloadKey)
+      if (stored && !event.persisted && !history.state?.curtainDialogs &&
+          performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+        const saved = JSON.parse(stored)
+        if (saved.url === location.href && Array.isArray(saved.stack) &&
+            saved.stack.every(id => Object.hasOwn(openers, id))) {
+          history.replaceState({ ...history.state, curtainDialogs: saved.stack }, '', location.href)
+        }
+      }
+    } catch { /* Native history still works with storage disabled. */ }
+    restore()
+  })
   return {open, commit, visit, backToList, takeOrigin, restore}
 }

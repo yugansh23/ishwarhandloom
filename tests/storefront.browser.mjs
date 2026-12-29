@@ -390,9 +390,8 @@ test('different lengths, search, saved rooms and viewer reload respect history',
   await waitForLayers(page, 'room-view')
   assert.deepEqual(await page.evaluate(() => history.state?.curtainDialogs), ['room-view'])
   await page.reload()
-  await page.waitForFunction(() => document.readyState === 'complete')
-  assert.deepEqual(await page.evaluate(() => history.state?.curtainDialogs), ['room-view'])
   await waitForLayers(page, 'room-view')
+  assert.deepEqual(await page.evaluate(() => history.state?.curtainDialogs), ['room-view'])
   await page.goBack()
   await waitForLayers(page)
   assert.equal(page.url(), second)
@@ -545,4 +544,25 @@ test('small phones keep readable zoom descriptions, controls and a compact foote
       await waitForLayers(page)
     }
   }
+})
+
+
+test('a reload with missing native dialog state restores only the matching room in this tab', async t => {
+  const page = await shop(t)
+  const url = origin + '/curtain-combinations.html#look-38-24'
+  await page.goto(url)
+  await page.click('.big')
+  await waitForLayers(page, 'room-view')
+  // Simulate a browser dropping the current entry's state on refresh.
+  await page.evaluate(() => history.replaceState(null, '', location.href))
+  await page.reload()
+  await waitForLayers(page, 'room-view')
+  await page.goBack()
+  await waitForLayers(page)
+  assert.equal(page.url(), url)
+  await page.click('.big')
+  await page.goto(origin + '/curtains.html')
+  await page.goto(url)
+  await waitForLayers(page)
+  assert.ok(await page.isVisible('#one'))
 })
