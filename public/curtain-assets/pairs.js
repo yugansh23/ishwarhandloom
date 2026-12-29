@@ -5,6 +5,10 @@ const url=new URL(location.href), params=url.searchParams
 const filters={all:'All combinations',sheer:'Sheer centre',plain:'Plain centre'}
 const mode=()=>Object.hasOwn(filters,params.get('view'))?params.get('view'):'all'
 let saved=new Set(), only, size
+const lengthKey='ih:combination-length'
+const validLength=v=>['7','9'].includes(v)?v:''
+// Clear first, so a failed write can never leave an older length behind.
+function keepLength(){try{sessionStorage.removeItem(lengthKey);if(size)sessionStorage.setItem(lengthKey,size)}catch{}}
 try{saved=new Set(JSON.parse(localStorage.getItem('ih-curated-v1')||'[]').filter(id=>ideas.some(x=>x.id===id)))}catch{}
 let at=null
 const title=r=>r.a.c+' <i>&amp;</i> '+(r.b.name==='Diamond Sheer'&&r.b.c==='White'?'White Diamond':r.b.c)
@@ -82,11 +86,25 @@ function route(){
  params.delete('preview')
  if(!url.hash&&ideas.some(r=>r.id===preview))url.hash='look-'+preview
  only=params.get('saved')==='1'
- size=['7','9'].includes(params.get('ft'))?params.get('ft'):''
+ // A fresh link sets the length from its address. After that the length
+ // last chosen carries to the list and the next room, including through
+ // Back and Forward, so one room never falls back to an older choice.
+ const asked=validLength(params.get('ft'))
+ if(size===undefined){
+  // Back, Forward and refresh can load an address older than the last
+  // choice, so they keep the length this tab last showed.
+  let kept=''
+  try{if(['back_forward','reload'].includes(performance.getEntriesByType('navigation')[0]?.type))kept=validLength(sessionStorage.getItem(lengthKey))}catch{}
+  size=kept||asked
+ }else if(!size)size=asked
+ keepLength()
+ if(size)params.set('ft',size)
  $('search').value=params.get('q')||''
  catalogueLinks()
  const incoming=ideas.find(r=>'#look-'+r.id===url.hash)
  at=incoming||null
+ // Keep the address in step with the carried length. A full-size view keeps its own address.
+ if(size!==asked&&!preview)history.replaceState(history.state,'',url.href)
  $('list').hidden=!!at;$('one').hidden=!at
  if(at){show(at);return}
  setEnquiry(null)
@@ -100,6 +118,8 @@ function route(){
   window.scrollTo(0,listY)
  }else window.scrollTo(0,0)
 }
+// A page restored from the back/forward cache shows its own length again.
+addEventListener('pageshow',e=>{if(e.persisted)keepLength()})
 $('filters').innerHTML=Object.entries(filters).map(([k,v])=>'<button data-filter="'+k+'">'+v+'</button>').join('')
 $('search').oninput=()=>{params.delete('piece');params.set('view','all');sync();draw()}
 $('saved').onclick=()=>{filter('all',!!at||!only);window.scrollTo(0,0)}
@@ -121,7 +141,7 @@ document.addEventListener('click',e=>{
   if(!at&&only)draw();else update()
  }
  if(key)filter(key,only)
- if(ft){size=ft;sync();refreshSize();$('return').href=url.pathname.split('/').pop()+url.search}
+ if(ft){size=ft;keepLength();sync();refreshSize();$('return').href=url.pathname.split('/').pop()+url.search}
 })
 const viewer=$('room-view')
 const scroller=viewer.querySelector('.room-scroll')
