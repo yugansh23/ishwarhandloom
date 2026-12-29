@@ -61,7 +61,7 @@ function show(r){
  let group=match();if(!group.includes(r)||group.length<2)group=ideas
  let n=group.indexOf(r),last=group[(n+group.length-1)%group.length],next=group[(n+1)%group.length]
  $('one').innerHTML='<div class="toolbar"><a href="#" id="return">← Combinations</a><div class="buttons"><a href="#look-'+last.id+'" aria-label="Previous combination">← <span class="prevLabel">Previous</span></a><a href="#look-'+next.id+'">Next →</a></div></div>'+
- '<div class="spread"><figure><a href="'+room(r,false)+'" aria-label="Open full-size room"><img class="big" width="'+r.width+'" height="'+r.height+'" alt="'+alt(r)+'" src="'+room(r,false)+'"></a><figcaption>AI room preview<a href="'+room(r,false)+'">View full size ↗</a></figcaption></figure>'+
+ '<div class="spread"><figure><button class="room-frame" data-enlarge aria-label="Enlarge AI room preview"><img class="big" width="'+r.width+'" height="'+r.height+'" alt="'+alt(r)+'" src="'+room(r,false)+'"><span class="image-label">AI room preview</span></button><figcaption><button data-enlarge>View full size ↗</button></figcaption></figure>'+
  '<div class="info"><div class="eyebrow">'+(r.sheer?'Sheer centre':'Plain centre')+' · '+(n+1)+' of '+group.length+'</div><h1 tabindex="-1">'+title(r)+'</h1><p>'+r.t+'</p>'+
  product(r.a,'Curtain A · Sides')+product(r.b,'Curtain B · Centre')+
  '<div class="length"><b>Length for both</b><button data-ft="7">7 ft</button><button data-ft="9">9 ft</button></div>'+
@@ -104,6 +104,32 @@ document.addEventListener('click',e=>{
  if(key)filter(key,only)
  if(ft){size=ft;sync();refreshSize();$('return').href=url.pathname.split('/').pop()+url.search}
 })
+const viewer=$('room-view')
+const scroller=viewer.querySelector('.room-scroll')
+function actualSize(on){
+ scroller.classList.toggle('actual',on)
+ $('actual').textContent=on?'Fit to screen':'Actual size'
+ $('actual').setAttribute('aria-pressed',on)
+ if(on){
+  scroller.scrollLeft=(scroller.scrollWidth-scroller.clientWidth)/2
+  scroller.scrollTop=(scroller.scrollHeight-scroller.clientHeight)/2
+ }
+}
+const dialogs=dialogHistory({'room-view':()=>{
+ if(!at)return
+ const img=scroller.querySelector('img')
+ img.src=room(at,false)
+ img.alt=alt(at)
+ actualSize(false)
+ viewer.showModal()
+}})
+$('one').addEventListener('click',e=>{
+ if(e.target.closest('[data-enlarge]'))dialogs.open('room-view')
+})
+$('room-close').onclick=()=>viewer.close()
+$('actual').onclick=()=>actualSize(!scroller.classList.contains('actual'))
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
 window.addEventListener('hashchange',route)
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 route()
+dialogs.restore()

@@ -29,6 +29,7 @@ export default tseslint.config(
       globals: {
         list: "readonly",
         ideas: "readonly",
+        dialogHistory: "readonly",
         setEnquiry: "readonly",
         roomPage: "readonly",
         piecePage: "readonly",

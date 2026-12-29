@@ -21,7 +21,7 @@ nav{min-height:78px}
 .actions{gap:30px;color:var(--maroon)}
 .actions>*{display:flex;align-items:center;gap:7px;font-weight:650;min-height:44px}
 .save-toggle[aria-pressed=true] svg,.fav[aria-pressed=true] svg{fill:currentColor}
-.badge{font-size:13px;display:grid;place-items:center;background:var(--maroon);color:white;border-radius:99px;min-width:21px;height:21px}
+.badge{font-size:14px;display:grid;place-items:center;background:var(--maroon);color:white;border-radius:99px;min-width:21px;height:21px}
 .titlebar{padding:29px 0 14px}
 .inline{gap:16px;align-items:baseline}
 h1{font:550 clamp(40px,3.8vw,55px)/1.08 var(--heading);letter-spacing:-.048em}
@@ -79,12 +79,12 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;display:flex;justify
 @media(min-width:1001px) and (max-height:810px){
  nav{min-height:62px}.brand img{width:41px;height:41px}.titlebar{padding:13px 0 2px}h1{font-size:39px}.results{margin-bottom:14px}
  .filters button{min-height:44px}.cardtitle{margin:11px 0 4px}.choices{margin-top:6px}.grid{row-gap:26px}
- .tile{width:52px;height:52px}.shop{font-size:22px}.loc{font-size:13px}
+ .tile{width:52px;height:52px}.shop{font-size:22px}
 }
 @media(max-width:1000px){:root{--gutter:26px;--gap:20px}.tile{height:50px;width:50px}.choices{gap:3px}.actions{gap:17px}.width{font-size:14px}}
 @media(max-width:820px){
  :root{--gutter:20px;--gap:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:25px}
- .shop{font-size:20px}.loc{font-size:13px}.brand img{width:40px;height:40px}.brand{gap:9px}
+ .shop{font-size:20px}.brand img{width:40px;height:40px}.brand{gap:9px}
  nav{min-height:65px}.size{padding:9px 11px;gap:5px}.lineup{gap:10px}
  .filters{gap:20px}.titlebar{padding:20px 0 7px}.results{margin-bottom:16px}
  .actions .visit{display:none}.tile{height:53px;width:53px}
@@ -113,13 +113,13 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;display:flex;justify
  .actions{gap:14px;font-size:14px}.actions .call{display:none}
  .actions svg{width:19px}
  .image-link{border-radius:10px}.grid{row-gap:22px}
- .size b{font-size:16px}.size small{font-size:13px}.size{padding:8px 5px;min-height:43px}.lens svg{display:none}
+ .size b{font-size:16px}.size{padding:8px 5px;min-height:43px}.lens svg{display:none}
  .titlebar{padding-top:15px}.lineup{gap:14px}
  nav{min-height:61px}.results{margin-bottom:14px}
 }
 @media(max-width:370px){
  :root{--gutter:11px;--gap:11px}
- .size small{font-size:12px}.lineup{gap:10px}.tagline{font-size:12px}
+ .lineup{gap:10px}.tagline{font-size:12px}
  .cardtitle svg{display:none}.filters button{font-size:13px}.cardtitle h2{font-size:16.5px}
  .brand img{width:37px;height:37px}.shop{font-size:18px}
  .choices .tile[aria-pressed=true]:after{inset:1px}
@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;display:flex;justify
 .thumb[aria-current=true]{font-weight:750;color:var(--maroon)}
 .thumb[aria-current=true] .mini,.thumb:hover .mini{outline:2px solid var(--maroon);outline-offset:2px}
 .summary{max-width:480px}
-.eyebrow,.annotation>span{font-size:13px;color:var(--maroon);text-transform:uppercase;letter-spacing:.13em;font-weight:720}
+.eyebrow,.annotation>span{font-size:14px;color:var(--maroon);text-transform:uppercase;letter-spacing:.13em;font-weight:720}
 .copy h1{margin:6px 0 9px}
 .copy p,.delivery,.aside{color:var(--soft)}
 .copy p{font-size:17px}.delivery{margin-top:21px;padding-top:19px;border-top:1px solid var(--line)}
@@ -201,7 +201,7 @@ body:has(dialog[open]){overflow:hidden}
 .fit>p{position:absolute;left:5cqw;right:5cqw;bottom:5.37cqw;font-size:3.6cqw;line-height:1.38;border-top:.18cqw solid #d8cfc0;padding-top:2.59cqw}
 
 @media(min-width:821px) and (max-width:1060px){
- .detail{gap:32px;grid-template-columns:1.2fr 1fr}.choose-len .size{gap:4px}.choose-len small{font-size:13px}
+ .detail{gap:32px;grid-template-columns:1.2fr 1fr}.choose-len .size{gap:4px}
  .gallery{grid-template-columns:52px minmax(0,1fr);gap:14px}.summary .buy{font-size:16px}
  .amount{font-size:15px}.thumb{font-size:13px}
 }
@@ -413,7 +413,7 @@ body:has(#product:not([hidden])) footer{justify-content:center}
 #look-tiles img{width:100%;aspect-ratio:1.55;object-fit:cover}
 #look-tiles b,#look-tiles small{margin:8px 10px 0}
 #look-tiles b{font:550 17px/1.14 var(--heading);letter-spacing:-.35px}
-#look-tiles small{color:#67584e;font-size:13px;margin-top:3px}
+#look-tiles small{color:#67584e;font-size:14px;margin-top:3px}
 .exacts{display:flex;align-items:center;gap:12px;margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
 #look-exact{min-width:0;font:inherit;font-size:15px;padding:9px 10px;background:white;border:1px solid #dac6b7;color:#4a2831;border-radius:8px}
 #style-reset{margin-left:auto;font-weight:650;font-size:14px;color:var(--maroon);text-decoration:underline;text-underline-offset:3px;min-height:36px}
@@ -422,7 +422,7 @@ body:has(#product:not([hidden])) footer{justify-content:center}
 @media(min-width:701px) and (max-width:1120px){.width{display:none}.results{gap:16px}}
 @media(max-width:820px){.detailtop span em{font-size:14px}}
 @media(max-width:700px){.results{display:flex;gap:12px}.filters{gap:15px}.filters button{min-height:40px}.style-row{gap:0}#style-open{padding:6px 9px;font-size:13px;min-height:38px;gap:6px}#style-open svg{width:13px;height:13px}#style-clear{width:28px}.cardtitle h2 em{font-size:13.5px}.cardtitle svg{margin-top:2px}.cardtitle h2{overflow-wrap:normal}.cardtitle h2 strong{margin-top:4px}.detailtop span em{font-size:13px}.detailtop span strong{margin-top:2px}
-#looks .inside{padding:16px}#look-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#look-tiles img{aspect-ratio:2.32}#look-tiles b{font-size:15px;margin:6px 7px 0}#look-tiles small{margin:2px 7px 0;font-size:12px}#look-tiles button{padding-bottom:6px}#looks h2{font-size:25px}#looks header{margin-bottom:12px}.exacts{margin-top:13px;padding-top:10px;gap:6px;flex-wrap:wrap}.exacts label{display:none}#look-exact{width:calc(100% - 82px);font-size:14px;padding-inline:5px}
+#looks .inside{padding:16px}#look-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#look-tiles img{aspect-ratio:2.32}#look-tiles b{font-size:15px;margin:6px 7px 0}#look-tiles small{margin:2px 7px 0}#look-tiles button{padding-bottom:6px}#looks h2{font-size:25px}#looks header{margin-bottom:12px}.exacts{margin-top:13px;padding-top:10px;gap:6px;flex-wrap:wrap}.exacts label{display:none}#look-exact{width:calc(100% - 82px);font-size:14px;padding-inline:5px}
 }
 @media(max-width:370px){.cardtitle h2 em{font-size:12px}#style-open svg:first-child{display:none}.cardtitle h2 strong{font-size:12px}#look-tiles b{font-size:14px}}
 @media(max-height:740px) and (max-width:700px){#look-tiles img{aspect-ratio:3.6}}
@@ -464,6 +464,10 @@ body:has(#product:not([hidden])) footer{justify-content:center}
 #product .caption,#product .caption #credit,#mobile-photo:not([hidden]),#product .thumb,#zoom.magnify nav button.sample-link{font-size:14px}
 #product .caption{min-height:32px;line-height:1.25}
 #zoom-source{bottom:auto;top:10px;left:10px;z-index:2}
+/* The illustrated guides already have headings near the top edge. */
+#zoom[open]:not(.magnify){display:flex;flex-direction:column;width:min(100%,calc(80dvh - 42px));background:var(--paper);border-radius:9px}
+#zoom:not(.magnify) #zoom-source{position:static;order:-1;display:flex;align-items:center;min-height:52px;padding-left:12px}
+#zoom:not(.magnify) .x{position:absolute;top:3px;right:4px}
 #zoom.magnify nav{width:100%;padding:5px 7px;gap:5px}
 #zoom.magnify nav button{min-height:44px}
 #zoom.magnify nav button[hidden]{display:none}
@@ -527,3 +531,13 @@ footer a{display:inline-flex;align-items:center}
 #real:has(#fabric-choices:not([hidden]))>img{max-height:41dvh}
 #product .thumbs .thumb{font-size:14px}
 #product .caption #credit,.preview-label{font-weight:600}
+
+/* Keep card text legible alongside the heart on a 320px screen. */
+#listing .range-label{font-size:14px;text-transform:none;letter-spacing:0;padding:5px 7px}
+#look-exact,#style-reset,#real .dialog-close{min-width:44px;min-height:44px}
+@media(max-width:820px){
+ #listing #quantity,#listing #quantity:after,#listing .lens,#listing .tagline,#listing .tagline b,
+ #product .detailtop em,
+ #product .detailtop strong,#product .label,#product .amount span,#product .amount b,
+ #product .label b,#product .buy{font-size:14px}
+}

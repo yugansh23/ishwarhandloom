@@ -33,3 +33,64 @@ const initialEnquiry = contactLink.getAttribute('href')
 function setEnquiry(link) {
   contactLink.href = link ? link.href : initialEnquiry
 }
+
+// Each modal gets one entry at the current URL. Back closes just the top
+// layer, so a shop photo opened from zoom leaves the zoom and pan intact.
+function dialogHistory(openers, route) {
+  const stack = []
+  let openedAt
+  let closing = false
+  function show(id) {
+    const dialog = document.getElementById(id)
+    if (dialog.open) return
+    if (!stack.length) openedAt = location.href
+    openers[id]()
+    if (dialog.open) stack.push(id)
+  }
+  function open(id) {
+    const depth = stack.length
+    show(id)
+    if (stack.length > depth) {
+      history.pushState({...history.state, curtainDialogs: stack.slice()}, '', location.href)
+    }
+  }
+
+  // Native close buttons, Escape and backdrop clicks also consume the
+  // entry. A close triggered by popstate has already been popped below.
+  for (const id of Object.keys(openers)) {
+    const dialog = document.getElementById(id)
+    dialog.addEventListener('close', () => {
+      // Close events are queued. A fast Forward then Escape can deliver
+      // two events for the same dialog before the first Back completes.
+      if (!closing && !dialog.open && stack.at(-1) === id) {
+        closing = true
+        history.back()
+      }
+    })
+  }
+
+  function sync(state) {
+    const next = state?.curtainDialogs || []
+    let shared = 0
+    while (shared < stack.length && stack[shared] === next[shared]) shared++
+    while (stack.length > shared) document.getElementById(stack.pop()).close()
+    for (const id of next.slice(shared)) {
+      if (Object.hasOwn(openers, id)) show(id)
+    }
+  }
+  window.addEventListener('popstate', event => {
+    closing = false
+    const samePage = stack.length && openedAt === location.href
+    sync(event.state)
+    if (!samePage && !event.state?.curtainDialogs) route?.()
+  })
+  // A filter selection replaces its picker with the resulting list.
+  function commit() {
+    const id = stack.pop()
+    if (id) {
+      document.getElementById(id).close()
+      history.replaceState(null, '', location.href)
+    }
+  }
+  return {open, commit, restore: () => sync(history.state)}
+}

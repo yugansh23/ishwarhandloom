@@ -30,6 +30,14 @@
 <section id="one" hidden></section>
 <footer>AI room previews illustrate the pairing. Check the colours and patterns on the individual curtain pages. <a href="/curtains.html">Browse all curtains ↗</a></footer>
 </main>
+<dialog id="room-view" aria-labelledby="room-label">
+  <div class="room-actions">
+    <strong id="room-label">AI room preview</strong>
+    <button id="actual" type="button" aria-pressed="false">Actual size</button>
+    <button id="room-close" type="button" aria-label="Close room preview" autofocus>×</button>
+  </div>
+  <div class="room-scroll" tabindex="0" role="region" aria-label="Curtain combination"><img alt=""></div>
+</dialog>
 <script src="/curtain-assets/links.js"></script>
 <script src="/curtain-assets/combinations.js"></script>
 <script src="/curtain-assets/pairs.js"></script>

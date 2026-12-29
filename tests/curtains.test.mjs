@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { test } from 'node:test'
 
 const root = new URL('../public/', import.meta.url)
@@ -162,4 +162,27 @@ test('Shop detail views use distinct photographs for the shades shoppers need to
     const photo = id => readFileSync(new URL(colours.get(id).assets.shop.slice(1), root))
     assert.ok(!photo(first).equals(photo(second)), first + ' and ' + second)
   }
+})
+
+test('The Marigold guide has a dedicated full-length panel, separate from the shop crop', () => {
+  const { assets } = colours.get('petal-chain-sheer/marigold')
+  assert.notEqual(assets.panel, assets.shop)
+  const panel = readFileSync(new URL(assets.panel.slice(1), root))
+  assert.equal(panel.toString('ascii', 12, 16), 'VP8 ')
+  const width = panel.readUInt16LE(26) & 0x3fff
+  const height = panel.readUInt16LE(28) & 0x3fff
+  assert.ok(width >= 308)
+  assert.equal(width * 9, height * 4)
+})
+
+test('The web catalogue stays within the reviewed image budget', () => {
+  const folder = new URL('curtain-assets/', root)
+  const paths = readdirSync(folder, { recursive: true }).filter(path => /\.(?:webp|png|jpe?g)$/i.test(path))
+  let bytes = 0
+  for (const path of paths) {
+    const size = statSync(new URL(path, folder)).size
+    assert.ok(size <= 500000, path + ' exceeds 500 KB')
+    bytes += size
+  }
+  assert.ok(bytes > 0 && bytes <= 75000000, 'Review image weight before exceeding 75 MB')
 })

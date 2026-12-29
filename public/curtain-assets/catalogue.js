@@ -148,7 +148,7 @@ function refreshStyle(){
 function chooseLook(key='',exact=''){
  const group=styles.find(g=>g.title===exact)
  styleKey=group?.key||key;exactLook=group?'':exact
- if($('#looks').open)$('#looks').close()
+ if($('#looks').open)dialogs.commit()
  filterGrid(filter,onlySaved)
  $('#style-open').focus({preventScroll:true})
 }
@@ -180,7 +180,7 @@ function openLooks(){
 }
 function bindStyles(){
  if(!styles.length){$('.style-row').hidden=true;return}
- $('#style-open').onclick=openLooks
+ $('#style-open').onclick=()=>dialogs.open('looks')
  $('#style-clear').onclick=$('#style-reset').onclick=()=>chooseLook()
  $('#style-close').onclick=()=>$('#looks').close()
  $('#look-exact').onchange=e=>{if(e.target.value)chooseLook('',e.target.value)}
@@ -320,7 +320,7 @@ function display(d,i){
  const material=`<div class="info-pic textile${genuine?' real-sample':''}"><img src="${genuine?a.shop:fabric}" alt="${name} ${genuine?'shop photograph':'pattern'}"><div class="annotation">${eyebrow(fabricSource)}<h3>${colour}</h3><p>${fabricCopy}</p>${d.detail?'<small>'+(d.care==='Machine washable'?washer:'')+d.detail+'</small>':''}</div></div>`;
  const top=`<div class="info-pic ring${useRoomDetail?' room-header':''}"><img src="${useRoomDetail?room:heading}" alt="${name} hanging illustration"><div class="annotation"><span>How it hangs</span><h3>${d.hangTitle}</h3><p>${d.hanging}</p></div></div>`;
  const border=d.group==='Borders';
- const size=`<div class="fit ${(a.continuousSample??d.continuousSample)&&!border&&!a.panel?'continuous-sheen':''} ${d.eyelets?'eyelets':''}">${eyebrow('Size guide')}<h3>One panel, laid flat</h3>${[7,9].map(n=>dimensionPanel(n,useRoomDetail?a.shop:a.panel||(border?room:fabric),border,a.guide==='staggered',useRoomDetail?null:a.panel,a.placement)).join('')}<p>${a.placement?'Measure from the top edge to the hem.<br>Folds reduce width. Pattern placement is approximate.':(a.guide||a.panel||a.continuousSample)?'Measure from the top edge to the hem.<br>Folds reduce the width. Pattern scale is approximate.':'Measure the length from the top edge to the hem.<br>Folds reduce the width when hung.'}</p></div>`;
+ const size=`<div class="fit ${(a.continuousSample??d.continuousSample)&&!border&&!a.panel?'continuous-sheen':''} ${d.eyelets?'eyelets':''}">${eyebrow('Size guide')}<h3>One panel, laid flat</h3>${[7,9].map(n=>dimensionPanel(n,a.panel||(border?room:fabric),border,a.guide==='staggered',a.panel,a.placement)).join('')}<p>${a.placement?'Measure from the top edge to the hem.<br>Folds reduce width. Pattern placement is approximate.':(a.guide||a.panel||a.continuousSample)?'Measure from the top edge to the hem.<br>Folds reduce the width. Pattern scale is approximate.':'Measure the length from the top edge to the hem.<br>Folds reduce the width when hung.'}</p></div>`;
  const look=`<div class="info-pic styling"><img src="${style}" alt="${name} · AI styling preview · ${d.room}"><div class="annotation"><div class="strip">${eyebrow('Styling idea')}<div class="pair"><i style="background:var(--accent)"></i>${(a.pair||d.pair).map(col=>'<i style="background:'+col+'"></i>').join('')}</div></div><h3>${d.room}</h3><p>${a.tip||d.note}</p></div></div>`;
  return [lead,material,top,size,look];
 }
@@ -450,19 +450,19 @@ document.addEventListener('click',e=>{
  }
  if(target.matches('.thumb'))show(+target.dataset.n);
  if(target.matches('.guide')){show(3);$('.gallery').scrollIntoView({block:'nearest'})}
- if(target.matches('.picture')){
-  const zoom=$('#zoom');zoom.style.setProperty('--accent',d.tones[colours[d.id]]);
-  const selected=d.assets[colours[d.id]];
-  $('#zoom-source').textContent=slideLabel($$('.picture',product).indexOf(target));
-  const detail=target===$('.picture',product)?(selected.zoom||selected.room):null;
-  zoom.resetZoom?.();
-  $('#zoom>div').innerHTML=target.innerHTML;
-  if(!history.state?.curtainZoom)history.pushState({...history.state,curtainZoom:true},'',location.href)
-  zoom.showModal();
-  if(detail)openFabricZoom(zoom,detail,selected.zoomWidth||selected.width);
- }
+ if(target.matches('.picture'))dialogs.open('zoom');
  if(target.matches('.x'))$('#zoom').close();
 });
+function showZoom(){
+ if(!active)return
+ const zoom=$('#zoom'),i=colours[active.id],selected=active.assets[i]
+ zoom.style.setProperty('--accent',active.tones[i])
+ $('#zoom-source').textContent=slideLabel(slide)
+ zoom.resetZoom?.()
+ zoom.firstElementChild.innerHTML=$$('.picture',product)[slide].innerHTML
+ zoom.showModal()
+ if(slide===0)openFabricZoom(zoom,selected.zoom||selected.room,selected.zoomWidth||selected.width)
+}
 // Optional magnifier for a particular approved hero. Never replace the card or gallery image.
 function openFabricZoom(dialog,detail,sourceWidth){
  const stage=dialog.firstElementChild,image=stage.querySelector('img'),hero=image.getAttribute('src');
@@ -473,7 +473,7 @@ function openFabricZoom(dialog,detail,sourceWidth){
  if(active.assets[colours[active.id]].shop){
   const btn=document.createElement('button');
   btn.className='sample-link';btn.textContent='View shop photo ↗';btn.type='button';
-  btn.setAttribute('aria-haspopup','dialog');btn.addEventListener('click',realPhoto);
+  btn.setAttribute('aria-haspopup','dialog');btn.addEventListener('click',()=>dialogs.open('real'));
   nav.prepend(btn);
  }
  dialog.classList.add('magnify');dialog.append(nav);
@@ -556,25 +556,7 @@ document.addEventListener('keydown',e=>{
  btns[i].focus({preventScroll:true});
 });
 history.scrollRestoration='manual';
-// Closing an enlarged image should leave the selected shade, slide and scroll intact.
-const viewer=$('#zoom')
-let closingViewer=false
-viewer.addEventListener('close',()=>{
- if(!viewer.open && history.state?.curtainZoom){
-  closingViewer=true
-  history.back()
- }
-})
-window.addEventListener('popstate',event=>{
- if(closingViewer){closingViewer=false;return}
- if(viewer.open && !event.state?.curtainZoom){
-  if($('#real').open)$('#real').close()
-  viewer.close()
-  return
- }
- if(event.state?.curtainZoom && active){$('.picture[aria-hidden="false"]',product).click();return}
- readHash()
-});
+const dialogs=dialogHistory({looks:openLooks,zoom:showZoom,real:realPhoto},readHash)
 const swatchFor=(d,i)=>d.assets[i].swatch;
 const colourKey=(d,i)=>d.id+'/'+slugFor(d.colours[i]);
 function setRoomLinks() {
@@ -606,6 +588,7 @@ function refreshExtras(){
   (choices.length>1?'<a class="with-shade" href="'+byShade+'">All '+choices.length+' looks with '+d.colours[i]+' →</a>':'')
 }
 function realPhoto(){
+ if(!active)return
  const d=active,i=colours[d.id],a=d.assets[i];
  if(!a.shop)return;
  const compare=$('#fabric-choices')
@@ -638,7 +621,7 @@ function realPhoto(){
 }
 document.addEventListener('click',e=>{
 
- if(e.target.closest('#shop-photo,#mobile-photo'))realPhoto();
+ if(e.target.closest('#shop-photo,#mobile-photo'))dialogs.open('real');
  const btn=e.target.closest('.dialog-close');
  if(btn)btn.closest('dialog').close();
  if(e.target.matches('#real')&&(e.clientX<e.target.getBoundingClientRect().left||e.clientX>e.target.getBoundingClientRect().right||e.clientY<e.target.getBoundingClientRect().top||e.clientY>e.target.getBoundingClientRect().bottom))e.target.close();
@@ -654,3 +637,4 @@ bindStyles();grid();writeLabel();
 const preferredLength=new URLSearchParams(location.search).get('ft')
 if(['7','9'].includes(preferredLength))setLength(+preferredLength);
 readHash();
+dialogs.restore()

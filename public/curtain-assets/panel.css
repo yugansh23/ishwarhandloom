@@ -47,3 +47,7 @@
 #pairing .roomLink b{font-weight:650;text-decoration:underline;text-underline-offset:3px}
 #pairing .roomLink:hover span{text-decoration:none}
 #pairing .pieces{margin-top:0}
+
+@media(max-width:820px){
+ #product #pairing .moreRooms,#listing #combos p,#listing #browse-pairs{font-size:14px}
+}

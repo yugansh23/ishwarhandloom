@@ -4,7 +4,7 @@
 .pieces a i{font-style:normal;text-align:right}
 .pieces a b{text-align:right}
 .pieces a:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:385px){.pieces a{font-size:13px;column-gap:5px}.pieces a b{font-size:14px}}
+@media(max-width:385px){.pieces a{column-gap:5px}.pieces a b{font-size:14px}}
 
 :root[data-theme="navy"]{--red:#25295a;--maroon:var(--red)}
 :root[data-theme="indigo"]{--red:#1f3a5f;--maroon:var(--red);--paper:#faf8f3}

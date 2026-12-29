@@ -426,6 +426,9 @@
     .send{position:static;max-height:none}
     .idea,.how li{break-inside:avoid}
   }
+  #clear-qty { display:block; min-height:44px; font:inherit; font-size:14px; text-decoration:underline; cursor:pointer; background:none; border:0; color:var(--brand); }
+  #clear-qty[hidden] { display:none }
+  #qty-help { display:block; margin-top:6px; font-size:14px }
 </style>
 </head>
 <body id="top" ontouchstart="">
@@ -534,8 +537,9 @@
         </fieldset>
         <fieldset class="group">
           <legend><label for="qty">How many pieces? <span class="opt">(optional)</span></label></legend>
-          <input type="text" name="qty" id="qty" maxlength="25" placeholder="e.g. 50 or 50–60" aria-describedby="qty-help">
-          <span id="qty-help">Enter a number or a range, such as 50–60.</span>
+          <input type="text" name="qty" id="qty" maxlength="40" placeholder="e.g. 50 or 50-60" aria-describedby="qty-help">
+          <button type="button" id="clear-qty" hidden>Clear quantity</button>
+          <span id="qty-help">Try 50, 50-60 or 50 to 60.</span>
         </fieldset>
         <div class="go">
           <button class="btn" type="submit">See ideas for your order</button>
@@ -784,13 +788,25 @@
   var ticks = Array.prototype.slice.call(doc.querySelectorAll('input[name="idea"]'));
   var optional = Array.prototype.slice.call(form.querySelectorAll('input[name="budget"]'));
   var quantity = doc.getElementById('qty');
-  function quantityText() {
-    var text = quantity.value.trim();
-    var match = /^0*([1-9][0-9]{0,9})(?:\s*[-–—]\s*0*([1-9][0-9]{0,9}))?$/.exec(text);
-    var valid = match && (!match[2] || Number(match[2]) >= Number(match[1]));
-    quantity.setCustomValidity(!text || valid ? '' : 'Enter a positive quantity or a range such as 50–60.');
-    return valid ? match[1] + (match[2] ? '–' + match[2] : '') : '';
+  var clearQuantity = doc.getElementById('clear-qty');
+  function parseQuantity(value) {
+    var text = typeof value === 'string' ? value.trim() : '';
+    if (!text) return '';
+    var match = /^0*([1-9][0-9]{0,9})(?:(?:\s*[-–—]\s*|\s+to\s+)0*([1-9][0-9]{0,9}))?$/i.exec(text);
+    if (!match || (match[2] && Number(match[2]) < Number(match[1]))) return null;
+    return match[1] + (match[2] ? '-' + match[2] : '');
   }
+  function quantityText() {
+    var value = parseQuantity(quantity.value);
+    clearQuantity.hidden = !quantity.value;
+    quantity.setCustomValidity(value === null ? 'Enter a positive number or a range such as 50-60, or clear the quantity.' : '');
+    return value || '';
+  }
+  clearQuantity.onclick = function () {
+    quantity.value = '';
+    update();
+    quantity.focus();
+  };
   [headWa, barWa, send].forEach(function (link) {
     if (link) link.addEventListener('click', function (event) {
       quantityText();
@@ -886,7 +902,7 @@
     try {
       var s = JSON.parse(sessionStorage.getItem(KEY) || 'null');
       if (!s) return;
-      quantity.value = /^[1-9][0-9]*(?:–[1-9][0-9]*)?$/.test(s.q) ? s.q : '';
+      quantity.value = parseQuantity(s.q) || '';
       [['occasion', s.o], ['budget', s.b]].forEach(function (p) {
         Array.prototype.forEach.call(form.querySelectorAll('input[name="' + p[0] + '"]'), function (r) { r.checked = r.value === p[1]; });
       });
