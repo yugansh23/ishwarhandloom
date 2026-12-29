@@ -142,28 +142,11 @@ const dialogs=dialogHistory({'room-view':()=>{
  actualSize(false)
  viewer.showModal()
 }},route)
-// Some reloads expose neither the current history state nor a reload
-// navigation type. Remember only this tab's preview and history length,
-// never a destination or a number of steps to navigate.
-const previewKey='ih-room-preview'
-function previewEntry(){return history.length+'|'+location.href}
-function rememberPreview(){
- try{
-  if(viewer.open)sessionStorage.setItem(previewKey,previewEntry())
-  else sessionStorage.removeItem(previewKey)
- }catch{ /* Native history still works without storage. */ }
-}
-function refreshPreview(){
- if(performance.getEntriesByType('navigation')[0]?.type==='reload')return true
- try{return sessionStorage.getItem(previewKey)===previewEntry()}catch{return false}
-}
-window.addEventListener('popstate',rememberPreview)
 function enlarge(){
  const full=new URL(url)
  full.hash=''
  full.searchParams.set('preview',at.id)
  dialogs.open('room-view',full.href)
- rememberPreview()
 }
 $('one').addEventListener('click',e=>{
  if(e.target.closest('[data-enlarge]'))enlarge()
@@ -176,7 +159,7 @@ route()
 if(at&&!location.hash&&!history.state?.curtainDialogs){
  // A pasted preview needs a room beneath it. On refresh the room is
  // already in history, even if the browser dropped the active state.
- if(refreshPreview()){
+ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
   history.replaceState({...history.state,curtainDialogs:['room-view']},'',location.href)
  }else{
   history.replaceState(null,'',url.href)
@@ -184,5 +167,4 @@ if(at&&!location.hash&&!history.state?.curtainDialogs){
  }
 }
 dialogs.restore()
-rememberPreview()
 document.getElementById('catalogue-status').hidden=true

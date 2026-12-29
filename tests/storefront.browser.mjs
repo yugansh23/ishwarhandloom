@@ -6,7 +6,12 @@ import { preview } from 'vite'
 // Serve the production output. Only requests to this local server are allowed.
 let server, browser, origin
 before(async () => {
-  server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+  // Intercepting document requests can turn Firefox refreshes into new
+  // navigations. Block third-party resources at the test server instead.
+  server = await preview({ preview: {
+    host: '127.0.0.1', port: 0,
+    headers: { 'Content-Security-Policy': "default-src 'self' 'unsafe-inline' data: blob:" }
+  } })
   origin = 'http://127.0.0.1:' + server.httpServer.address().port
   const engine = { chromium, firefox, webkit }[process.env.STOREFRONT_BROWSER || 'chromium']
   browser = await engine.launch(engine === chromium ? { executablePath: process.env.CHROMIUM_PATH } : {})
@@ -21,9 +26,9 @@ async function shop(t, width = 360, height = 660) {
   page.setDefaultTimeout(8000)
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
-  page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
-  await page.route('**/*', r => new URL(r.request().url()).origin === origin
-    ? r.continue() : r.fulfill({ body: '' }))
+  page.on('response', r => {
+    if (r.status() >= 400 || new URL(r.url()).origin !== origin) errors.push(r.url())
+  })
   t.after(async () => {
     await page.close()
     assert.deepEqual(errors, [])
@@ -383,12 +388,16 @@ async function reloadViewer(page) {
   const previewURL = page.url()
   assert.ok(new URL(previewURL).searchParams.get('preview'))
   const entries = await page.evaluate(() => history.length)
-  await page.reload()
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.evaluate(() => location.reload())
+  ])
   assert.equal(page.url(), previewURL)
   await waitForLayers(page, 'room-view')
   const info = await page.evaluate(() => ({
     entries: history.length, state: history.state, type: performance.getEntriesByType('navigation')[0]?.type
   }))
+  assert.equal(info.type, 'reload', 'Expected an in-place browser refresh ' + JSON.stringify(info))
   assert.equal(info.entries, entries, 'Reload changed the history depth ' + JSON.stringify(info))
   return previewURL
 }
@@ -581,11 +590,6 @@ test('a shared or refreshed viewer with missing dialog state restores only the m
   await waitForLayers(page, 'room-view')
   // Simulate a browser dropping the current entry's state on refresh.
   await page.evaluate(() => history.replaceState(null, '', location.href))
-  // Also cover browsers exposing the refresh as an ordinary navigation.
-  await page.addInitScript(() => {
-    const entries = performance.getEntriesByType.bind(performance)
-    performance.getEntriesByType = kind => kind === 'navigation' ? [] : entries(kind)
-  })
   const previewURL = await reloadViewer(page)
   await page.goBack()
   await waitForLayers(page)
