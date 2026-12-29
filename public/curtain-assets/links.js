@@ -133,5 +133,12 @@ function dialogHistory(openers, route) {
       history.replaceState(null, '', location.href)
     }
   }
-  return {open, commit, visit, backToList, takeOrigin, restore: () => sync(history.state)}
+  function restore() {
+    // On reload, session history can become available after the initial script.
+    // Reconciling the same stack twice never pushes a new entry or reopens it.
+    if (history.state?.listOrigin) listOrigin = history.state.listOrigin
+    sync(history.state)
+  }
+  window.addEventListener('pageshow', restore)
+  return {open, commit, visit, backToList, takeOrigin, restore}
 }
