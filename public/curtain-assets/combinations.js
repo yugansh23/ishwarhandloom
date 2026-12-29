@@ -14,7 +14,9 @@ const ideas = [
       "pic": "fabric"
     },
     "t": "Use petrol teal on both sides to bring out the turquoise pattern in the sheer. A brass rod picks up the warm light through the centre.",
-    "sheer": true
+    "sheer": true,
+    "width": 1402,
+    "height": 1122
   },
   {
     "id": "69-40",
@@ -31,7 +33,9 @@ const ideas = [
       "pic": "shop"
     },
     "t": "Frame wide mocha folds with ivory leaves. Warm wood and cream seating bring out the two shades.",
-    "sheer": false
+    "sheer": false,
+    "width": 1374,
+    "height": 1145
   },
   {
     "id": "64-60",
@@ -48,7 +52,9 @@ const ideas = [
       "pic": "shop"
     },
     "t": "The silver leaves catch the light against a deep blue wall. Keep pearl white in the centre to make the pattern easier to see.",
-    "sheer": false
+    "sheer": false,
+    "width": 1402,
+    "height": 1122
   },
   {
     "id": "19-39",
@@ -65,7 +71,9 @@ const ideas = [
       "pic": "shop"
     },
     "t": "A plain ivory centre lets the outlines of the fans stand out. Try a warm wood frame or lamp nearby.",
-    "sheer": false
+    "sheer": false,
+    "width": 1374,
+    "height": 1145
   },
   {
     "id": "10-60",
@@ -82,7 +90,9 @@ const ideas = [
       "pic": "shop"
     },
     "t": "Soften the charcoal edges with a pearl white centre. Keep the rest of the room simple.",
-    "sheer": false
+    "sheer": false,
+    "width": 1374,
+    "height": 1145
   },
   {
     "id": "66-27",
@@ -99,7 +109,9 @@ const ideas = [
       "pic": "fabric"
     },
     "t": "Put the white sheer between two mint panels. The small diamonds pick up the light between the flowers.",
-    "sheer": true
+    "sheer": true,
+    "width": 1402,
+    "height": 1122
   },
   {
     "id": "50-39",
@@ -116,7 +128,9 @@ const ideas = [
       "pic": "shop"
     },
     "t": "The ivory centre picks up the colour of the vines. Line up the scroll borders on both sides of the window.",
-    "sheer": false
+    "sheer": false,
+    "width": 1374,
+    "height": 1145
   },
   {
     "id": "39-28",
@@ -133,7 +147,9 @@ const ideas = [
       "pic": "fabric"
     },
     "t": "Let the gold twigs catch the light between plain ivory curtains. Warm brass works well with both.",
-    "sheer": true
+    "sheer": true,
+    "width": 1374,
+    "height": 1145
   },
   {
     "id": "42-58",
@@ -150,6 +166,8 @@ const ideas = [
       "pic": "shop"
     },
     "t": "The plain biscuit centre echoes the pale fern leaves. Try this pairing with a wooden side table and a cream chair.",
-    "sheer": false
+    "sheer": false,
+    "width": 1402,
+    "height": 1122
   }
 ];

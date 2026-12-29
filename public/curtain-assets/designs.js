@@ -50,7 +50,9 @@ const list = [
         "heading": "/curtain-assets/willow-trail/ivory-heading.webp",
         "style": "/curtain-assets/willow-trail/ivory-style.webp",
         "card": "/curtain-assets/willow-trail/ivory-card.webp",
-        "swatch": "/curtain-assets/willow-trail/ivory-swatch.webp"
+        "swatch": "/curtain-assets/willow-trail/ivory-swatch.webp",
+        "width": 1122,
+        "photoWidth": 174
       },
       {
         "continuousSample": false,
@@ -67,7 +69,9 @@ const list = [
         "heading": "/curtain-assets/willow-trail/lilac-heading.webp",
         "style": "/curtain-assets/willow-trail/lilac-style.webp",
         "card": "/curtain-assets/willow-trail/lilac-card.webp",
-        "swatch": "/curtain-assets/willow-trail/lilac-swatch.webp"
+        "swatch": "/curtain-assets/willow-trail/lilac-swatch.webp",
+        "width": 1122,
+        "photoWidth": 152
       },
       {
         "continuousSample": false,
@@ -79,7 +83,9 @@ const list = [
         "heading": "/curtain-assets/willow-trail/vanilla-heading.webp",
         "style": "/curtain-assets/willow-trail/vanilla-style.webp",
         "card": "/curtain-assets/willow-trail/vanilla-card.webp",
-        "swatch": "/curtain-assets/willow-trail/vanilla-swatch.webp"
+        "swatch": "/curtain-assets/willow-trail/vanilla-swatch.webp",
+        "width": 1122,
+        "photoWidth": 177
       },
       {
         "continuousSample": false,
@@ -91,7 +97,9 @@ const list = [
         "heading": "/curtain-assets/willow-trail/warm-taupe-heading.webp",
         "style": "/curtain-assets/willow-trail/warm-taupe-style.webp",
         "card": "/curtain-assets/willow-trail/warm-taupe-card.webp",
-        "swatch": "/curtain-assets/willow-trail/warm-taupe-swatch.webp"
+        "swatch": "/curtain-assets/willow-trail/warm-taupe-swatch.webp",
+        "width": 1122,
+        "photoWidth": 188
       },
       {
         "continuousSample": false,
@@ -108,7 +116,11 @@ const list = [
         "heading": "/curtain-assets/willow-trail/pale-stone-heading.webp",
         "style": "/curtain-assets/willow-trail/pale-stone-style.webp",
         "card": "/curtain-assets/willow-trail/pale-stone-card.webp",
-        "swatch": "/curtain-assets/willow-trail/pale-stone-swatch.webp"
+        "swatch": "/curtain-assets/willow-trail/pale-stone-swatch.webp",
+        "width": 1122,
+        "photoDetail": true,
+        "photoWidth": 161,
+        "shadeNote": "The room preview looks warmer than the grey fabric. Compare Pale Stone with Vanilla in the shop photos."
       }
     ],
     "look": "Quiet Luxury",
@@ -169,7 +181,9 @@ const list = [
         "heading": "/curtain-assets/silver-blossom/petal-pink-heading.webp",
         "style": "/curtain-assets/silver-blossom/petal-pink-style.webp",
         "card": "/curtain-assets/silver-blossom/petal-pink-card.webp",
-        "swatch": "/curtain-assets/silver-blossom/petal-pink-swatch.webp"
+        "swatch": "/curtain-assets/silver-blossom/petal-pink-swatch.webp",
+        "width": 1121,
+        "photoWidth": 366
       },
       {
         "continuousSample": false,
@@ -181,7 +195,9 @@ const list = [
         "heading": "/curtain-assets/silver-blossom/champagne-heading.webp",
         "style": "/curtain-assets/silver-blossom/champagne-style.webp",
         "card": "/curtain-assets/silver-blossom/champagne-card.webp",
-        "swatch": "/curtain-assets/silver-blossom/champagne-swatch.webp"
+        "swatch": "/curtain-assets/silver-blossom/champagne-swatch.webp",
+        "width": 1121,
+        "photoWidth": 181
       },
       {
         "continuousSample": false,
@@ -193,7 +209,9 @@ const list = [
         "heading": "/curtain-assets/silver-blossom/powder-blue-heading.webp",
         "style": "/curtain-assets/silver-blossom/powder-blue-style.webp",
         "card": "/curtain-assets/silver-blossom/powder-blue-card.webp",
-        "swatch": "/curtain-assets/silver-blossom/powder-blue-swatch.webp"
+        "swatch": "/curtain-assets/silver-blossom/powder-blue-swatch.webp",
+        "width": 1121,
+        "photoWidth": 206
       }
     ],
     "look": "Soft Glamour",
@@ -254,18 +272,21 @@ const list = [
         "heading": "/curtain-assets/soft-lustre/petrol-teal-heading.webp",
         "style": "/curtain-assets/soft-lustre/petrol-teal-style.webp",
         "card": "/curtain-assets/soft-lustre/petrol-teal-card.webp",
-        "swatch": "/curtain-assets/soft-lustre/petrol-teal-swatch.webp"
+        "swatch": "/curtain-assets/soft-lustre/petrol-teal-swatch.webp",
+        "width": 1122,
+        "photoWidth": 244
       },
       {
         "continuousSample": true,
         "room": "/curtain-assets/soft-lustre/ivory-room.webp",
-        "zoom": "/curtain-assets/soft-lustre/ivory-zoom.png",
         "fabric": "/curtain-assets/soft-lustre/ivory-fabric.webp",
         "shop": "/curtain-assets/soft-lustre/ivory-shop.webp",
         "heading": "/curtain-assets/soft-lustre/ivory-heading.webp",
         "style": "/curtain-assets/soft-lustre/ivory-style.webp",
         "card": "/curtain-assets/soft-lustre/ivory-card.webp",
-        "swatch": "/curtain-assets/soft-lustre/ivory-swatch.webp"
+        "swatch": "/curtain-assets/soft-lustre/ivory-swatch.webp",
+        "width": 1080,
+        "photoWidth": 284
       },
       {
         "continuousSample": true,
@@ -281,7 +302,9 @@ const list = [
         "heading": "/curtain-assets/soft-lustre/mocha-heading.webp",
         "style": "/curtain-assets/soft-lustre/mocha-style.webp",
         "card": "/curtain-assets/soft-lustre/mocha-card.webp",
-        "swatch": "/curtain-assets/soft-lustre/mocha-swatch.webp"
+        "swatch": "/curtain-assets/soft-lustre/mocha-swatch.webp",
+        "width": 1122,
+        "photoWidth": 269
       }
     ],
     "look": "Hotel Luxe",
@@ -326,13 +349,13 @@ const list = [
     "assets": [
       {
         "room": "/curtain-assets/blue-damask/cornflower-room.webp",
-        "zoom": "/curtain-assets/blue-damask/cornflower-zoom.png",
         "fabric": "/curtain-assets/blue-damask/cornflower-fabric.webp",
         "panel": "/curtain-assets/blue-damask/cornflower-panel.webp",
         "heading": "/curtain-assets/blue-damask/cornflower-heading.webp",
         "style": "/curtain-assets/blue-damask/cornflower-style.webp",
         "card": "/curtain-assets/blue-damask/cornflower-card.webp",
-        "swatch": "/curtain-assets/blue-damask/cornflower-swatch.webp"
+        "swatch": "/curtain-assets/blue-damask/cornflower-swatch.webp",
+        "width": 1080
       }
     ],
     "look": "European Classic",
@@ -389,34 +412,36 @@ const list = [
           "#318686"
         ],
         "room": "/curtain-assets/botanical-leaf/aqua-room.webp",
-        "zoom": "/curtain-assets/botanical-leaf/aqua-zoom.png",
         "fabric": "/curtain-assets/botanical-leaf/aqua-fabric.webp",
         "panel": "/curtain-assets/botanical-leaf/aqua-panel.webp",
         "heading": "/curtain-assets/botanical-leaf/aqua-heading.webp",
         "style": "/curtain-assets/botanical-leaf/aqua-style.webp",
         "card": "/curtain-assets/botanical-leaf/aqua-card.webp",
-        "swatch": "/curtain-assets/botanical-leaf/aqua-swatch.webp"
+        "swatch": "/curtain-assets/botanical-leaf/aqua-swatch.webp",
+        "width": 1080
       },
       {
         "tip": "Pair deep blue curtains with cane chairs and a pale wood table. Echo the blue in your teacups.",
         "room": "/curtain-assets/botanical-leaf/blue-room.webp",
-        "zoom": "/curtain-assets/botanical-leaf/blue-zoom.png",
+        "zoom": "/curtain-assets/botanical-leaf/blue-zoom.webp",
+        "zoomWidth": 1080,
         "fabric": "/curtain-assets/botanical-leaf/blue-fabric.webp",
         "panel": "/curtain-assets/botanical-leaf/blue-panel.webp",
         "heading": "/curtain-assets/botanical-leaf/blue-heading.webp",
         "style": "/curtain-assets/botanical-leaf/blue-style.webp",
         "card": "/curtain-assets/botanical-leaf/blue-card.webp",
-        "swatch": "/curtain-assets/botanical-leaf/blue-swatch.webp"
+        "swatch": "/curtain-assets/botanical-leaf/blue-swatch.webp",
+        "width": 1080
       },
       {
         "room": "/curtain-assets/botanical-leaf/coffee-room.webp",
-        "zoom": "/curtain-assets/botanical-leaf/coffee-zoom.png",
         "fabric": "/curtain-assets/botanical-leaf/coffee-fabric.webp",
         "panel": "/curtain-assets/botanical-leaf/coffee-panel.webp",
         "heading": "/curtain-assets/botanical-leaf/coffee-heading.webp",
         "style": "/curtain-assets/botanical-leaf/coffee-style.webp",
         "card": "/curtain-assets/botanical-leaf/coffee-card.webp",
-        "swatch": "/curtain-assets/botanical-leaf/coffee-swatch.webp"
+        "swatch": "/curtain-assets/botanical-leaf/coffee-swatch.webp",
+        "width": 1080
       },
       {
         "tip": "Echo the grey with charcoal tableware on a pale wood table.",
@@ -425,13 +450,13 @@ const list = [
           "#424747"
         ],
         "room": "/curtain-assets/botanical-leaf/grey-room.webp",
-        "zoom": "/curtain-assets/botanical-leaf/grey-zoom.png",
         "fabric": "/curtain-assets/botanical-leaf/grey-fabric.webp",
         "panel": "/curtain-assets/botanical-leaf/grey-panel.webp",
         "heading": "/curtain-assets/botanical-leaf/grey-heading.webp",
         "style": "/curtain-assets/botanical-leaf/grey-style.webp",
         "card": "/curtain-assets/botanical-leaf/grey-card.webp",
-        "swatch": "/curtain-assets/botanical-leaf/grey-swatch.webp"
+        "swatch": "/curtain-assets/botanical-leaf/grey-swatch.webp",
+        "width": 1080
       },
       {
         "tip": "Pick out the berry colour in small cups on the dining table.",
@@ -440,13 +465,13 @@ const list = [
           "#752345"
         ],
         "room": "/curtain-assets/botanical-leaf/berry-room.webp",
-        "zoom": "/curtain-assets/botanical-leaf/berry-zoom.png",
         "fabric": "/curtain-assets/botanical-leaf/berry-fabric.webp",
         "panel": "/curtain-assets/botanical-leaf/berry-panel.webp",
         "heading": "/curtain-assets/botanical-leaf/berry-heading.webp",
         "style": "/curtain-assets/botanical-leaf/berry-style.webp",
         "card": "/curtain-assets/botanical-leaf/berry-card.webp",
-        "swatch": "/curtain-assets/botanical-leaf/berry-swatch.webp"
+        "swatch": "/curtain-assets/botanical-leaf/berry-swatch.webp",
+        "width": 1080
       }
     ],
     "look": "Tropical Living",
@@ -491,7 +516,8 @@ const list = [
       {
         "continuousSample": false,
         "room": "/curtain-assets/buti/cinnamon-room.webp",
-        "zoom": "/curtain-assets/buti/cinnamon-zoom.png",
+        "zoom": "/curtain-assets/buti/cinnamon-zoom.webp",
+        "zoomWidth": 1080,
         "fabric": "/curtain-assets/buti/cinnamon-fabric.webp",
         "shop": "/curtain-assets/buti/cinnamon-shop.webp",
         "guide": "panel",
@@ -499,7 +525,9 @@ const list = [
         "heading": "/curtain-assets/buti/cinnamon-heading.webp",
         "style": "/curtain-assets/buti/cinnamon-style.webp",
         "card": "/curtain-assets/buti/cinnamon-card.webp",
-        "swatch": "/curtain-assets/buti/cinnamon-swatch.webp"
+        "swatch": "/curtain-assets/buti/cinnamon-swatch.webp",
+        "width": 1122,
+        "photoWidth": 155
       }
     ],
     "look": "Indian Heritage",
@@ -543,13 +571,13 @@ const list = [
     "assets": [
       {
         "room": "/curtain-assets/cherry-blossom/cherry-pink-room.webp",
-        "zoom": "/curtain-assets/cherry-blossom/cherry-pink-zoom.png",
         "fabric": "/curtain-assets/cherry-blossom/cherry-pink-fabric.webp",
         "panel": "/curtain-assets/cherry-blossom/cherry-pink-panel.webp",
         "heading": "/curtain-assets/cherry-blossom/cherry-pink-heading.webp",
         "style": "/curtain-assets/cherry-blossom/cherry-pink-style.webp",
         "card": "/curtain-assets/cherry-blossom/cherry-pink-card.webp",
-        "swatch": "/curtain-assets/cherry-blossom/cherry-pink-swatch.webp"
+        "swatch": "/curtain-assets/cherry-blossom/cherry-pink-swatch.webp",
+        "width": 1080
       }
     ],
     "look": "Romantic Florals",
@@ -599,7 +627,6 @@ const list = [
     "assets": [
       {
         "room": "/curtain-assets/chevron-garden/brick-red-room.webp",
-        "zoom": "/curtain-assets/chevron-garden/brick-red-zoom.png",
         "fabric": "/curtain-assets/chevron-garden/brick-red-fabric.webp",
         "shop": "/curtain-assets/chevron-garden/brick-red-shop.webp",
         "panel": "/curtain-assets/chevron-garden/brick-red-panel.webp",
@@ -651,11 +678,12 @@ const list = [
         "heading": "/curtain-assets/chevron-garden/brick-red-heading.webp",
         "style": "/curtain-assets/chevron-garden/brick-red-style.webp",
         "card": "/curtain-assets/chevron-garden/brick-red-card.webp",
-        "swatch": "/curtain-assets/chevron-garden/brick-red-swatch.webp"
+        "swatch": "/curtain-assets/chevron-garden/brick-red-swatch.webp",
+        "width": 1080,
+        "photoWidth": 202
       },
       {
         "room": "/curtain-assets/chevron-garden/dark-cocoa-room.webp",
-        "zoom": "/curtain-assets/chevron-garden/dark-cocoa-zoom.png",
         "fabric": "/curtain-assets/chevron-garden/dark-cocoa-fabric.webp",
         "shop": "/curtain-assets/chevron-garden/dark-cocoa-shop.webp",
         "panel": "/curtain-assets/chevron-garden/dark-cocoa-panel.webp",
@@ -707,7 +735,9 @@ const list = [
         "heading": "/curtain-assets/chevron-garden/dark-cocoa-heading.webp",
         "style": "/curtain-assets/chevron-garden/dark-cocoa-style.webp",
         "card": "/curtain-assets/chevron-garden/dark-cocoa-card.webp",
-        "swatch": "/curtain-assets/chevron-garden/dark-cocoa-swatch.webp"
+        "swatch": "/curtain-assets/chevron-garden/dark-cocoa-swatch.webp",
+        "width": 1080,
+        "photoWidth": 177
       },
       {
         "continuousSample": false,
@@ -769,7 +799,9 @@ const list = [
         "heading": "/curtain-assets/chevron-garden/mist-grey-heading.webp",
         "style": "/curtain-assets/chevron-garden/mist-grey-style.webp",
         "card": "/curtain-assets/chevron-garden/mist-grey-card.webp",
-        "swatch": "/curtain-assets/chevron-garden/mist-grey-swatch.webp"
+        "swatch": "/curtain-assets/chevron-garden/mist-grey-swatch.webp",
+        "width": 1122,
+        "photoWidth": 214
       },
       {
         "continuousSample": false,
@@ -831,7 +863,9 @@ const list = [
         "heading": "/curtain-assets/chevron-garden/dusty-blush-heading.webp",
         "style": "/curtain-assets/chevron-garden/dusty-blush-style.webp",
         "card": "/curtain-assets/chevron-garden/dusty-blush-card.webp",
-        "swatch": "/curtain-assets/chevron-garden/dusty-blush-swatch.webp"
+        "swatch": "/curtain-assets/chevron-garden/dusty-blush-swatch.webp",
+        "width": 1122,
+        "photoWidth": 140
       }
     ],
     "look": "Modern Heritage",
@@ -880,7 +914,8 @@ const list = [
       {
         "continuousSample": false,
         "room": "/curtain-assets/climbing-fern/silver-grey-room.webp",
-        "zoom": "/curtain-assets/climbing-fern/silver-grey-zoom.png",
+        "zoom": "/curtain-assets/climbing-fern/silver-grey-zoom.webp",
+        "zoomWidth": 1080,
         "fabric": "/curtain-assets/climbing-fern/silver-grey-fabric.webp",
         "shop": "/curtain-assets/climbing-fern/silver-grey-shop.webp",
         "guide": "panel",
@@ -888,12 +923,15 @@ const list = [
         "heading": "/curtain-assets/climbing-fern/silver-grey-heading.webp",
         "style": "/curtain-assets/climbing-fern/silver-grey-style.webp",
         "card": "/curtain-assets/climbing-fern/silver-grey-card.webp",
-        "swatch": "/curtain-assets/climbing-fern/silver-grey-swatch.webp"
+        "swatch": "/curtain-assets/climbing-fern/silver-grey-swatch.webp",
+        "width": 1122,
+        "photoWidth": 230
       },
       {
         "continuousSample": false,
         "room": "/curtain-assets/climbing-fern/chocolate-room.webp",
-        "zoom": "/curtain-assets/climbing-fern/chocolate-zoom.png",
+        "zoom": "/curtain-assets/climbing-fern/chocolate-zoom.webp",
+        "zoomWidth": 1080,
         "fabric": "/curtain-assets/climbing-fern/chocolate-fabric.webp",
         "shop": "/curtain-assets/climbing-fern/chocolate-shop.webp",
         "guide": "panel",
@@ -901,7 +939,9 @@ const list = [
         "heading": "/curtain-assets/climbing-fern/chocolate-heading.webp",
         "style": "/curtain-assets/climbing-fern/chocolate-style.webp",
         "card": "/curtain-assets/climbing-fern/chocolate-card.webp",
-        "swatch": "/curtain-assets/climbing-fern/chocolate-swatch.webp"
+        "swatch": "/curtain-assets/climbing-fern/chocolate-swatch.webp",
+        "width": 1122,
+        "photoWidth": 233
       },
       {
         "continuousSample": false,
@@ -911,7 +951,8 @@ const list = [
           "#40573c"
         ],
         "room": "/curtain-assets/climbing-fern/pale-sage-room.webp",
-        "zoom": "/curtain-assets/climbing-fern/pale-sage-zoom.png",
+        "zoom": "/curtain-assets/climbing-fern/pale-sage-zoom.webp",
+        "zoomWidth": 1080,
         "fabric": "/curtain-assets/climbing-fern/pale-sage-fabric.webp",
         "shop": "/curtain-assets/climbing-fern/pale-sage-shop.webp",
         "guide": "panel",
@@ -919,7 +960,9 @@ const list = [
         "heading": "/curtain-assets/climbing-fern/pale-sage-heading.webp",
         "style": "/curtain-assets/climbing-fern/pale-sage-style.webp",
         "card": "/curtain-assets/climbing-fern/pale-sage-card.webp",
-        "swatch": "/curtain-assets/climbing-fern/pale-sage-swatch.webp"
+        "swatch": "/curtain-assets/climbing-fern/pale-sage-swatch.webp",
+        "width": 1122,
+        "photoWidth": 233
       }
     ],
     "look": "Botanical Chic",
@@ -969,7 +1012,9 @@ const list = [
         "heading": "/curtain-assets/cypress/stone-heading.webp",
         "style": "/curtain-assets/cypress/stone-style.webp",
         "card": "/curtain-assets/cypress/stone-card.webp",
-        "swatch": "/curtain-assets/cypress/stone-swatch.webp"
+        "swatch": "/curtain-assets/cypress/stone-swatch.webp",
+        "width": 1121,
+        "photoWidth": 354
       }
     ],
     "look": "Understated Elegance",
@@ -1022,7 +1067,8 @@ const list = [
         "heading": "/curtain-assets/diamond-sheer/golden-yellow-heading.webp",
         "style": "/curtain-assets/diamond-sheer/golden-yellow-style.webp",
         "card": "/curtain-assets/diamond-sheer/golden-yellow-card.webp",
-        "swatch": "/curtain-assets/diamond-sheer/golden-yellow-swatch.webp"
+        "swatch": "/curtain-assets/diamond-sheer/golden-yellow-swatch.webp",
+        "width": 1122
       },
       {
         "continuousSample": false,
@@ -1033,7 +1079,8 @@ const list = [
         "heading": "/curtain-assets/diamond-sheer/white-heading.webp",
         "style": "/curtain-assets/diamond-sheer/white-style.webp",
         "card": "/curtain-assets/diamond-sheer/white-card.webp",
-        "swatch": "/curtain-assets/diamond-sheer/white-swatch.webp"
+        "swatch": "/curtain-assets/diamond-sheer/white-swatch.webp",
+        "width": 1122
       }
     ],
     "look": "Modern Minimalist",
@@ -1086,25 +1133,27 @@ const list = [
           "#94a6b4"
         ],
         "room": "/curtain-assets/fan-leaf/silver-grey-room.webp",
-        "zoom": "/curtain-assets/fan-leaf/silver-grey-zoom.png",
         "fabric": "/curtain-assets/fan-leaf/silver-grey-fabric.webp",
         "shop": "/curtain-assets/fan-leaf/silver-grey-shop.webp",
         "panel": "/curtain-assets/fan-leaf/silver-grey-panel.webp",
         "heading": "/curtain-assets/fan-leaf/silver-grey-heading.webp",
         "style": "/curtain-assets/fan-leaf/silver-grey-style.webp",
         "card": "/curtain-assets/fan-leaf/silver-grey-card.webp",
-        "swatch": "/curtain-assets/fan-leaf/silver-grey-swatch.webp"
+        "swatch": "/curtain-assets/fan-leaf/silver-grey-swatch.webp",
+        "width": 1080,
+        "photoWidth": 215
       },
       {
         "room": "/curtain-assets/fan-leaf/antique-gold-room.webp",
-        "zoom": "/curtain-assets/fan-leaf/antique-gold-zoom.png",
         "fabric": "/curtain-assets/fan-leaf/antique-gold-fabric.webp",
         "shop": "/curtain-assets/fan-leaf/antique-gold-shop.webp",
         "panel": "/curtain-assets/fan-leaf/antique-gold-panel.webp",
         "heading": "/curtain-assets/fan-leaf/antique-gold-heading.webp",
         "style": "/curtain-assets/fan-leaf/antique-gold-style.webp",
         "card": "/curtain-assets/fan-leaf/antique-gold-card.webp",
-        "swatch": "/curtain-assets/fan-leaf/antique-gold-swatch.webp"
+        "swatch": "/curtain-assets/fan-leaf/antique-gold-swatch.webp",
+        "width": 1080,
+        "photoWidth": 226
       },
       {
         "tip": "Use a blush throw and a warm rosewood wall beside the ivory quilt.",
@@ -1113,14 +1162,15 @@ const list = [
           "#d7a4a2"
         ],
         "room": "/curtain-assets/fan-leaf/rose-gold-room.webp",
-        "zoom": "/curtain-assets/fan-leaf/rose-gold-zoom.png",
         "fabric": "/curtain-assets/fan-leaf/rose-gold-fabric.webp",
         "shop": "/curtain-assets/fan-leaf/rose-gold-shop.webp",
         "panel": "/curtain-assets/fan-leaf/rose-gold-panel.webp",
         "heading": "/curtain-assets/fan-leaf/rose-gold-heading.webp",
         "style": "/curtain-assets/fan-leaf/rose-gold-style.webp",
         "card": "/curtain-assets/fan-leaf/rose-gold-card.webp",
-        "swatch": "/curtain-assets/fan-leaf/rose-gold-swatch.webp"
+        "swatch": "/curtain-assets/fan-leaf/rose-gold-swatch.webp",
+        "width": 1080,
+        "photoWidth": 224
       }
     ],
     "look": "Modern Classic",
@@ -1183,7 +1233,11 @@ const list = [
         "heading": "/curtain-assets/fine-fleck/pale-lilac-heading.webp",
         "style": "/curtain-assets/fine-fleck/pale-lilac-style.webp",
         "card": "/curtain-assets/fine-fleck/pale-lilac-card.webp",
-        "swatch": "/curtain-assets/fine-fleck/pale-lilac-swatch.webp"
+        "swatch": "/curtain-assets/fine-fleck/pale-lilac-swatch.webp",
+        "width": 1121,
+        "photoDetail": true,
+        "photoWidth": 336,
+        "shadeNote": "Pale Lilac can look white in the room preview. Compare the shop photos for the shade and shimmer."
       },
       {
         "continuousSample": true,
@@ -1194,7 +1248,10 @@ const list = [
         "heading": "/curtain-assets/fine-fleck/biscuit-heading.webp",
         "style": "/curtain-assets/fine-fleck/biscuit-style.webp",
         "card": "/curtain-assets/fine-fleck/biscuit-card.webp",
-        "swatch": "/curtain-assets/fine-fleck/biscuit-swatch.webp"
+        "swatch": "/curtain-assets/fine-fleck/biscuit-swatch.webp",
+        "width": 1121,
+        "photoDetail": true,
+        "photoWidth": 360
       },
       {
         "continuousSample": true,
@@ -1205,7 +1262,11 @@ const list = [
         "heading": "/curtain-assets/fine-fleck/oat-heading.webp",
         "style": "/curtain-assets/fine-fleck/oat-style.webp",
         "card": "/curtain-assets/fine-fleck/oat-card.webp",
-        "swatch": "/curtain-assets/fine-fleck/oat-swatch.webp"
+        "swatch": "/curtain-assets/fine-fleck/oat-swatch.webp",
+        "width": 1121,
+        "photoDetail": true,
+        "photoWidth": 354,
+        "shadeNote": "Compare Oat with Pale Lilac and Pearl White in the shop photos. Light changes the shimmer."
       },
       {
         "continuousSample": true,
@@ -1216,7 +1277,10 @@ const list = [
         "heading": "/curtain-assets/fine-fleck/pearl-white-heading.webp",
         "style": "/curtain-assets/fine-fleck/pearl-white-style.webp",
         "card": "/curtain-assets/fine-fleck/pearl-white-card.webp",
-        "swatch": "/curtain-assets/fine-fleck/pearl-white-swatch.webp"
+        "swatch": "/curtain-assets/fine-fleck/pearl-white-swatch.webp",
+        "width": 1121,
+        "photoDetail": true,
+        "photoWidth": 355
       }
     ],
     "look": "Hotel Luxe",
@@ -1277,7 +1341,8 @@ const list = [
         "heading": "/curtain-assets/fine-sprigs/wine-heading.webp",
         "style": "/curtain-assets/fine-sprigs/wine-style.webp",
         "card": "/curtain-assets/fine-sprigs/wine-card.webp",
-        "swatch": "/curtain-assets/fine-sprigs/wine-swatch.webp"
+        "swatch": "/curtain-assets/fine-sprigs/wine-swatch.webp",
+        "width": 1122
       },
       {
         "continuousSample": true,
@@ -1287,7 +1352,8 @@ const list = [
         "heading": "/curtain-assets/fine-sprigs/buttercream-heading.webp",
         "style": "/curtain-assets/fine-sprigs/buttercream-style.webp",
         "card": "/curtain-assets/fine-sprigs/buttercream-card.webp",
-        "swatch": "/curtain-assets/fine-sprigs/buttercream-swatch.webp"
+        "swatch": "/curtain-assets/fine-sprigs/buttercream-swatch.webp",
+        "width": 1122
       },
       {
         "continuousSample": false,
@@ -1303,7 +1369,8 @@ const list = [
         "heading": "/curtain-assets/fine-sprigs/rose-taupe-heading.webp",
         "style": "/curtain-assets/fine-sprigs/rose-taupe-style.webp",
         "card": "/curtain-assets/fine-sprigs/rose-taupe-card.webp",
-        "swatch": "/curtain-assets/fine-sprigs/rose-taupe-swatch.webp"
+        "swatch": "/curtain-assets/fine-sprigs/rose-taupe-swatch.webp",
+        "width": 1122
       }
     ],
     "look": "Subtle Shimmer",
@@ -1347,13 +1414,13 @@ const list = [
     "assets": [
       {
         "room": "/curtain-assets/gilded-twig-sheer/white-gold-room.webp",
-        "zoom": "/curtain-assets/gilded-twig-sheer/white-gold-zoom.png",
         "fabric": "/curtain-assets/gilded-twig-sheer/white-gold-fabric.webp",
         "panel": "/curtain-assets/gilded-twig-sheer/white-gold-panel.webp",
         "heading": "/curtain-assets/gilded-twig-sheer/white-gold-heading.webp",
         "style": "/curtain-assets/gilded-twig-sheer/white-gold-style.webp",
         "card": "/curtain-assets/gilded-twig-sheer/white-gold-card.webp",
-        "swatch": "/curtain-assets/gilded-twig-sheer/white-gold-swatch.webp"
+        "swatch": "/curtain-assets/gilded-twig-sheer/white-gold-swatch.webp",
+        "width": 1080
       }
     ],
     "look": "Golden Accents",
@@ -1407,23 +1474,23 @@ const list = [
           "#5f402d"
         ],
         "room": "/curtain-assets/ginkgo-fans/cocoa-room.webp",
-        "zoom": "/curtain-assets/ginkgo-fans/cocoa-zoom.png",
         "fabric": "/curtain-assets/ginkgo-fans/cocoa-fabric.webp",
         "panel": "/curtain-assets/ginkgo-fans/cocoa-panel.webp",
         "heading": "/curtain-assets/ginkgo-fans/cocoa-heading.webp",
         "style": "/curtain-assets/ginkgo-fans/cocoa-style.webp",
         "card": "/curtain-assets/ginkgo-fans/cocoa-card.webp",
-        "swatch": "/curtain-assets/ginkgo-fans/cocoa-swatch.webp"
+        "swatch": "/curtain-assets/ginkgo-fans/cocoa-swatch.webp",
+        "width": 1080
       },
       {
         "room": "/curtain-assets/ginkgo-fans/dusty-rose-room.webp",
-        "zoom": "/curtain-assets/ginkgo-fans/dusty-rose-zoom.png",
         "fabric": "/curtain-assets/ginkgo-fans/dusty-rose-fabric.webp",
         "panel": "/curtain-assets/ginkgo-fans/dusty-rose-panel.webp",
         "heading": "/curtain-assets/ginkgo-fans/dusty-rose-heading.webp",
         "style": "/curtain-assets/ginkgo-fans/dusty-rose-style.webp",
         "card": "/curtain-assets/ginkgo-fans/dusty-rose-card.webp",
-        "swatch": "/curtain-assets/ginkgo-fans/dusty-rose-swatch.webp"
+        "swatch": "/curtain-assets/ginkgo-fans/dusty-rose-swatch.webp",
+        "width": 1080
       },
       {
         "tip": "Set a navy cushion on an ivory chair against a warm stone wall.",
@@ -1432,13 +1499,13 @@ const list = [
           "#304359"
         ],
         "room": "/curtain-assets/ginkgo-fans/steel-blue-room.webp",
-        "zoom": "/curtain-assets/ginkgo-fans/steel-blue-zoom.png",
         "fabric": "/curtain-assets/ginkgo-fans/steel-blue-fabric.webp",
         "panel": "/curtain-assets/ginkgo-fans/steel-blue-panel.webp",
         "heading": "/curtain-assets/ginkgo-fans/steel-blue-heading.webp",
         "style": "/curtain-assets/ginkgo-fans/steel-blue-style.webp",
         "card": "/curtain-assets/ginkgo-fans/steel-blue-card.webp",
-        "swatch": "/curtain-assets/ginkgo-fans/steel-blue-swatch.webp"
+        "swatch": "/curtain-assets/ginkgo-fans/steel-blue-swatch.webp",
+        "width": 1080
       }
     ],
     "look": "Art Deco",
@@ -1486,7 +1553,6 @@ const list = [
     "assets": [
       {
         "room": "/curtain-assets/hexagon-border/wine-red-room.webp",
-        "zoom": "/curtain-assets/hexagon-border/wine-red-zoom.png",
         "fabric": "/curtain-assets/hexagon-border/wine-red-fabric.webp",
         "panel": "/curtain-assets/hexagon-border/wine-red-panel.webp",
         "placement": {
@@ -1505,7 +1571,8 @@ const list = [
         "heading": "/curtain-assets/hexagon-border/wine-red-heading.webp",
         "style": "/curtain-assets/hexagon-border/wine-red-style.webp",
         "card": "/curtain-assets/hexagon-border/wine-red-card.webp",
-        "swatch": "/curtain-assets/hexagon-border/wine-red-swatch.webp"
+        "swatch": "/curtain-assets/hexagon-border/wine-red-swatch.webp",
+        "width": 1080
       },
       {
         "tip": "Bring out the walnut pattern with cocoa cushions on the low divan.",
@@ -1514,7 +1581,6 @@ const list = [
           "#614431"
         ],
         "room": "/curtain-assets/hexagon-border/walnut-room.webp",
-        "zoom": "/curtain-assets/hexagon-border/walnut-zoom.png",
         "fabric": "/curtain-assets/hexagon-border/walnut-fabric.webp",
         "panel": "/curtain-assets/hexagon-border/walnut-panel.webp",
         "placement": {
@@ -1533,7 +1599,8 @@ const list = [
         "heading": "/curtain-assets/hexagon-border/walnut-heading.webp",
         "style": "/curtain-assets/hexagon-border/walnut-style.webp",
         "card": "/curtain-assets/hexagon-border/walnut-card.webp",
-        "swatch": "/curtain-assets/hexagon-border/walnut-swatch.webp"
+        "swatch": "/curtain-assets/hexagon-border/walnut-swatch.webp",
+        "width": 1080
       },
       {
         "tip": "Set an ochre cushion against an olive wall to echo the gold border.",
@@ -1542,7 +1609,6 @@ const list = [
           "#c19849"
         ],
         "room": "/curtain-assets/hexagon-border/sand-gold-room.webp",
-        "zoom": "/curtain-assets/hexagon-border/sand-gold-zoom.png",
         "fabric": "/curtain-assets/hexagon-border/sand-gold-fabric.webp",
         "panel": "/curtain-assets/hexagon-border/sand-gold-panel.webp",
         "placement": {
@@ -1561,7 +1627,8 @@ const list = [
         "heading": "/curtain-assets/hexagon-border/sand-gold-heading.webp",
         "style": "/curtain-assets/hexagon-border/sand-gold-style.webp",
         "card": "/curtain-assets/hexagon-border/sand-gold-card.webp",
-        "swatch": "/curtain-assets/hexagon-border/sand-gold-swatch.webp"
+        "swatch": "/curtain-assets/hexagon-border/sand-gold-swatch.webp",
+        "width": 1080
       }
     ],
     "look": "Geometric Chic",
@@ -1605,13 +1672,13 @@ const list = [
     "assets": [
       {
         "room": "/curtain-assets/ink-lines/charcoal-room.webp",
-        "zoom": "/curtain-assets/ink-lines/charcoal-zoom.png",
         "fabric": "/curtain-assets/ink-lines/charcoal-fabric.webp",
         "panel": "/curtain-assets/ink-lines/charcoal-panel.webp",
         "heading": "/curtain-assets/ink-lines/charcoal-heading.webp",
         "style": "/curtain-assets/ink-lines/charcoal-style.webp",
         "card": "/curtain-assets/ink-lines/charcoal-card.webp",
-        "swatch": "/curtain-assets/ink-lines/charcoal-swatch.webp"
+        "swatch": "/curtain-assets/ink-lines/charcoal-swatch.webp",
+        "width": 1080
       }
     ],
     "look": "Urban Minimalist",
@@ -1661,7 +1728,9 @@ const list = [
         "heading": "/curtain-assets/ivory-loop-sheer/ivory-heading.webp",
         "style": "/curtain-assets/ivory-loop-sheer/ivory-style.webp",
         "card": "/curtain-assets/ivory-loop-sheer/ivory-card.webp",
-        "swatch": "/curtain-assets/ivory-loop-sheer/ivory-swatch.webp"
+        "swatch": "/curtain-assets/ivory-loop-sheer/ivory-swatch.webp",
+        "width": 1121,
+        "photoWidth": 312
       }
     ],
     "look": "Boho Chic",
@@ -1758,7 +1827,8 @@ const list = [
         "heading": "/curtain-assets/lagoon-leaves/lagoon-heading.webp",
         "style": "/curtain-assets/lagoon-leaves/lagoon-style.webp",
         "card": "/curtain-assets/lagoon-leaves/lagoon-card.webp",
-        "swatch": "/curtain-assets/lagoon-leaves/lagoon-swatch.webp"
+        "swatch": "/curtain-assets/lagoon-leaves/lagoon-swatch.webp",
+        "width": 1122
       }
     ],
     "look": "Coastal Living",
@@ -1808,13 +1878,13 @@ const list = [
     "assets": [
       {
         "room": "/curtain-assets/lattice-bloom/graphite-room.webp",
-        "zoom": "/curtain-assets/lattice-bloom/graphite-zoom.png",
         "fabric": "/curtain-assets/lattice-bloom/graphite-fabric.webp",
         "panel": "/curtain-assets/lattice-bloom/graphite-panel.webp",
         "heading": "/curtain-assets/lattice-bloom/graphite-heading.webp",
         "style": "/curtain-assets/lattice-bloom/graphite-style.webp",
         "card": "/curtain-assets/lattice-bloom/graphite-card.webp",
-        "swatch": "/curtain-assets/lattice-bloom/graphite-swatch.webp"
+        "swatch": "/curtain-assets/lattice-bloom/graphite-swatch.webp",
+        "width": 1080
       },
       {
         "tip": "A dusty rose cushion picks up the pink without competing with the lattice.",
@@ -1823,13 +1893,13 @@ const list = [
           "#b86b79"
         ],
         "room": "/curtain-assets/lattice-bloom/rose-pink-room.webp",
-        "zoom": "/curtain-assets/lattice-bloom/rose-pink-zoom.png",
         "fabric": "/curtain-assets/lattice-bloom/rose-pink-fabric.webp",
         "panel": "/curtain-assets/lattice-bloom/rose-pink-panel.webp",
         "heading": "/curtain-assets/lattice-bloom/rose-pink-heading.webp",
         "style": "/curtain-assets/lattice-bloom/rose-pink-style.webp",
         "card": "/curtain-assets/lattice-bloom/rose-pink-card.webp",
-        "swatch": "/curtain-assets/lattice-bloom/rose-pink-swatch.webp"
+        "swatch": "/curtain-assets/lattice-bloom/rose-pink-swatch.webp",
+        "width": 1080
       },
       {
         "tip": "Repeat the olive in a moss green cushion on a plain ivory sofa.",
@@ -1838,13 +1908,13 @@ const list = [
           "#53603b"
         ],
         "room": "/curtain-assets/lattice-bloom/olive-room.webp",
-        "zoom": "/curtain-assets/lattice-bloom/olive-zoom.png",
         "fabric": "/curtain-assets/lattice-bloom/olive-fabric.webp",
         "panel": "/curtain-assets/lattice-bloom/olive-panel.webp",
         "heading": "/curtain-assets/lattice-bloom/olive-heading.webp",
         "style": "/curtain-assets/lattice-bloom/olive-style.webp",
         "card": "/curtain-assets/lattice-bloom/olive-card.webp",
-        "swatch": "/curtain-assets/lattice-bloom/olive-swatch.webp"
+        "swatch": "/curtain-assets/lattice-bloom/olive-swatch.webp",
+        "width": 1080
       },
       {
         "tip": "Set one navy cushion on the ivory sofa to echo the sky blue lattice.",
@@ -1853,13 +1923,13 @@ const list = [
           "#192c45"
         ],
         "room": "/curtain-assets/lattice-bloom/sky-blue-room.webp",
-        "zoom": "/curtain-assets/lattice-bloom/sky-blue-zoom.png",
         "fabric": "/curtain-assets/lattice-bloom/sky-blue-fabric.webp",
         "panel": "/curtain-assets/lattice-bloom/sky-blue-panel.webp",
         "heading": "/curtain-assets/lattice-bloom/sky-blue-heading.webp",
         "style": "/curtain-assets/lattice-bloom/sky-blue-style.webp",
         "card": "/curtain-assets/lattice-bloom/sky-blue-card.webp",
-        "swatch": "/curtain-assets/lattice-bloom/sky-blue-swatch.webp"
+        "swatch": "/curtain-assets/lattice-bloom/sky-blue-swatch.webp",
+        "width": 1080
       }
     ],
     "look": "Modern Moroccan",
@@ -1913,7 +1983,9 @@ const list = [
         "heading": "/curtain-assets/lotus-trail/cocoa-cream-heading.webp",
         "style": "/curtain-assets/lotus-trail/cocoa-cream-style.webp",
         "card": "/curtain-assets/lotus-trail/cocoa-cream-card.webp",
-        "swatch": "/curtain-assets/lotus-trail/cocoa-cream-swatch.webp"
+        "swatch": "/curtain-assets/lotus-trail/cocoa-cream-swatch.webp",
+        "width": 1121,
+        "photoWidth": 191
       },
       {
         "continuousSample": false,
@@ -1930,7 +2002,9 @@ const list = [
         "heading": "/curtain-assets/lotus-trail/mint-heading.webp",
         "style": "/curtain-assets/lotus-trail/mint-style.webp",
         "card": "/curtain-assets/lotus-trail/mint-card.webp",
-        "swatch": "/curtain-assets/lotus-trail/mint-swatch.webp"
+        "swatch": "/curtain-assets/lotus-trail/mint-swatch.webp",
+        "width": 1121,
+        "photoWidth": 173
       },
       {
         "continuousSample": false,
@@ -1947,7 +2021,9 @@ const list = [
         "heading": "/curtain-assets/lotus-trail/silver-white-heading.webp",
         "style": "/curtain-assets/lotus-trail/silver-white-style.webp",
         "card": "/curtain-assets/lotus-trail/silver-white-card.webp",
-        "swatch": "/curtain-assets/lotus-trail/silver-white-swatch.webp"
+        "swatch": "/curtain-assets/lotus-trail/silver-white-swatch.webp",
+        "width": 1121,
+        "photoWidth": 179
       }
     ],
     "look": "Soft Pastels",
@@ -2000,23 +2076,23 @@ const list = [
           "#2e435e"
         ],
         "room": "/curtain-assets/meadow-posy/ice-blue-room.webp",
-        "zoom": "/curtain-assets/meadow-posy/ice-blue-zoom.png",
         "fabric": "/curtain-assets/meadow-posy/ice-blue-fabric.webp",
         "panel": "/curtain-assets/meadow-posy/ice-blue-panel.webp",
         "heading": "/curtain-assets/meadow-posy/ice-blue-heading.webp",
         "style": "/curtain-assets/meadow-posy/ice-blue-style.webp",
         "card": "/curtain-assets/meadow-posy/ice-blue-card.webp",
-        "swatch": "/curtain-assets/meadow-posy/ice-blue-swatch.webp"
+        "swatch": "/curtain-assets/meadow-posy/ice-blue-swatch.webp",
+        "width": 1080
       },
       {
         "room": "/curtain-assets/meadow-posy/vanilla-room.webp",
-        "zoom": "/curtain-assets/meadow-posy/vanilla-zoom.png",
         "fabric": "/curtain-assets/meadow-posy/vanilla-fabric.webp",
         "panel": "/curtain-assets/meadow-posy/vanilla-panel.webp",
         "heading": "/curtain-assets/meadow-posy/vanilla-heading.webp",
         "style": "/curtain-assets/meadow-posy/vanilla-style.webp",
         "card": "/curtain-assets/meadow-posy/vanilla-card.webp",
-        "swatch": "/curtain-assets/meadow-posy/vanilla-swatch.webp"
+        "swatch": "/curtain-assets/meadow-posy/vanilla-swatch.webp",
+        "width": 1080
       },
       {
         "tip": "Use white bedding and a darker rose cushion beside the blush curtains.",
@@ -2025,13 +2101,13 @@ const list = [
           "#8e5357"
         ],
         "room": "/curtain-assets/meadow-posy/blush-room.webp",
-        "zoom": "/curtain-assets/meadow-posy/blush-zoom.png",
         "fabric": "/curtain-assets/meadow-posy/blush-fabric.webp",
         "panel": "/curtain-assets/meadow-posy/blush-panel.webp",
         "heading": "/curtain-assets/meadow-posy/blush-heading.webp",
         "style": "/curtain-assets/meadow-posy/blush-style.webp",
         "card": "/curtain-assets/meadow-posy/blush-card.webp",
-        "swatch": "/curtain-assets/meadow-posy/blush-swatch.webp"
+        "swatch": "/curtain-assets/meadow-posy/blush-swatch.webp",
+        "width": 1080
       }
     ],
     "look": "Cottagecore",
@@ -2087,7 +2163,12 @@ const list = [
         "heading": "/curtain-assets/petal-chain-sheer/marigold-heading.webp",
         "style": "/curtain-assets/petal-chain-sheer/marigold-style.webp",
         "card": "/curtain-assets/petal-chain-sheer/marigold-card.webp",
-        "swatch": "/curtain-assets/petal-chain-sheer/marigold-swatch.webp"
+        "swatch": "/curtain-assets/petal-chain-sheer/marigold-swatch.webp",
+        "width": 1121,
+        "photoDetail": true,
+        "photoWidth": 352,
+        "shadeNote": "The room preview simplifies the pattern. See the shop photo for the shape of the petals.",
+        "useRoomDetail": true
       },
       {
         "continuousSample": false,
@@ -2103,7 +2184,8 @@ const list = [
         "heading": "/curtain-assets/petal-chain-sheer/silver-heading.webp",
         "style": "/curtain-assets/petal-chain-sheer/silver-style.webp",
         "card": "/curtain-assets/petal-chain-sheer/silver-card.webp",
-        "swatch": "/curtain-assets/petal-chain-sheer/silver-swatch.webp"
+        "swatch": "/curtain-assets/petal-chain-sheer/silver-swatch.webp",
+        "width": 1122
       },
       {
         "continuousSample": false,
@@ -2119,7 +2201,8 @@ const list = [
         "heading": "/curtain-assets/petal-chain-sheer/turquoise-heading.webp",
         "style": "/curtain-assets/petal-chain-sheer/turquoise-style.webp",
         "card": "/curtain-assets/petal-chain-sheer/turquoise-card.webp",
-        "swatch": "/curtain-assets/petal-chain-sheer/turquoise-swatch.webp"
+        "swatch": "/curtain-assets/petal-chain-sheer/turquoise-swatch.webp",
+        "width": 1122
       },
       {
         "continuousSample": false,
@@ -2135,7 +2218,8 @@ const list = [
         "heading": "/curtain-assets/petal-chain-sheer/mulberry-heading.webp",
         "style": "/curtain-assets/petal-chain-sheer/mulberry-style.webp",
         "card": "/curtain-assets/petal-chain-sheer/mulberry-card.webp",
-        "swatch": "/curtain-assets/petal-chain-sheer/mulberry-swatch.webp"
+        "swatch": "/curtain-assets/petal-chain-sheer/mulberry-swatch.webp",
+        "width": 1122
       }
     ],
     "look": "Cottage Charm",
@@ -2185,7 +2269,8 @@ const list = [
         "heading": "/curtain-assets/rose-mist/raspberry-heading.webp",
         "style": "/curtain-assets/rose-mist/raspberry-style.webp",
         "card": "/curtain-assets/rose-mist/raspberry-card.webp",
-        "swatch": "/curtain-assets/rose-mist/raspberry-swatch.webp"
+        "swatch": "/curtain-assets/rose-mist/raspberry-swatch.webp",
+        "width": 1122
       }
     ],
     "look": "Soft Glamour",
@@ -2241,7 +2326,8 @@ const list = [
         "heading": "/curtain-assets/rose-strata/blush-wine-heading.webp",
         "style": "/curtain-assets/rose-strata/blush-wine-style.webp",
         "card": "/curtain-assets/rose-strata/blush-wine-card.webp",
-        "swatch": "/curtain-assets/rose-strata/blush-wine-swatch.webp"
+        "swatch": "/curtain-assets/rose-strata/blush-wine-swatch.webp",
+        "width": 1122
       }
     ],
     "look": "Abstract Art",
@@ -2296,7 +2382,9 @@ const list = [
         "heading": "/curtain-assets/scroll-border/olive-brown-heading.webp",
         "style": "/curtain-assets/scroll-border/olive-brown-style.webp",
         "card": "/curtain-assets/scroll-border/olive-brown-card.webp",
-        "swatch": "/curtain-assets/scroll-border/olive-brown-swatch.webp"
+        "swatch": "/curtain-assets/scroll-border/olive-brown-swatch.webp",
+        "width": 1121,
+        "photoWidth": 164
       }
     ],
     "look": "Royal Classic",
@@ -2342,7 +2430,8 @@ const list = [
       {
         "continuousSample": false,
         "room": "/curtain-assets/trailing-buds/toffee-room.webp",
-        "zoom": "/curtain-assets/trailing-buds/toffee-zoom.png",
+        "zoom": "/curtain-assets/trailing-buds/toffee-zoom.webp",
+        "zoomWidth": 1080,
         "fabric": "/curtain-assets/trailing-buds/toffee-fabric.webp",
         "shop": "/curtain-assets/trailing-buds/toffee-shop.webp",
         "guide": "panel",
@@ -2350,7 +2439,9 @@ const list = [
         "heading": "/curtain-assets/trailing-buds/toffee-heading.webp",
         "style": "/curtain-assets/trailing-buds/toffee-style.webp",
         "card": "/curtain-assets/trailing-buds/toffee-card.webp",
-        "swatch": "/curtain-assets/trailing-buds/toffee-swatch.webp"
+        "swatch": "/curtain-assets/trailing-buds/toffee-swatch.webp",
+        "width": 1122,
+        "photoWidth": 333
       }
     ],
     "look": "Vintage Glamour",
