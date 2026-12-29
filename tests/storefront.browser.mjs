@@ -379,6 +379,20 @@ test('every room returns to the list after a length change, and Forward restores
   }
 })
 
+async function reloadViewer(page) {
+  const previewURL = page.url()
+  assert.ok(new URL(previewURL).searchParams.get('preview'))
+  const entries = await page.evaluate(() => history.length)
+  await page.reload()
+  assert.equal(page.url(), previewURL)
+  await waitForLayers(page, 'room-view')
+  const info = await page.evaluate(() => ({
+    entries: history.length, state: history.state, type: performance.getEntriesByType('navigation')[0]?.type
+  }))
+  assert.equal(info.entries, entries, 'Reload changed the history depth ' + JSON.stringify(info))
+  return previewURL
+}
+
 test('different lengths, search, saved rooms and viewer reload respect history', async t => {
   const page = await shop(t)
   const list = origin + '/curtain-combinations.html?view=sheer&ft=7'
@@ -397,15 +411,16 @@ test('different lengths, search, saved rooms and viewer reload respect history',
   await page.click('.big')
   await waitForLayers(page, 'room-view')
   assert.deepEqual(await page.evaluate(() => history.state?.curtainDialogs), ['room-view'])
-  const previewURL = page.url()
-  assert.ok(new URL(previewURL).searchParams.get('preview'))
-  await page.reload()
-  assert.equal(page.url(), previewURL)
-  await waitForLayers(page, 'room-view')
+  await reloadViewer(page)
   assert.deepEqual(await page.evaluate(() => history.state?.curtainDialogs), ['room-view'])
   await page.goBack()
   await waitForLayers(page)
   assert.equal(page.url(), second)
+  const room = await page.evaluate(() => ({
+    state: history.state, entries: history.length, url: location.href,
+    type: performance.getEntriesByType('navigation')[0]?.type
+  }))
+  assert.equal(room.state?.detailSteps, 2, 'Lost the original list ' + JSON.stringify(room))
   await page.click('#return')
   await page.waitForSelector('#list')
   assert.equal(page.url(), list)
@@ -566,11 +581,12 @@ test('a shared or refreshed viewer with missing dialog state restores only the m
   await waitForLayers(page, 'room-view')
   // Simulate a browser dropping the current entry's state on refresh.
   await page.evaluate(() => history.replaceState(null, '', location.href))
-  const previewURL = page.url()
-  assert.ok(new URL(previewURL).searchParams.get('preview'))
-  await page.reload()
-  assert.equal(page.url(), previewURL)
-  await waitForLayers(page, 'room-view')
+  // Also cover browsers exposing the refresh as an ordinary navigation.
+  await page.addInitScript(() => {
+    const entries = performance.getEntriesByType.bind(performance)
+    performance.getEntriesByType = kind => kind === 'navigation' ? [] : entries(kind)
+  })
+  const previewURL = await reloadViewer(page)
   await page.goBack()
   await waitForLayers(page)
   assert.equal(page.url(), url)
