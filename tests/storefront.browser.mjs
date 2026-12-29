@@ -499,6 +499,52 @@ test('the last chosen length survives an older viewer address and a jump back fr
   assert.ok((await page.locator('#cards .pieces a').first().getAttribute('href')).endsWith('/9ft'))
 })
 
+test('the curtain page keeps the last chosen length when Back reaches an older product', async t => {
+  const page = await shop(t)
+  const order = async ft => {
+    assert.equal(await page.locator('#product [data-length="' + ft + '"]').getAttribute('aria-pressed'), 'true')
+    assert.ok(new URL(await page.locator('#wa').getAttribute('href')).searchParams.get('text').includes(ft + ' ft long'))
+  }
+  await page.goto(origin + '/curtains.html')
+  await page.click('#card-soft-lustre .image-link')
+  const first = page.url()
+  assert.doesNotMatch(first, /ft$/)
+  await page.click('#pairing .pieces a:not([aria-current])')
+  await page.click('#product [data-length="9"]')
+  await page.waitForURL(/\/9ft$/)
+  const second = page.url()
+  // The first product had no length. It now shows the one chosen since.
+  await page.goBack()
+  await page.waitForURL(first + '/9ft')
+  await order('9')
+  await page.goForward()
+  await page.waitForURL(second)
+  await page.click('#product [data-length="7"]')
+  await page.waitForURL(second.replace(/9ft$/, '7ft'))
+  // The first product's address now says 9 ft, and the newer choice still wins.
+  await page.goBack()
+  await page.waitForURL(first + '/7ft')
+  await order('7')
+  // Forward into an older zoom address, then refresh: the newer choice stays.
+  await page.click('.picture[aria-hidden=false]')
+  await waitForLayers(page, 'zoom')
+  await page.goBack()
+  await waitForLayers(page)
+  await page.click('#product [data-length="9"]')
+  await page.waitForURL(first + '/9ft')
+  await page.goForward()
+  await waitForLayers(page, 'zoom')
+  await Promise.all([page.waitForEvent('load'), page.evaluate(() => location.reload())])
+  await waitForLayers(page, 'zoom')
+  await page.goBack()
+  await waitForLayers(page)
+  await page.waitForURL(first + '/9ft')
+  await order('9')
+  // A fresh link follows its own address, and the part after # wins.
+  await page.goto(origin + '/curtains.html?ft=9#soft-lustre/petrol-teal/7ft')
+  await order('7')
+})
+
 test('list shortcuts consume only their own detail trail, including direct and paired links', async t => {
   const page = await shop(t)
   const catalogue = origin + '/curtains.html'

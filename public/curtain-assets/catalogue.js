@@ -8,7 +8,8 @@ const key='ih:curtains:choices-v2';
 let range='all';
 const inRange=d=>range==='all'||d.range.toLowerCase()===range;
 const productTitle=d=>d.name+(d.look?' <em>('+d.look+')</em>':'')+(d.blackout100?' <strong>100% Blackout Curtains</strong>':'');
-let saved=Object.create(null),selectedLength=0,active=null,filter='All designs',onlySaved=false,slide=0,prevY=0;
+const lengthKey='ih:curtain-length';
+let saved=Object.create(null),selectedLength=0,opening=true,active=null,filter='All designs',onlySaved=false,slide=0,prevY=0;
 try{const remembered=JSON.parse(localStorage.getItem(key)||'{}');
  for(const d of list)if(d.colours.includes(remembered[d.id])){saved[d.id]=d.colours.indexOf(remembered[d.id]);colours[d.id]=saved[d.id]}}catch{}
 const icon=id=>`<svg aria-hidden="true"><use href="#${id}"></use></svg>`;
@@ -253,8 +254,10 @@ function choose(d,i){
  for(const a of $$('a',el))a.href=links(d);
  announce(d.name+' in '+c+(selectedLength?', '+selectedLength+' ft.':'.'));
 }
+// Clear first, so a failed write can never leave an older length behind.
+function keepLength(){try{sessionStorage.removeItem(lengthKey);if(selectedLength)sessionStorage.setItem(lengthKey,selectedLength)}catch{}}
 function setLength(n){
- selectedLength=n;setRoomLinks();
+ selectedLength=n;keepLength();setRoomLinks();
  for(const b of $$('.size'))b.setAttribute('aria-pressed',+b.dataset.length===n);
  for(const d of list)for(const a of $$('a',card(d)))a.href=links(d);
  if(active){setOrder();refreshExtras()}
@@ -428,8 +431,10 @@ function readHash(){
  if(!d){readList(['curtains']);return}
  const idx=d.colours.findIndex(x=>x.toLowerCase().replaceAll(' ','-')===c);
  if(idx>=0)colours[id]=idx;
- const length=l==='7ft'||l==='9ft'?l[0]:new URLSearchParams(location.search).get('ft');
- selectedLength=['7','9'].includes(length)?+length:0;
+ // A fresh link sets the length from its address. After that the length
+ // last chosen carries, so Back to an older product never brings an older
+ // length back.
+ if((opening||!selectedLength)&&(l==='7ft'||l==='9ft'))selectedLength=+l[0];
  openProduct(d);setLength(selectedLength);
 }
 function filterGrid(f,savedOnly,nextRange=range){
@@ -644,7 +649,15 @@ document.addEventListener('click',e=>{
 
 bindStyles();grid();writeLabel();
 const preferredLength=new URLSearchParams(location.search).get('ft')
-if(['7','9'].includes(preferredLength))setLength(+preferredLength);
+// Back, Forward and refresh can load an address older than the last choice,
+// so they keep the length this tab last showed.
+let keptLength=0
+try{if(['back_forward','reload'].includes(performance.getEntriesByType('navigation')[0]?.type))keptLength=+sessionStorage.getItem(lengthKey)}catch{}
+if(keptLength===7||keptLength===9){setLength(keptLength);opening=false}
+else if(['7','9'].includes(preferredLength))setLength(+preferredLength);
 readHash();
+opening=false;keepLength()
+// A page restored from the back/forward cache shows its own length again.
+addEventListener('pageshow',e=>{if(e.persisted)keepLength()})
 dialogs.restore()
 document.getElementById('catalogue-status').hidden=true
