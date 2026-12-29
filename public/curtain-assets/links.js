@@ -34,7 +34,7 @@ function setEnquiry(link) {
   contactLink.href = link ? link.href : initialEnquiry
 }
 
-// Each modal gets one entry at the current URL. Back closes just the top
+// Each modal gets one entry. Back closes just the top
 // layer, so a shop photo opened from zoom leaves the zoom and pan intact.
 function dialogHistory(openers, route) {
   const stack = []
@@ -82,11 +82,11 @@ function dialogHistory(openers, route) {
     openers[id]()
     if (dialog.open) stack.push(id)
   }
-  function open(id) {
+  function open(id, href = location.href) {
     const depth = stack.length
     show(id)
     if (stack.length > depth) {
-      history.pushState({...history.state, curtainDialogs: stack.slice()}, '', location.href)
+      history.pushState({...history.state, curtainDialogs: stack.slice()}, '', href)
     }
   }
 
@@ -133,35 +133,10 @@ function dialogHistory(openers, route) {
       history.replaceState(null, '', location.href)
     }
   }
-  // Firefox can discard the active entry's state on refresh, even though
-  // Back still leads to the room. Keep a one-use, tab-local copy of the
-  // open layers only. A pasted URL must never inherit another visit's dialog.
-  const reloadKey = 'ih-curtain-dialogs'
-  window.addEventListener('pagehide', () => {
-    try {
-      if (stack.length) sessionStorage.setItem(reloadKey, JSON.stringify({ url: location.href, stack }))
-      else sessionStorage.removeItem(reloadKey)
-    } catch { /* Storage is optional. */ }
-  })
-
   function restore() {
     if (history.state?.listOrigin) listOrigin = history.state.listOrigin
     sync(history.state)
   }
-  window.addEventListener('pageshow', event => {
-    try {
-      const stored = sessionStorage.getItem(reloadKey)
-      sessionStorage.removeItem(reloadKey)
-      if (stored && !event.persisted && !history.state?.curtainDialogs &&
-          performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-        const saved = JSON.parse(stored)
-        if (saved.url === location.href && Array.isArray(saved.stack) &&
-            saved.stack.every(id => Object.hasOwn(openers, id))) {
-          history.replaceState({ ...history.state, curtainDialogs: saved.stack }, '', location.href)
-        }
-      }
-    } catch { /* Native history still works with storage disabled. */ }
-    restore()
-  })
+  window.addEventListener('pageshow', restore)
   return {open, commit, visit, backToList, takeOrigin, restore}
 }

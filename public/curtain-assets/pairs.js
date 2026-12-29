@@ -76,11 +76,16 @@ function show(r){
 function route(){
  // Restore the entry we arrived at before updating links, filters or drafts.
  url.href=location.href
+ // The full-size view has its own URL. Keep the underlying room links
+ // free of the preview parameter, including on a refreshed or shared view.
+ const preview=params.get('preview')
+ params.delete('preview')
+ if(!url.hash&&ideas.some(r=>r.id===preview))url.hash='look-'+preview
  only=params.get('saved')==='1'
  size=['7','9'].includes(params.get('ft'))?params.get('ft'):''
  $('search').value=params.get('q')||''
  catalogueLinks()
- const incoming=ideas.find(r=>'#look-'+r.id===location.hash)
+ const incoming=ideas.find(r=>'#look-'+r.id===url.hash)
  at=incoming||null
  $('list').hidden=!!at;$('one').hidden=!at
  if(at){show(at);return}
@@ -137,13 +142,29 @@ const dialogs=dialogHistory({'room-view':()=>{
  actualSize(false)
  viewer.showModal()
 }},route)
+function enlarge(){
+ const full=new URL(url)
+ full.hash=''
+ full.searchParams.set('preview',at.id)
+ dialogs.open('room-view',full.href)
+}
 $('one').addEventListener('click',e=>{
- if(e.target.closest('[data-enlarge]'))dialogs.open('room-view')
+ if(e.target.closest('[data-enlarge]'))enlarge()
 })
 $('room-close').onclick=()=>viewer.close()
 $('actual').onclick=()=>actualSize(!scroller.classList.contains('actual'))
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 route()
+if(at&&!location.hash&&!history.state?.curtainDialogs){
+ // A pasted preview needs a room beneath it. On refresh the room is
+ // already in history, even if the browser dropped the active state.
+ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
+  history.replaceState({...history.state,curtainDialogs:['room-view']},'',location.href)
+ }else{
+  history.replaceState(null,'',url.href)
+  enlarge()
+ }
+}
 dialogs.restore()
 document.getElementById('catalogue-status').hidden=true

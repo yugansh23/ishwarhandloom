@@ -40,9 +40,17 @@ async function checkControls(page, selector) {
 }
 
 async function waitForLayers(page, ...ids) {
-  await page.waitForFunction(expected =>
-    [...document.querySelectorAll('dialog[open]')].map(d => d.id).sort().join() === expected,
-    ids.sort().join())
+  try {
+    await page.waitForFunction(expected =>
+      [...document.querySelectorAll('dialog[open]')].map(d => d.id).sort().join() === expected,
+      ids.sort().join())
+  } catch (error) {
+    const actual = await page.evaluate(() => ({
+      url: location.href, state: history.state, navigation: performance.getEntriesByType('navigation')[0]?.type,
+      open: [...document.querySelectorAll('dialog[open]')].map(d => d.id)
+    }))
+    throw new Error('Expected ' + ids.join() + ', found ' + JSON.stringify(actual), { cause: error })
+  }
 }
 
 async function checkCards(page, selector, count) {
@@ -389,7 +397,10 @@ test('different lengths, search, saved rooms and viewer reload respect history',
   await page.click('.big')
   await waitForLayers(page, 'room-view')
   assert.deepEqual(await page.evaluate(() => history.state?.curtainDialogs), ['room-view'])
+  const previewURL = page.url()
+  assert.ok(new URL(previewURL).searchParams.get('preview'))
   await page.reload()
+  assert.equal(page.url(), previewURL)
   await waitForLayers(page, 'room-view')
   assert.deepEqual(await page.evaluate(() => history.state?.curtainDialogs), ['room-view'])
   await page.goBack()
@@ -547,7 +558,7 @@ test('small phones keep readable zoom descriptions, controls and a compact foote
 })
 
 
-test('a reload with missing native dialog state restores only the matching room in this tab', async t => {
+test('a shared or refreshed viewer with missing dialog state restores only the matching room', async t => {
   const page = await shop(t)
   const url = origin + '/curtain-combinations.html#look-38-24'
   await page.goto(url)
@@ -555,7 +566,10 @@ test('a reload with missing native dialog state restores only the matching room 
   await waitForLayers(page, 'room-view')
   // Simulate a browser dropping the current entry's state on refresh.
   await page.evaluate(() => history.replaceState(null, '', location.href))
+  const previewURL = page.url()
+  assert.ok(new URL(previewURL).searchParams.get('preview'))
   await page.reload()
+  assert.equal(page.url(), previewURL)
   await waitForLayers(page, 'room-view')
   await page.goBack()
   await waitForLayers(page)
@@ -565,4 +579,17 @@ test('a reload with missing native dialog state restores only the matching room 
   await page.goto(url)
   await waitForLayers(page)
   assert.ok(await page.isVisible('#one'))
+  await page.goto(previewURL)
+  await waitForLayers(page, 'room-view')
+  assert.match(await page.locator('#room-view img').getAttribute('src'), /38-24\.webp$/)
+  await page.click('#room-close')
+  await page.waitForURL(url)
+  await waitForLayers(page)
+  await page.goForward()
+  await waitForLayers(page, 'room-view')
+  assert.equal(page.url(), previewURL)
+  await page.goBack()
+  await waitForLayers(page)
+  await page.click('#return')
+  await page.waitForSelector('#list')
 })
