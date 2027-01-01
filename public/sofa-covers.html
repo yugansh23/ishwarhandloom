@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Sofa covers | Ishwar Handloom</title>
+    <meta
+      name="description"
+      content="Choose a sofa layout and compare sofa cover designs, colours, fabric close-ups and anti-skid options from Ishwar Handloom, Uttam Nagar."
+    />
+    <meta name="theme-color" content="#882B42" />
+    <link rel="icon" href="/img/logo-ishwar-144.jpg" />
+    <link rel="stylesheet" href="/curtain-assets/shared.css" />
+    <link rel="stylesheet" href="/sofa-assets/catalogue.css" />
+    <script type="module" src="/sofa-assets/catalogue.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Shop">
+        <a id="brand" href="/" aria-label="Ishwar Handloom home"
+          ><img src="/img/logo-ishwar-144.jpg" alt="" width="42" height="42" />Ishwar Handloom</a
+        >
+        <a href="#collection" id="browseNav">Sofa covers</a
+        ><a href="#compare" id="compareNav" hidden>All layouts</a
+        ><button id="savedNav" aria-pressed="false">Saved <span id="savedCount">0</span></button>
+      </nav>
+      <div class="shop-contact" role="navigation" aria-label="Contact Ishwar Handloom">
+        <a
+          class="chat"
+          href="https://wa.me/919013282866?text=Hi%2C%20please%20help%20me%20choose%20sofa%20covers."
+          target="_blank"
+          rel="noopener"
+          >WhatsApp</a
+        >
+        <a href="tel:+919013282866" aria-label="Call Ishwar Handloom at 90132 82866">Call</a>
+        <a
+          href="https://www.google.com/maps/dir/?api=1&amp;destination=Ishwar+Handloom+Uttam+Nagar&amp;destination_place_id=ChIJ_9Sb3NkEDTkRl5KA9CC_BjQ"
+          target="_blank"
+          rel="noopener"
+          aria-label="Visit the shop in Uttam Nagar"
+          >Visit shop</a
+        >
+      </div>
+    </header>
+    <main>
+      <p id="catalogue-status" role="status">
+        The sofa cover catalogue needs JavaScript. If it doesn't load, call us or ask for sofa covers on
+        WhatsApp.
+      </p>
+      <section id="collection">
+        <div class="k" id="rangeHeading"></div>
+        <h1 id="heading" tabindex="-1">Sofa covers</h1>
+        <p class="intro">Choose a layout, then open a design for fabric photos and measurements.</p>
+        <div class="toolbar">
+          <div>
+            <b>Seats &amp; layout</b>
+            <div
+              id="layoutFilter"
+              class="filters"
+              role="group"
+              aria-label="Show the same layout on every design"
+            ></div>
+          </div>
+          <div class="refine">
+            <button type="button" aria-controls="refinements" aria-expanded="false" id="filterToggle">
+              Filter by range, fabric or pattern
+            </button>
+            <div id="refinements" class="selects">
+              <label id="rangeWrap">Range<select id="range"></select></label
+              ><label
+                >Fabric or feature<select id="fabric">
+                  <option value="">All</option>
+                </select></label
+              ><label
+                >Pattern<select id="pattern">
+                  <option value="">All patterns</option>
+                </select></label
+              >
+            </div>
+          </div>
+        </div>
+        <div class="hbox" id="countBar">
+          <span id="count" role="status"></span><button id="reset">Clear filters</button>
+        </div>
+        <div id="cards"></div>
+        <p id="empty" hidden></p>
+      </section>
+      <div id="productView" hidden>
+        <div id="backBar">
+          <a href="#collection" id="back">← All designs</a>
+          <div id="other">
+            <button id="prev" aria-label="Previous design">‹</button><span id="position"></span
+            ><button id="next" aria-label="Next design">›</button>
+          </div>
+        </div>
+        <section id="product" aria-label="Sofa cover details">
+          <div class="title">
+            <div class="hbox">
+              <div class="k" id="tag"></div>
+              <button id="saveDetail"></button>
+            </div>
+            <h1 id="name" tabindex="-1"></h1>
+            <p id="typeLabel">Sofa cover set</p>
+            <div id="shades" role="group" aria-label="Choose a colour"></div>
+          </div>
+          <div class="gallery">
+            <div class="frame" aria-label="Product photographs and guides">
+              <figure id="s1" class="slide"><img class="room" alt="" /></figure>
+              <figure id="s2" class="slide" hidden>
+                <div id="detailGrid"></div>
+                <figcaption>
+                  <div class="k">Shop photo</div>
+                  <strong id="fabricDescription">Fabric</strong>
+                </figcaption>
+              </figure>
+              <figure id="s3" class="slide" hidden>
+                <img id="after" alt="" /><img id="before" alt="" /> <span class="pill left">Before</span
+                ><span class="pill right">After</span>
+                <div class="divider"><span>‹ ›</span></div>
+                <input
+                  id="slider"
+                  aria-label="Before and after comparison"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                />
+              </figure>
+              <figure id="s4" class="slide" hidden>
+                <div class="measure">
+                  <img id="flat" alt="" /><span class="cross"><b>22 in</b></span
+                  ><span class="down"><b>27 in</b></span>
+                </div>
+                <figcaption>
+                  <div class="k">Panel illustration</div>
+                  <strong>22 × 27<span> inches</span></strong>
+                  <p>Approx. 55.9 × 68.6 cm</p>
+                  <hr />
+                  <p>Larger sizes may be available. Ask the shop to check.</p>
+                </figcaption>
+              </figure>
+              <figure id="s5" class="slide" hidden><img class="room" alt="" /></figure>
+              <figure class="slide" id="s6" hidden>
+                <div class="backCloth">
+                  <img alt="Actual reverse with closely spaced rows of grip dots" />
+                  <span class="backLabel">Shop photo</span>
+                  <span class="gripLens"><img alt="Magnified dots on the underside" /></span>
+                  <span class="gripLine"></span>
+                </div>
+                <figcaption>
+                  <div class="faceSwatch"><img id="gripFace" alt="" /></div>
+                  <div class="gripBody">
+                    <div id="gripShade"></div>
+                    <strong>Anti-skid<br />backing</strong>
+                    <p>Place the dots against the sofa. They add grip to help reduce shifting.</p>
+                  </div>
+                </figcaption>
+              </figure>
+              <button id="enlarge" type="button" aria-label="Enlarge room view" aria-haspopup="dialog">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                >
+                  <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+                </svg>
+              </button>
+            </div>
+            <div class="under" aria-live="polite">
+              <button id="stepPrev" title="Previous slide" aria-label="Previous slide">‹</button
+              ><span id="caption"></span><strong id="page"></strong
+              ><button id="stepNext" title="Next slide" aria-label="Next slide">›</button>
+            </div>
+            <div id="tools">
+              <button type="button" id="fabricPrompt" hidden>See the real embossing</button>
+              <div id="scrub" hidden>
+                <button data-percent="100">Before</button><button data-percent="50">Split</button
+                ><button data-percent="0">After</button>
+              </div>
+              <a id="gripPhoto" hidden target="_blank" rel="noopener">Open backing photo ↗</a
+              ><button id="actual" hidden>Inspect shop photo</button
+              ><button id="measureLink" hidden>How to measure</button>
+              <div id="paletteCaption" hidden>
+                <div class="k">Style it with</div>
+                <div id="colourBar"></div>
+              </div>
+            </div>
+            <div class="strip" role="group" aria-label="View a slide">
+              <button aria-controls="s1" aria-pressed="true">
+                <span class="thumb"><img id="thumb1" alt="" /></span>Sofa
+              </button>
+              <button aria-controls="s2" aria-pressed="false">
+                <span class="thumb shop" id="fabricThumb"></span>Fabric
+              </button>
+              <button aria-controls="s3" aria-pressed="false">
+                <span class="thumb"><img id="afterThumb" alt="" /><img id="beforeThumb" alt="" /></span>Split
+              </button>
+              <button aria-controls="s4" aria-pressed="false">
+                <span class="thumb"><img id="panelThumb" alt="" /></span>Size
+              </button>
+              <button aria-controls="s5" aria-pressed="false">
+                <span class="thumb"><img id="thumb5" alt="" /><span id="miniPalette"></span></span
+                >Style</button
+              ><button aria-controls="s6" hidden aria-pressed="false" aria-label="Anti-skid backing">
+                <span class="thumb"><img alt="" /></span>Backing
+              </button>
+            </div>
+          </div>
+          <div class="choose">
+            <div class="selector">
+              <div class="hbox">
+                <b>Seats &amp; layout</b><button class="subtle" id="showLayout">See layout</button>
+              </div>
+              <div class="list" aria-label="Seats and layout" role="group"></div>
+              <p id="summary" aria-live="polite"></p>
+            </div>
+            <div class="measurements">
+              <div class="hbox">
+                <b>Panel size</b><button id="showSize" class="subtle">How to measure</button>
+              </div>
+              <div class="opts" role="group" aria-label="Size enquiry">
+                <button aria-pressed="true">22 × 27 inches</button
+                ><button aria-pressed="false">Check larger size</button>
+              </div>
+              <p class="note" id="stock"></p>
+            </div>
+            <a class="cta" id="ask" target="_blank" rel="noopener">Ask on WhatsApp</a
+            ><button class="subtle" id="openDraft" aria-controls="draft" aria-expanded="false">
+              Preview WhatsApp enquiry
+            </button>
+            <div id="draft" hidden>
+              <b>Enquiry for the shop</b>
+              <p id="message" aria-live="polite"></p>
+              <button id="copy">Copy message</button
+              ><small id="copied" role="status">Review the message before sending it in WhatsApp.</small>
+            </div>
+          </div>
+        </section>
+        <section id="details">
+          <div>
+            <div class="k">Product details</div>
+            <h2 id="productLabel"></h2>
+            <p id="printCopy"></p>
+            <button id="inspectLink" class="subtle">View real fabric</button>
+          </div>
+          <dl id="specs">
+            <div>
+              <dt>Range</dt>
+              <dd id="rangeLabel"></dd>
+            </div>
+            <div>
+              <dt id="fabricField">Material</dt>
+              <dd id="fabricValue"></dd>
+            </div>
+            <div>
+              <dt>Panel size</dt>
+              <dd>22 × 27 inches</dd>
+            </div>
+            <div>
+              <dt>Larger sizes</dt>
+              <dd>Subject to availability</dd>
+            </div>
+          </dl>
+        </section>
+        <section id="compare" aria-labelledby="compareTitle">
+          <div class="k"><span id="compareName"></span></div>
+          <h2 id="compareTitle">Compare sofa layouts</h2>
+          <p>Choose a room to see the full set. Every armrest has its own matching cover.</p>
+          <div id="rooms" role="group" aria-label="Compare all layouts"></div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span
+        >Room and panel illustrations show suggested placement. Check colour and texture in the shop
+        photos.</span
+      ><a href="/curtains.html">Curtains</a><a href="/bulk.html">Bulk orders</a
+      ><a href="#collection" id="return">All designs ↑</a>
+    </footer>
+    <dialog id="fabricView" aria-labelledby="photoTitle">
+      <div class="hbox"><b id="photoTitle"></b><button id="close" autofocus>Close</button></div>
+      <div id="fabricScroll"><div id="fullFabric" class="shop"></div></div>
+      <div class="hbox">
+        <span class="note" id="fabricNote">Shop photo</span><button id="fabricZoom">Zoom in</button>
+      </div>
+    </dialog>
+    <dialog id="roomView" aria-labelledby="fullTitle">
+      <div class="hbox"><b id="fullTitle"></b><button id="exitRoom" autofocus>Close</button></div>
+      <div id="zoomArea"><img id="fullImage" alt="" /></div>
+      <div class="hbox">
+        <span id="fullNote"></span><button id="zoom" aria-pressed="false">Zoom in</button>
+      </div>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <div class="hbox"><b id="guideTitle"></b><button id="closeGuide" autofocus>Close</button></div>
+      <figure id="layoutDiagram" class="diagram" hidden>
+        <div class="k">Your sofa layout</div>
+        <div id="seats" class="headline"></div>
+        <div id="furniture" aria-hidden="true"></div>
+        <div class="desc" id="furnames"></div>
+      </figure>
+      <figure id="measureDiagram" class="diagram" hidden>
+        <div class="k">Standard panel size</div>
+        <div class="headline">22 × 27 inches</div>
+        <div class="desc">Approx. 55.9 × 68.6 cm</div>
+        <svg
+          viewBox="20 23 364 222"
+          role="img"
+          aria-label="A measures inside seat width, B measures the seat depth, C measures back width and D measures back height."
+        >
+          <defs>
+            <marker id="arrh" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto-start-reverse">
+              <path d="M0 0L6 3 0 6Z" fill="#71303b" />
+            </marker>
+          </defs>
+          <g stroke="#846e5c" stroke-width="1.6" stroke-linejoin="round">
+            <rect x="70" y="29" width="265" height="118" rx="13" fill="#d2c3ac" />
+            <rect x="78" y="38" width="249" height="96" rx="8" fill="#fcf8ef" />
+            <path
+              d="M53 104L85 105 85 163 319 163 319 104 351 104 379 193 379 222 25 222 25 193Z"
+              fill="#c4b39b"
+            />
+            <path d="M82 130H322L345 194H59Z" fill="#fffaf3" />
+            <path d="M59 194H345V212H59Z" fill="#e0d5c2" />
+            <path
+              d="M29 169L51 104Q56 94 74 99L83 105 59 170M375 169L353 104Q347 94 330 99L321 105 345 170"
+              fill="#f3eadd"
+            />
+            <rect x="25" y="157" width="34" height="64" rx="8" fill="#dcccb7" />
+            <rect x="345" y="157" width="34" height="64" rx="8" fill="#dcccb7" />
+            <path d="M40 222H58L54 240H43ZM345 222H363L360 240H349Z" fill="#674d3b" />
+          </g>
+          <g stroke="#71303b" stroke-width="1.9" marker-start="url(#arrh)" marker-end="url(#arrh)">
+            <path d="M88 173H289" />
+            <path d="M301 133L322 189" />
+            <path d="M89 64H278" />
+            <path d="M305 47V120" />
+          </g>
+          <g fill="#71303b">
+            <circle cx="185" cy="173" r="17" />
+            <circle cx="310" cy="161" r="17" />
+            <circle cx="185" cy="64" r="17" />
+            <circle cx="305" cy="84" r="17" />
+          </g>
+          <g font-family="Arial" font-size="24" font-weight="bold" fill="white" text-anchor="middle">
+            <text x="185" y="181">A</text>
+            <text x="310" y="169">B</text>
+            <text x="185" y="72">C</text>
+            <text x="305" y="92">D</text>
+          </g>
+        </svg>
+        <div class="desc">Larger sizes subject to availability.</div>
+      </figure>
+      <p id="guideCopy"></p>
+    </dialog>
+  </body>
+</html>

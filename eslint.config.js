@@ -8,6 +8,15 @@ export default tseslint.config(
   { ignores: ["dist"] },
   {
     ...js.configs.recommended,
+    files: ["public/sofa-assets/*.js"],
+    languageOptions: { ecmaVersion: 2022, sourceType: "module", globals: globals.browser },
+    rules: {
+      ...js.configs.recommended.rules,
+      "no-empty": ["error", { allowEmptyCatch: true }],
+    },
+  },
+  {
+    ...js.configs.recommended,
     files: ["public/curtain-assets/*.js"],
     languageOptions: {
       ecmaVersion: 2022,
