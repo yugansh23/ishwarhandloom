@@ -393,22 +393,28 @@ test('every room returns to the list after a length change, and Forward restores
   }
 })
 
-async function reloadViewer(page) {
+// Firefox's automation reload can create a new navigation. Exercise an actual
+// in-place refresh and verify it hasn't added another Back step.
+async function refreshInPlace(page, ...layers) {
   const previewURL = page.url()
-  assert.ok(new URL(previewURL).searchParams.get('preview'))
   const entries = await page.evaluate(() => history.length)
   await Promise.all([
     page.waitForEvent('load'),
     page.evaluate(() => location.reload())
   ])
   assert.equal(page.url(), previewURL)
-  await waitForLayers(page, 'room-view')
+  await waitForLayers(page, ...layers)
   const info = await page.evaluate(() => ({
     entries: history.length, state: history.state, type: performance.getEntriesByType('navigation')[0]?.type
   }))
   assert.equal(info.type, 'reload', 'Expected an in-place browser refresh ' + JSON.stringify(info))
   assert.equal(info.entries, entries, 'Reload changed the history depth ' + JSON.stringify(info))
   return previewURL
+}
+
+async function reloadViewer(page) {
+  assert.ok(new URL(page.url()).searchParams.get('preview'))
+  return refreshInPlace(page, 'room-view')
 }
 
 test('different lengths, search, saved rooms and viewer reload respect history', async t => {
@@ -710,4 +716,116 @@ test('a shared or refreshed viewer with missing dialog state restores only the m
   await waitForLayers(page)
   await page.click('#return')
   await page.waitForSelector('#list')
+})
+
+test('Sofa covers connect home, selected layout, saved colours and the shop enquiry', async t => {
+  const page = await shop(t)
+  await page.goto(origin + '/?theme=teal')
+  await page.click('a.tile[href*="sofa-covers.html"]')
+  await page.waitForSelector('#cards .card')
+  assert.equal(await page.locator('#cards .card').count(), 34)
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'teal')
+  assert.equal(await page.locator('#count').innerText(), '34 designs · 70 colour options')
+  await page.locator('#layoutFilter button').nth(1).click()
+  await page.click('#filterToggle')
+  await page.selectOption('#range', 'Regular')
+  await page.selectOption('#pattern', 'Botanical')
+  await page.click('.cardLink[href$="#dew-ocean"]')
+  await page.click('#shades button[aria-label*="Blush Ivory"]')
+  await page.click('#saveDetail')
+  await page.locator('.list button').nth(2).click()
+  await page.locator('.opts button').last().click()
+  await refreshInPlace(page)
+  assert.match(await page.locator('#s1 img').getAttribute('src'), /dew-blush-32\.webp$/)
+  assert.equal(await page.locator('.strip button:visible').count(), 5)
+  const draft = await page.locator('#ask').getAttribute('href')
+  assert.equal(draft, await page.locator('.chat').getAttribute('href'))
+  const message = new URL(draft).searchParams.get('text')
+  for (const term of ['Dew Leaf', 'Blush Ivory', '3+2', '4 armrests', 'larger', 'total price']) assert.ok(message.includes(term),term)
+  await page.goBack()
+  await page.waitForSelector('#cards .card')
+  assert.equal(await page.locator('#pattern').inputValue(), 'Botanical')
+  assert.equal(await page.locator('#range').inputValue(), 'Regular')
+  assert.match(await page.locator('#layoutFilter [aria-pressed=true]').innerText(), /3\+2/)
+  assert.notEqual(await page.locator('.chat').getAttribute('href'), draft)
+  await page.click('#savedNav')
+  assert.equal(await page.locator('#cards .card').count(), 1)
+  assert.ok(await page.locator('.cardLink[href$="#dew-blush"]').isVisible())
+})
+
+test('Sofa covers show backing second for all anti-skid designs and keep other slides in order', async t => {
+  const page = await shop(t,320,760)
+  await page.goto(origin + '/sofa-covers.html#range/premium')
+  await page.waitForSelector('#cards .card')
+  assert.equal(await page.locator('#cards .card').count(), 9)
+  await page.click('#filterToggle')
+  await page.selectOption('#fabric', 'Anti-skid')
+  assert.equal(await page.locator('#count').innerText(), '3 designs · 6 colour options')
+  for (const id of ['chevron-sand','chevron-cocoa','dune-oat','dune-taupe','loom-pearl','loom-coffee']) {
+    await page.goto(origin + '/sofa-covers.html?layout=corner#' + id)
+    await page.waitForSelector('#s1 img[src$="'+id+'-corner.webp"]')
+    assert.deepEqual(await page.locator('#s1 .coverTags span').allTextContents(), ['Premium','Anti-skid'])
+    assert.deepEqual(await page.locator('.strip button:visible').evaluateAll(bs => bs.map(b => b.getAttribute('aria-controls'))), ['s1','s6','s2','s3','s4','s5'])
+    await page.click('#fabricPrompt')
+    assert.equal(await page.locator('#page').innerText(),'2 / 6')
+    assert.equal(await page.locator('#gripPhoto').getAttribute('href'),'/sofa-assets/shop/'+id.split('-')[0]+'-back.webp')
+    assert.equal(await page.locator('#gripFace').getAttribute('src'),'/sofa-assets/shop/'+id+'.webp')
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),320)
+    await page.click('#stepNext')
+    assert.ok(await page.isVisible('#s2'))
+    await page.click('#stepNext')
+    assert.equal(await page.locator('#after').evaluate(img=>img.src), await page.locator('#s1 img').evaluate(img=>img.src))
+    await page.click('#stepNext')
+    await page.click('#measureLink')
+    await waitForLayers(page,'guide')
+    await page.goBack()
+    await waitForLayers(page)
+    assert.ok(await page.isVisible('#s4'))
+  }
+})
+
+test('Sofa room, close-up and layout dialogs return to the selected cover', async t => {
+  const page = await shop(t,1366,820)
+  await page.goto(origin + '/sofa-covers.html?layout=322#dune-oat')
+  await page.click('#enlarge')
+  await waitForLayers(page,'roomView')
+  const preview = page.url()
+  assert.equal(new URL(preview).searchParams.get('preview'), 'room')
+  await page.evaluate(() => history.replaceState(null, '', location.href))
+  await refreshInPlace(page, 'roomView')
+  await page.goBack()
+  await waitForLayers(page)
+  assert.equal(page.url(), origin + '/sofa-covers.html?layout=322#dune-oat')
+  await page.locator('[aria-controls="s2"]').click()
+  await page.click('#actual')
+  await waitForLayers(page,'fabricView')
+  await page.click('#close')
+  await page.waitForFunction(() => !history.state?.layer)
+  await page.click('#showLayout')
+  await waitForLayers(page,'guide')
+  assert.equal(await page.locator('#furniture .armrest-cover').count(),6)
+  await page.goBack()
+  await waitForLayers(page)
+  await page.click('#back')
+  await page.waitForSelector('#cards .card')
+  assert.equal(await page.locator('#cards .card').count(),34)
+})
+
+test('A shared sofa styling view keeps its own room below it for Back and Forward', async t => {
+  const page = await shop(t)
+  await page.goto(origin + '/sofa-covers.html?layout=311#dew-ocean')
+  await page.click('[aria-controls="s5"]')
+  await page.click('#enlarge')
+  await waitForLayers(page, 'roomView')
+  const link = page.url()
+  await page.goto(origin + '/')
+  await page.goto(link)
+  await waitForLayers(page, 'roomView')
+  assert.match(await page.locator('#fullImage').getAttribute('src'), /styling\/dew-ocean-311\.webp$/)
+  await page.goBack()
+  await waitForLayers(page)
+  assert.equal(page.url(), origin + '/sofa-covers.html?layout=311#dew-ocean')
+  await page.goForward()
+  await waitForLayers(page, 'roomView')
+  assert.equal(page.url(), link)
 })

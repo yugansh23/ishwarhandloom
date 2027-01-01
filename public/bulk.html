@@ -702,7 +702,7 @@
         <li><a href="https://wa.me/919013282866?text=Hi%2C%20I%20want%20to%20ask%20about%20lohis.%20Please%20share%20what%20you%20have%20and%20the%20price.">Lohis</a></li>
         <li><a href="/#p-quilted">Quilted bedcovers</a></li>
         <li><a href="/curtains.html">Curtains</a></li>
-        <li><a href="https://wa.me/919013282866?text=Hi%2C%20I%20want%20to%20ask%20about%20sofa%20covers.%20Please%20share%20what%20you%20have%20and%20the%20price.">Sofa covers</a></li>
+        <li><a href="/sofa-covers.html">Sofa covers</a></li>
         <li><a href="/#categories">More for the home</a></li>
       </ul>
     </div>
@@ -762,7 +762,7 @@
   /* keep the chosen colour theme when going back to the shop page */
   var theme = root.getAttribute('data-theme');
   if (theme) {
-    Array.prototype.forEach.call(doc.querySelectorAll('a[href="/"],a[href^="/#"],a[href="/bulk.html"],a[href*="curtains.html"]'), function (a) {
+    Array.prototype.forEach.call(doc.querySelectorAll('a[href="/"],a[href^="/#"],a[href="/bulk.html"],a[href*="curtains.html"],a[href*="sofa-covers.html"]'), function (a) {
       var parts = a.getAttribute('href').split('#');
       a.setAttribute('href', parts[0] + '?theme=' + theme + (parts[1] ? '#' + parts[1] : ''));
     });
