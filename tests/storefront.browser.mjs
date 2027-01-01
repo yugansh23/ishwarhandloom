@@ -393,22 +393,28 @@ test('every room returns to the list after a length change, and Forward restores
   }
 })
 
-async function reloadViewer(page) {
+// Firefox's automation reload can create a new navigation. Exercise an actual
+// in-place refresh and verify it hasn't added another Back step.
+async function refreshInPlace(page, ...layers) {
   const previewURL = page.url()
-  assert.ok(new URL(previewURL).searchParams.get('preview'))
   const entries = await page.evaluate(() => history.length)
   await Promise.all([
     page.waitForEvent('load'),
     page.evaluate(() => location.reload())
   ])
   assert.equal(page.url(), previewURL)
-  await waitForLayers(page, 'room-view')
+  await waitForLayers(page, ...layers)
   const info = await page.evaluate(() => ({
     entries: history.length, state: history.state, type: performance.getEntriesByType('navigation')[0]?.type
   }))
   assert.equal(info.type, 'reload', 'Expected an in-place browser refresh ' + JSON.stringify(info))
   assert.equal(info.entries, entries, 'Reload changed the history depth ' + JSON.stringify(info))
   return previewURL
+}
+
+async function reloadViewer(page) {
+  assert.ok(new URL(page.url()).searchParams.get('preview'))
+  return refreshInPlace(page, 'room-view')
 }
 
 test('different lengths, search, saved rooms and viewer reload respect history', async t => {
@@ -729,7 +735,7 @@ test('Sofa covers connect home, selected layout, saved colours and the shop enqu
   await page.click('#saveDetail')
   await page.locator('.list button').nth(2).click()
   await page.locator('.opts button').last().click()
-  await page.reload()
+  await refreshInPlace(page)
   assert.match(await page.locator('#s1 img').getAttribute('src'), /dew-blush-32\.webp$/)
   assert.equal(await page.locator('.strip button:visible').count(), 5)
   const draft = await page.locator('#ask').getAttribute('href')
@@ -783,10 +789,13 @@ test('Sofa room, close-up and layout dialogs return to the selected cover', asyn
   await page.goto(origin + '/sofa-covers.html?layout=322#dune-oat')
   await page.click('#enlarge')
   await waitForLayers(page,'roomView')
-  await page.reload()
-  await waitForLayers(page,'roomView')
+  const preview = page.url()
+  assert.equal(new URL(preview).searchParams.get('preview'), 'room')
+  await page.evaluate(() => history.replaceState(null, '', location.href))
+  await refreshInPlace(page, 'roomView')
   await page.goBack()
   await waitForLayers(page)
+  assert.equal(page.url(), origin + '/sofa-covers.html?layout=322#dune-oat')
   await page.locator('[aria-controls="s2"]').click()
   await page.click('#actual')
   await waitForLayers(page,'fabricView')
@@ -800,4 +809,23 @@ test('Sofa room, close-up and layout dialogs return to the selected cover', asyn
   await page.click('#back')
   await page.waitForSelector('#cards .card')
   assert.equal(await page.locator('#cards .card').count(),34)
+})
+
+test('A shared sofa styling view keeps its own room below it for Back and Forward', async t => {
+  const page = await shop(t)
+  await page.goto(origin + '/sofa-covers.html?layout=311#dew-ocean')
+  await page.click('[aria-controls="s5"]')
+  await page.click('#enlarge')
+  await waitForLayers(page, 'roomView')
+  const link = page.url()
+  await page.goto(origin + '/')
+  await page.goto(link)
+  await waitForLayers(page, 'roomView')
+  assert.match(await page.locator('#fullImage').getAttribute('src'), /styling\/dew-ocean-311\.webp$/)
+  await page.goBack()
+  await waitForLayers(page)
+  assert.equal(page.url(), origin + '/sofa-covers.html?layout=311#dew-ocean')
+  await page.goForward()
+  await waitForLayers(page, 'roomView')
+  assert.equal(page.url(), link)
 })

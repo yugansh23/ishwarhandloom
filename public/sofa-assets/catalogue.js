@@ -852,7 +852,10 @@ const dialogs = {
 };
 function openDialog(layer) {
   if (history.state?.layer !== layer) {
-    history.pushState({ ...history.state, layer, slide: index }, '', location.href);
+    const url = new URL(location.href);
+    url.searchParams.set('preview', layer);
+    url.searchParams.set('slide', index);
+    history.pushState({ ...history.state, layer, slide: index }, '', url);
   }
   el(dialogs[layer]).showModal();
 }
@@ -862,8 +865,31 @@ for (const dialog of all('dialog')) {
   });
 }
 function restoreDialog() {
-  const { layer, slide } = history.state || {};
+  const url = new URL(location.href);
+  const layer = history.state?.layer || url.searchParams.get('preview');
   if (!Object.hasOwn(dialogs, layer)) return;
+  if (!history.state?.layer) {
+    // A refresh may lose state while keeping the entry below the viewer.
+    // A pasted link needs that underlying product entry created first.
+    const tab = { room: 's1', style: 's5', fabric: 's2' }[layer];
+    const requested = Number(url.searchParams.get('slide'));
+    const slide = tab
+      ? strip.findIndex((b) => b.getAttribute('aria-controls') === tab)
+      : Number.isInteger(requested) && strip[requested]
+        ? requested
+        : 0;
+    const state = { ...history.state, layer, slide };
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      history.replaceState(state, '', url);
+    } else {
+      const base = new URL(url);
+      base.searchParams.delete('preview');
+      base.searchParams.delete('slide');
+      history.replaceState(history.state, '', base);
+      history.pushState(state, '', url);
+    }
+  }
+  const { slide } = history.state;
   if (strip[slide]) show(slide);
   if (layer === 'measure' || layer === 'layout') diagram(layer);
   else if (layer === 'fabric') el('actual').click();
